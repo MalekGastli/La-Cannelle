@@ -117,7 +117,7 @@ export default function MenuEditor({
   const [d, setD] = useState<MenuDraft>(initial);
   const [query, setQuery] = useState('');
   const [imageError, setImageError] = useState('');
-  const isDe = language === 'FR';
+  const isDe = language === 'DE';
   const set = (patch: Partial<MenuDraft>) => setD((prev) => ({ ...prev, ...patch }));
 
   const byId = useMemo(() => new Map(products.map((p) => [p.id, p])), [products]);

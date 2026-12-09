@@ -42,7 +42,7 @@ export default function Customers() {
 
   const router = useRouter();
   const { language, toggleLanguage } = useTranslation('admin');
-  const locale = language === 'FR' ? 'fr-FR' : 'en-US';
+  const locale = language === 'DE' ? 'de-DE' : 'en-US';
 
   const copy = {
     EN: {
@@ -125,7 +125,7 @@ export default function Customers() {
         reports: 'Berichte',
       },
       admin: {
-        user: 'Utilisateur admin',
+        user: 'Admin Benutzer',
         role: 'Administrator',
       },
       header: {
@@ -443,8 +443,8 @@ export default function Customers() {
       adminRoleLabel={t.admin.role}
       languageToggle={<AdminLanguageToggle language={language} onToggle={toggleLanguage} />}
       locale={locale}
-      openMenuLabel={language === 'FR' ? 'Ouvrir le menu' : 'Open menu'}
-      closeMenuLabel={language === 'FR' ? 'Fermer le menu' : 'Close menu'}
+      openMenuLabel={language === 'DE' ? 'Menü öffnen' : 'Open menu'}
+      closeMenuLabel={language === 'DE' ? 'Menü schließen' : 'Close menu'}
     >
           {/* Header */}
           <div className="flex items-center justify-between mb-6">

@@ -151,7 +151,7 @@ export default function ContactPage() {
       return;
     }
     if (!formData.eventType.trim()) {
-      alert(L(language, 'Veuillez sélectionner un type d\'événement.', 'Please select an event type.'));
+      alert(L(language, 'Bitte Veranstaltungstyp wählen.', 'Please select an event type.'));
       return;
     }
     const phoneValue = formData.phone.trim();
@@ -229,10 +229,10 @@ export default function ContactPage() {
 
   const monthLabel = getMonthLabel(calendarYear, calendarMonthIndex);
   const datePickerUi = {
-    prevMonth: L(language, 'Mois précédent', 'Previous month'),
-    nextMonth: L(language, 'Mois suivant', 'Next month'),
-    clear: L(language, 'Effacer', 'Clear'),
-    today: L(language, "Aujourd'hui", 'Today'),
+    prevMonth: L(language, 'Vorheriger Monat', 'Previous month'),
+    nextMonth: L(language, 'Naechster Monat', 'Next month'),
+    clear: L(language, 'Löschen', 'Clear'),
+    today: L(language, 'Heute', 'Today'),
     weekdayLabels: weekdaysOf(language),
   };
   const eventDateError = formData.eventDate && isDateInPast(formData.eventDate)
@@ -270,7 +270,7 @@ export default function ContactPage() {
         
         <div className="max-w-4xl mx-auto text-center relative z-10">
           <div className={`transition-all duration-1000 ${isVisible ? 'animate-fade-in-up' : 'opacity-0'}`}>
-            <p className="eyebrow mb-4">{L(language, 'Nous contacter', 'Get In Touch')}</p>
+            <p className="eyebrow mb-4">{L(language, 'Kontakt aufnehmen', 'Get In Touch')}</p>
             <SplitText as="h1" immediate delay={100} className="block text-5xl sm:text-6xl lg:text-7xl font-light text-gray-900 mb-6 font-display leading-tight" text={t.hero.title} />
           </div>
           <div className={`transition-all duration-1000 delay-200 ${isVisible ? 'animate-fade-in-up' : 'opacity-0'}`}>
@@ -533,9 +533,9 @@ export default function ContactPage() {
                     {t.contactForm.button}
                   </button>
                   <p className="text-xs leading-relaxed text-gray-600">
-                    {L(language, 'Nous utilisons vos informations uniquement pour répondre à votre demande. En savoir plus dans notre ', 'We only use your details to answer your enquiry. More in our ')}
+                    {L(language, 'Wir verwenden Ihre Angaben ausschließlich, um Ihre Anfrage zu beantworten. Mehr dazu in unserer ', 'We only use your details to answer your enquiry. More in our ')}
                     <a href="/datenschutz" className="underline underline-offset-4 hover:text-[#7a6a32]">
-                      {L(language, 'politique de confidentialité', 'privacy policy')}
+                      {L(language, 'Datenschutzerklärung', 'privacy policy')}
                     </a>
                     .
                   </p>
@@ -697,8 +697,8 @@ export default function ContactPage() {
             </div>
             <div className="h-96 bg-gradient-to-br from-[#F2F2F2] to-[#A6A6A6]/25 relative">
               <ConsentGate service="Google Maps" provider="Google" className="absolute inset-0">
-              <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d12779.328073791516!2d10.1658!3d36.8065!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12fd337f5e7ef543%3A0xd671924e714a0275!2sTunis!5e0!3m2!1sfr!2stn"
+              <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2498.8334217314505!2d6.776975276284795!3d51.22214423150265!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47b8cb10fedecbc9%3A0xa3a5e988315ddb33!2sLa%20Cannelle!5e0!3m2!1sfr!2stn!4v1763137870611!5m2!1sfr!2stn" 
                 width="100%" 
                 height="100%" 
                 style={{ border: 0 }}

@@ -34,7 +34,7 @@ export async function GET() {
     // Fallback: Scrape Instagram page (requires proxy)
     try {
       const fallbackResponse = await fetch(
-        `https://www.instagram.com/eclattraiteur/`,
+        `https://www.instagram.com/lacannellecatering/`,
         {
           headers: {
             'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'

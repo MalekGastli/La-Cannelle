@@ -23,8 +23,8 @@ import { reportsApi, type CustomerAnalytics, type PopularItem, type RevenueRepor
 
 export default function AdminReports() {
   const { language, toggleLanguage } = useTranslation('admin');
-  const locale = language === 'FR' ? 'fr-FR' : 'en-US';
-  const isDE = language === 'FR';
+  const locale = language === 'DE' ? 'de-DE' : 'en-US';
+  const isDE = language === 'DE';
 
   const t = useMemo(() => {
     return {
@@ -107,12 +107,12 @@ export default function AdminReports() {
     <AdminLayout
       navigation={navigation}
       title={t.title}
-      adminUserLabel={isDE ? 'Utilisateur admin' : 'Admin User'}
+      adminUserLabel={isDE ? 'Admin Benutzer' : 'Admin User'}
       adminRoleLabel={isDE ? 'Administrator' : 'Administrator'}
       languageToggle={<AdminLanguageToggle language={language} onToggle={toggleLanguage} />}
       locale={locale}
-      openMenuLabel={isDE ? 'Ouvrir le menu' : 'Open menu'}
-      closeMenuLabel={isDE ? 'Fermer le menu' : 'Close menu'}
+      openMenuLabel={isDE ? 'Menü öffnen' : 'Open menu'}
+      closeMenuLabel={isDE ? 'Menü schließen' : 'Close menu'}
       headerMeta={
         <button
           onClick={loadReports}

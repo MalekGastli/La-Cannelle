@@ -1,16 +1,16 @@
-# Éclat Traiteur on your own server. Run from the "deploy" folder:  docker compose up -d --build
+# La Cannelle on your own server. Run from the "deploy" folder:  docker compose up -d --build
 services:
   db:
     image: postgres:16-alpine
     restart: unless-stopped
     environment:
-      POSTGRES_USER: eclat
+      POSTGRES_USER: lacannelle
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
-      POSTGRES_DB: eclat
+      POSTGRES_DB: lacannelle
     volumes:
       - db_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U eclat -d eclat"]
+      test: ["CMD-SHELL", "pg_isready -U lacannelle -d lacannelle"]
       interval: 5s
       timeout: 5s
       retries: 20
@@ -25,7 +25,7 @@ services:
         condition: service_healthy
     environment:
       NODE_ENV: production
-      DATABASE_URL: postgresql://eclat:${POSTGRES_PASSWORD}@db:5432/eclat
+      DATABASE_URL: postgresql://lacannelle:${POSTGRES_PASSWORD}@db:5432/lacannelle
       JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in .env}
       ADMIN_EMAIL: ${ADMIN_EMAIL:?set ADMIN_EMAIL in .env}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:?set ADMIN_PASSWORD in .env}

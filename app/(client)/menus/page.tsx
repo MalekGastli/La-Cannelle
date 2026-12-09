@@ -346,33 +346,33 @@ export default function MenusPage() {
     const stepLabelFor = (label?: string) => {
       const key = normalizeMenuStepKey(label);
       if (!key) return label || '';
-      const labels = language === 'FR'
+      const labels = language === 'DE'
         ? {
-            fingerfood: 'Bouchées',
-            starter: 'Entrées',
-            main: 'Plats principaux',
-            side: 'Accompagnements',
+            fingerfood: 'Fingerfood',
+            starter: 'Vorspeisen',
+            main: 'Hauptgänge',
+            side: 'Beilagen',
             dessert: 'Desserts',
-            beverage: 'Boissons',
-            canape: 'Canapés',
-            appetizer: 'Amuse-bouche',
-            salad: 'Salade',
-            soup: 'Soupe',
-            pasta: 'Pâtes',
-            seafood: 'Fruits de mer',
-            meat: 'Viande',
-            vegetarian: 'Végétarien',
-            vegan: 'Végan',
-            glutenfree: 'Sans gluten',
-            dairyfree: 'Sans lactose',
-            spicy: 'Épicé',
+            beverage: 'Getränke',
+            canape: 'Canape',
+            appetizer: 'Vorspeise',
+            salad: 'Salat',
+            soup: 'Suppe',
+            pasta: 'Pasta',
+            seafood: 'Meeresfrüchte',
+            meat: 'Fleisch',
+            vegetarian: 'Vegetarisch',
+            vegan: 'Vegan',
+            glutenfree: 'Glutenfrei',
+            dairyfree: 'Laktosefrei',
+            spicy: 'Scharf',
             signature: 'Signature',
-            seasonal: 'De saison',
-            kidfriendly: 'Pour enfants',
-            chefspecial: 'Spécial du chef',
+            seasonal: 'Saisonal',
+            kidfriendly: 'Kinderfreundlich',
+            chefspecial: 'Chef-Special',
             tapas: 'Tapas',
-            bbq: 'Barbecue',
-            breakfast: 'Petit-déjeuner',
+            bbq: 'BBQ',
+            breakfast: 'Frühstück',
             brunch: 'Brunch'
           }
         : {
@@ -429,7 +429,7 @@ export default function MenusPage() {
           <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-black/10"></div>
           <div className="absolute inset-x-0 bottom-0 p-7">
             <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-white/70">
-              {L(language, 'MENU', 'MENU')}
+              {L(language, 'MENÜ', 'MENU')}
             </p>
             <h3 className="mt-2 text-3xl font-semibold text-white font-display leading-tight">
               {menu.name}
@@ -456,7 +456,7 @@ export default function MenusPage() {
 
               <div className="mt-6 flex items-end justify-between gap-4">
                 <div>
-                  {priceLabel && <div className="text-2xl font-semibold text-white">TND {priceLabel}</div>}
+                  {priceLabel && <div className="text-2xl font-semibold text-white">€{priceLabel}</div>}
                   {priceLabel && <div className="mt-1 text-xs uppercase tracking-[0.18em] text-white/60">{t.labels.exclVat}</div>}
                   {menu.minPeople && <div className="mt-2 text-xs uppercase tracking-[0.18em] text-white/70">{minPeopleLabel(language, menu.minPeople)}</div>}
                 </div>
@@ -501,7 +501,7 @@ export default function MenusPage() {
             {priceLabel && (
               <div>
                 <div className="text-2xl font-semibold text-gray-900">
-                  TND {priceLabel}
+                  €{priceLabel}
                 </div>
                 <div className="text-xs text-gray-500 mt-1">{t.labels.exclVat}</div>
               </div>
@@ -559,7 +559,7 @@ export default function MenusPage() {
               </h3>
               {priceLabel && (
                 <p className="text-lg font-medium text-[#A69256]">
-                  {t.menuHighlights.priceLabel} TND {priceLabel}
+                  {t.menuHighlights.priceLabel} €{priceLabel}
                 </p>
               )}
             </div>

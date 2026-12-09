@@ -80,7 +80,7 @@ const Modal = ({ title, onClose, children }: { title: string; onClose: () => voi
 export default function AdminTeam() {
   const { language, toggleLanguage } = useTranslation('admin');
   const session = useAdminSession();
-  const locale = language === 'FR' ? 'fr-FR' : 'en-US';
+  const locale = language === 'DE' ? 'de-DE' : 'en-US';
   const t = (de: string, en: string) => L(language, de, en);
 
   const navigation = useMemo(

@@ -115,7 +115,7 @@ export default function AdminOrders() {
   // Time is rendered after mount only, so server and browser markup match
   const [clock, setClock] = useState('');
   useEffect(() => {
-    setClock(new Date().toLocaleTimeString(language === 'FR' ? 'fr-FR' : 'en-US', { hour: '2-digit', minute: '2-digit' }));
+    setClock(new Date().toLocaleTimeString(language === 'DE' ? 'de-DE' : 'en-US', { hour: '2-digit', minute: '2-digit' }));
   }, [language]);
   const canEditOrders = session.can('orders.edit');
   const canDeleteOrders = session.can('orders.delete');
@@ -234,7 +234,7 @@ export default function AdminOrders() {
         reports: 'Berichte',
       },
       admin: {
-        user: 'Utilisateur admin',
+        user: 'Admin Benutzer',
         role: 'Administrator',
       },
       header: {
@@ -321,7 +321,7 @@ export default function AdminOrders() {
 
   // Helper function to format price with 2 decimal places
   const formatPrice = (price: number) => {
-    return new Intl.NumberFormat('fr-FR', {
+    return new Intl.NumberFormat('de-DE', {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2
     }).format(price);
@@ -462,7 +462,7 @@ export default function AdminOrders() {
           : prev
       );
       showNotification('success', 
-        language === 'FR' 
+        language === 'DE' 
           ? `Status für Bestellung ${formatOrderId(orderId)} aktualisiert`
           : `Order ${formatOrderId(orderId)} status updated`,
         2000
@@ -470,7 +470,7 @@ export default function AdminOrders() {
     } catch (err) {
       console.error('Failed to update status', err);
       showNotification('error', 
-        language === 'FR' 
+        language === 'DE' 
           ? 'Fehler beim Aktualisieren des Status'
           : 'Failed to update status',
         3000
@@ -484,7 +484,7 @@ export default function AdminOrders() {
       
       showNotification(
         'success',
-        language === 'FR'
+        language === 'DE'
           ? `Bestellung ${formatOrderId(orderId)} wurde storniert. Erstattung wird verarbeitet.`
           : `Order ${formatOrderId(orderId)} has been cancelled. Refund is being processed.`,
         3000
@@ -505,7 +505,7 @@ export default function AdminOrders() {
       console.error('Failed to cancel order:', error);
       showNotification(
         'error',
-        language === 'FR'
+        language === 'DE'
           ? `Fehler beim Stornieren der Bestellung: ${error.message || 'Unbekannter Fehler'}`
           : `Failed to cancel order: ${error.message || 'Unknown error'}`,
         3000
@@ -540,7 +540,7 @@ export default function AdminOrders() {
 
       showNotification(
         'success',
-        language === 'FR'
+        language === 'DE'
           ? `Bestellung ${formatOrderId(orderId)} wurde gelöscht.`
           : `Order ${formatOrderId(orderId)} has been deleted.`,
         2500
@@ -549,7 +549,7 @@ export default function AdminOrders() {
       console.error('Failed to delete order:', error);
       showNotification(
         'error',
-        language === 'FR'
+        language === 'DE'
           ? `Fehler beim Löschen der Bestellung: ${error.message || 'Unbekannter Fehler'}`
           : `Failed to delete order: ${error.message || 'Unknown error'}`,
         3000
@@ -574,7 +574,7 @@ export default function AdminOrders() {
 
       showNotification(
         'success',
-        language === 'FR'
+        language === 'DE'
           ? `Alle Bestellungen gelöscht. (${result.deletedOrders} Bestellungen, ${result.deletedOrderItems} Positionen)`
           : `All orders deleted. (${result.deletedOrders} orders, ${result.deletedOrderItems} items)`,
         3000
@@ -583,7 +583,7 @@ export default function AdminOrders() {
       console.error('Failed to delete all orders:', error);
       showNotification(
         'error',
-        language === 'FR'
+        language === 'DE'
           ? `Fehler beim Löschen aller Bestellungen: ${error.message || 'Unbekannter Fehler'}`
           : `Failed to delete all orders: ${error.message || 'Unknown error'}`,
         3000
@@ -599,7 +599,7 @@ export default function AdminOrders() {
     const token = (deleteAllConfirmText || '').trim().toUpperCase();
     if (token !== 'DELETE') {
       setDeleteAllError(
-        language === 'FR' ? 'Bitte DELETE zur Bestätigung eingeben.' : 'Please type DELETE to confirm.'
+        language === 'DE' ? 'Bitte DELETE zur Bestätigung eingeben.' : 'Please type DELETE to confirm.'
       );
       return;
     }
@@ -701,7 +701,7 @@ export default function AdminOrders() {
                 <div className="flex items-center gap-2 mb-2">
                   <AlertTriangle size={20} className="text-red-600" />
                   <h4 className="font-semibold text-red-800">
-                    {language === 'FR' ? 'Stornierungsgrund' : 'Cancellation Reason'}
+                    {language === 'DE' ? 'Stornierungsgrund' : 'Cancellation Reason'}
                   </h4>
                 </div>
                 <p className="text-red-700 text-sm bg-white p-3 rounded-lg border border-red-100">
@@ -797,7 +797,7 @@ export default function AdminOrders() {
 
                   <div className="p-4 bg-gray-50 rounded-xl border border-gray-200">
                     <p className="text-sm font-medium text-gray-900 mb-2">
-                      {language === 'FR' ? 'Optional: Grund angeben' : 'Optional: Provide a reason'}
+                      {language === 'DE' ? 'Optional: Grund angeben' : 'Optional: Provide a reason'}
                     </p>
                     <textarea
                       placeholder={t.modal.cancelPlaceholder}
@@ -815,7 +815,7 @@ export default function AdminOrders() {
                       onClick={() => {
                         if (!localCancellationReason.trim()) {
                           setLocalCancellationError(
-                            language === 'FR' ? 'Bitte geben Sie einen Grund ein oder nutzen Sie die obere Schaltfläche.' : 'Enter a reason or use the button above.'
+                            language === 'DE' ? 'Bitte geben Sie einen Grund ein oder nutzen Sie die obere Schaltfläche.' : 'Enter a reason or use the button above.'
                           );
                           return;
                         }
@@ -842,9 +842,9 @@ export default function AdminOrders() {
       adminUserLabel={t.admin.user}
       adminRoleLabel={t.admin.role}
       languageToggle={<AdminLanguageToggle language={language} onToggle={toggleLanguage} />}
-      locale={language === 'FR' ? 'fr-FR' : 'en-US'}
-      openMenuLabel={language === 'FR' ? 'Ouvrir le menu' : 'Open menu'}
-      closeMenuLabel={language === 'FR' ? 'Fermer le menu' : 'Close menu'}
+      locale={language === 'DE' ? 'de-DE' : 'en-US'}
+      openMenuLabel={language === 'DE' ? 'Menü öffnen' : 'Open menu'}
+      closeMenuLabel={language === 'DE' ? 'Menü schließen' : 'Close menu'}
     >
       {/* Notification */}
       {notification && (
@@ -933,7 +933,7 @@ export default function AdminOrders() {
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-xl font-bold text-gray-900 font-elegant">{t.table.title} ({filteredOrders.length})</h2>
             <div className="text-sm text-gray-600">
-              {language === 'FR' ? 'Letzte Aktualisierung' : 'Last updated'}: {clock}
+              {language === 'DE' ? 'Letzte Aktualisierung' : 'Last updated'}: {clock}
             </div>
           </div>
         </div>
@@ -1111,7 +1111,7 @@ export default function AdminOrders() {
               {t.labels.emptyState}
             </h3>
             <p className="text-gray-600 max-w-md mx-auto">
-              {language === 'FR' 
+              {language === 'DE' 
                 ? 'Versuchen Sie, Ihre Suchfilter zu ändern oder eine andere Zeitspanne auszuwählen.' 
                 : 'Try changing your search filters or selecting a different time period.'}
             </p>

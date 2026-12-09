@@ -5,7 +5,7 @@ import { Moon, Sun } from "lucide-react";
 
 type ThemeMode = "light" | "dark";
 
-const STORAGE_KEY = "eclat-theme";
+const STORAGE_KEY = "lacannelle-theme";
 
 const getSystemTheme = (): ThemeMode => {
   if (typeof window === "undefined") return "light";

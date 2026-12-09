@@ -90,15 +90,15 @@ export default function AdminMenuManagement() {
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [confirmDeleteMenuId, setConfirmDeleteMenuId] = useState<number | null>(null);
   const { language, toggleLanguage } = useTranslation('admin');
-  const locale = language === 'FR' ? 'fr-FR' : 'en-US';
-  const isFr = language === 'FR';
+  const locale = language === 'DE' ? 'de-DE' : 'en-US';
+  const isDE = language === 'DE';
 
   const getMenuDisplayName = (menu: Pick<MenuType, 'name'>) => menu.name;
   const getMenuDisplayDescription = (menu: Pick<MenuType, 'description'>) => menu.description;
   const getProductDisplayName = (item: Pick<MenuItem, 'name'>) => item.name;
   const getProductDisplayDescription = (item: Pick<MenuItem, 'description'>) => item.description;
   const getServiceDisplayName = (service: Pick<Service, 'name' | 'nameDe'>) =>
-    isFr ? (service.nameDe || service.name) : service.name;
+    isDE ? (service.nameDe || service.name) : service.name;
   const copy = {
     EN: {
       nav: {
@@ -271,7 +271,7 @@ export default function AdminMenuManagement() {
         reports: 'Berichte',
       },
       admin: {
-        user: 'Utilisateur admin',
+        user: 'Admin Benutzer',
         role: 'Administrator',
       },
       header: {
@@ -437,32 +437,32 @@ export default function AdminMenuManagement() {
   }, []);
 
   const baseMenuStepCategories = useMemo(() => ([
-    { value: 'starter', label: language === 'FR' ? 'Vorspeise' : 'Starter' },
-    { value: 'main', label: language === 'FR' ? 'Hauptgang' : 'Main' },
-    { value: 'side', label: language === 'FR' ? 'Beilage' : 'Side' },
-    { value: 'dessert', label: language === 'FR' ? 'Dessert' : 'Dessert' },
-    { value: 'beverage', label: language === 'FR' ? 'Getränke' : 'Drinks' },
-    { value: 'fingerfood', label: language === 'FR' ? 'Fingerfood' : 'Fingerfood' },
-    { value: 'canape', label: language === 'FR' ? 'Canape' : 'Canape' },
-    { value: 'appetizer', label: language === 'FR' ? 'Appetizer' : 'Appetizer' },
-    { value: 'salad', label: language === 'FR' ? 'Salat' : 'Salad' },
-    { value: 'soup', label: language === 'FR' ? 'Suppe' : 'Soup' },
-    { value: 'pasta', label: language === 'FR' ? 'Pasta' : 'Pasta' },
-    { value: 'seafood', label: language === 'FR' ? 'Meeresfrüchte' : 'Seafood' },
-    { value: 'meat', label: language === 'FR' ? 'Fleisch' : 'Meat' },
-    { value: 'vegetarian', label: language === 'FR' ? 'Vegetarisch' : 'Vegetarian' },
-    { value: 'vegan', label: language === 'FR' ? 'Vegan' : 'Vegan' },
-    { value: 'gluten-free', label: language === 'FR' ? 'Glutenfrei' : 'Gluten-Free' },
-    { value: 'dairy-free', label: language === 'FR' ? 'Laktosefrei' : 'Dairy-Free' },
-    { value: 'spicy', label: language === 'FR' ? 'Scharf' : 'Spicy' },
-    { value: 'signature', label: language === 'FR' ? 'Signature' : 'Signature' },
-    { value: 'seasonal', label: language === 'FR' ? 'Saisonal' : 'Seasonal' },
-    { value: 'kid-friendly', label: language === 'FR' ? 'Kinderfreundlich' : 'Kid-Friendly' },
-    { value: 'chef-special', label: language === 'FR' ? 'Chef-Special' : 'Chef-Special' },
-    { value: 'tapas', label: language === 'FR' ? 'Tapas' : 'Tapas' },
-    { value: 'bbq', label: language === 'FR' ? 'BBQ' : 'BBQ' },
-    { value: 'breakfast', label: language === 'FR' ? 'Frühstück' : 'Breakfast' },
-    { value: 'brunch', label: language === 'FR' ? 'Brunch' : 'Brunch' }
+    { value: 'starter', label: language === 'DE' ? 'Vorspeise' : 'Starter' },
+    { value: 'main', label: language === 'DE' ? 'Hauptgang' : 'Main' },
+    { value: 'side', label: language === 'DE' ? 'Beilage' : 'Side' },
+    { value: 'dessert', label: language === 'DE' ? 'Dessert' : 'Dessert' },
+    { value: 'beverage', label: language === 'DE' ? 'Getränke' : 'Drinks' },
+    { value: 'fingerfood', label: language === 'DE' ? 'Fingerfood' : 'Fingerfood' },
+    { value: 'canape', label: language === 'DE' ? 'Canape' : 'Canape' },
+    { value: 'appetizer', label: language === 'DE' ? 'Appetizer' : 'Appetizer' },
+    { value: 'salad', label: language === 'DE' ? 'Salat' : 'Salad' },
+    { value: 'soup', label: language === 'DE' ? 'Suppe' : 'Soup' },
+    { value: 'pasta', label: language === 'DE' ? 'Pasta' : 'Pasta' },
+    { value: 'seafood', label: language === 'DE' ? 'Meeresfrüchte' : 'Seafood' },
+    { value: 'meat', label: language === 'DE' ? 'Fleisch' : 'Meat' },
+    { value: 'vegetarian', label: language === 'DE' ? 'Vegetarisch' : 'Vegetarian' },
+    { value: 'vegan', label: language === 'DE' ? 'Vegan' : 'Vegan' },
+    { value: 'gluten-free', label: language === 'DE' ? 'Glutenfrei' : 'Gluten-Free' },
+    { value: 'dairy-free', label: language === 'DE' ? 'Laktosefrei' : 'Dairy-Free' },
+    { value: 'spicy', label: language === 'DE' ? 'Scharf' : 'Spicy' },
+    { value: 'signature', label: language === 'DE' ? 'Signature' : 'Signature' },
+    { value: 'seasonal', label: language === 'DE' ? 'Saisonal' : 'Seasonal' },
+    { value: 'kid-friendly', label: language === 'DE' ? 'Kinderfreundlich' : 'Kid-Friendly' },
+    { value: 'chef-special', label: language === 'DE' ? 'Chef-Special' : 'Chef-Special' },
+    { value: 'tapas', label: language === 'DE' ? 'Tapas' : 'Tapas' },
+    { value: 'bbq', label: language === 'DE' ? 'BBQ' : 'BBQ' },
+    { value: 'breakfast', label: language === 'DE' ? 'Frühstück' : 'Breakfast' },
+    { value: 'brunch', label: language === 'DE' ? 'Brunch' : 'Brunch' }
   ]), [language]);
 
   const defaultMenuSteps: MenuStep[] = [
@@ -671,7 +671,7 @@ export default function AdminMenuManagement() {
       syncSelectedMenus(normalizedMenus);
     } catch (err) {
       console.error('Failed to load menus/products', err);
-      const message = err instanceof Error ? err.message : (language === 'FR' ? 'Fehler beim Laden' : 'Failed to load data');
+      const message = err instanceof Error ? err.message : (language === 'DE' ? 'Fehler beim Laden' : 'Failed to load data');
       showNotification('error', message, 3500);
     } finally {
       setIsLoading(false);
@@ -743,7 +743,7 @@ const [newItem, setNewItem] = useState<NewItemState>({
   // CRUD Operations for Menu Items
   const addMenuItem = async (itemData?: NewItemState | MenuItem) => {
     const base = itemData || newItem;
-    await runMutation(language === 'FR' ? 'Speichert...' : 'Saving...', async () => {
+    await runMutation(language === 'DE' ? 'Speichert...' : 'Saving...', async () => {
       try {
         const payload: any = { ...(base as any) };
         delete payload.ingredientsDe;
@@ -776,7 +776,7 @@ const [newItem, setNewItem] = useState<NewItemState>({
   const updateMenuItem = async (updatedItem: MenuItem) => {
     const oldItem = menuItems.find(item => item.id === updatedItem.id);
     if (!oldItem) return;
-    await runMutation(language === 'FR' ? 'Speichert...' : 'Saving...', async () => {
+    await runMutation(language === 'DE' ? 'Speichert...' : 'Saving...', async () => {
       try {
         const payload: any = {
           ...updatedItem,
@@ -818,7 +818,7 @@ const [newItem, setNewItem] = useState<NewItemState>({
 
 // CRUD Operations for Menus
   const addMenu = async (menuData?: NewMenuState | MenuType) => {
-    await runMutation(language === 'FR' ? 'Speichert...' : 'Saving...', async () => {
+    await runMutation(language === 'DE' ? 'Speichert...' : 'Saving...', async () => {
       try {
         const payload: any = { ...(menuData || newMenu) };
         if (Array.isArray(payload.steps)) {
@@ -834,17 +834,17 @@ const [newItem, setNewItem] = useState<NewItemState>({
         if (!menuData) {
           resetNewMenuForm();
         }
-        showNotification('success', language === 'FR' ? 'Menü gespeichert' : 'Menu saved');
+        showNotification('success', language === 'DE' ? 'Menü gespeichert' : 'Menu saved');
       } catch (err) {
         console.error('Failed to create menu', err);
-        const message = err instanceof Error ? err.message : (language === 'FR' ? 'Menü konnte nicht gespeichert werden' : 'Failed to create menu');
+        const message = err instanceof Error ? err.message : (language === 'DE' ? 'Menü konnte nicht gespeichert werden' : 'Failed to create menu');
         showNotification('error', message, 3500);
       }
     });
   };
 
   const updateMenu = async (updatedMenu: MenuType) => {
-    await runMutation(language === 'FR' ? 'Speichert...' : 'Saving...', async () => {
+    await runMutation(language === 'DE' ? 'Speichert...' : 'Saving...', async () => {
       try {
         const payload: any = { ...(updatedMenu as any), serviceIds: updatedMenu.services };
         if (Array.isArray(payload.steps)) {
@@ -860,10 +860,10 @@ const [newItem, setNewItem] = useState<NewItemState>({
           menu.id === normalized.id ? normalized : menu
         ));
         await loadMenusAndProducts();
-        showNotification('success', language === 'FR' ? 'Menü aktualisiert' : 'Menu updated');
+        showNotification('success', language === 'DE' ? 'Menü aktualisiert' : 'Menu updated');
       } catch (err) {
         console.error('Failed to update menu', err);
-        const message = err instanceof Error ? err.message : (language === 'FR' ? 'Menü konnte nicht aktualisiert werden' : 'Failed to update menu');
+        const message = err instanceof Error ? err.message : (language === 'DE' ? 'Menü konnte nicht aktualisiert werden' : 'Failed to update menu');
         showNotification('error', message, 3500);
       }
     });
@@ -872,22 +872,22 @@ const [newItem, setNewItem] = useState<NewItemState>({
  const toggleMenuActive = async (menuId: number) => {
     const target = menus.find(m => m.id === menuId);
     if (!target) return;
-    await runMutation(language === 'FR' ? 'Aktualisiere...' : 'Updating...', async () => {
+    await runMutation(language === 'DE' ? 'Aktualisiere...' : 'Updating...', async () => {
       try {
         const saved = await menusApi.updateMenu(menuId, { ...target, isActive: !target.isActive } as any);
         const normalized = normalizeMenu(saved);
         setMenus(menus.map(menu => menu.id === menuId ? normalized : menu));
-        showNotification('success', language === 'FR' ? 'Menü aktualisiert' : 'Menu updated');
+        showNotification('success', language === 'DE' ? 'Menü aktualisiert' : 'Menu updated');
       } catch (err) {
         console.error('Failed to toggle menu', err);
-        const message = err instanceof Error ? err.message : (language === 'FR' ? 'Menü konnte nicht aktualisiert werden' : 'Failed to update menu');
+        const message = err instanceof Error ? err.message : (language === 'DE' ? 'Menü konnte nicht aktualisiert werden' : 'Failed to update menu');
         showNotification('error', message, 3500);
       }
     });
   };
 
   const deleteMenu = async (menuId: number) => {
-    await runMutation(language === 'FR' ? 'Suppression...' : 'Deleting...', async () => {
+    await runMutation(language === 'DE' ? 'Lösche...' : 'Deleting...', async () => {
       try {
         await menusApi.deleteMenu(menuId);
         await loadMenusAndProducts();
@@ -897,10 +897,10 @@ const [newItem, setNewItem] = useState<NewItemState>({
         if (selectedMenuForDetail?.id === menuId) {
           setSelectedMenuForDetail(null);
         }
-        showNotification('success', language === 'FR' ? 'Menü gelöscht' : 'Menu deleted');
+        showNotification('success', language === 'DE' ? 'Menü gelöscht' : 'Menu deleted');
       } catch (err) {
         console.error('Failed to delete menu', err);
-        const message = err instanceof Error ? err.message : (language === 'FR' ? 'Menü konnte nicht gelöscht werden' : 'Failed to delete menu');
+        const message = err instanceof Error ? err.message : (language === 'DE' ? 'Menü konnte nicht gelöscht werden' : 'Failed to delete menu');
         showNotification('error', message, 3500);
       }
     });
@@ -918,7 +918,7 @@ const [newItem, setNewItem] = useState<NewItemState>({
   };
 
   const deleteMenuItem = async (id: number) => {
-    await runMutation(language === 'FR' ? 'Suppression...' : 'Deleting...', async () => {
+    await runMutation(language === 'DE' ? 'Lösche...' : 'Deleting...', async () => {
       try {
         const result = await productsApi.deleteProduct(id);
         // Remove item from all menus first
@@ -1014,7 +1014,7 @@ const [newItem, setNewItem] = useState<NewItemState>({
 
   const getMenuName = (menuId: number) => {
     const menu = menus.find(m => m.id === menuId);
-    return menu ? getMenuDisplayName(menu) : (isFr ? 'Unbekanntes Menü' : 'Unknown Menu');
+    return menu ? getMenuDisplayName(menu) : (isDE ? 'Unbekanntes Menü' : 'Unknown Menu');
   };
 
   const viewMenuDetails = (menu: MenuType) => {
@@ -1788,7 +1788,7 @@ const AddMenuFormModal = () => {
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  {language === 'FR' ? 'Services (für Kundenwahl)' : 'Services (for client selection)'}
+                  {language === 'DE' ? 'Services (für Kundenwahl)' : 'Services (for client selection)'}
                 </label>
                 {servicesCatalog.length === 0 ? (
                   <p className="text-sm text-gray-500">
@@ -2073,7 +2073,7 @@ const EditMenuFormModal = ({ menu }: { menu: MenuType }) => {
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  {language === 'FR' ? 'Services (für Kundenwahl)' : 'Services (for client selection)'}
+                  {language === 'DE' ? 'Services (für Kundenwahl)' : 'Services (for client selection)'}
                 </label>
                 {servicesCatalog.length === 0 ? (
                   <p className="text-sm text-gray-500">
@@ -2443,8 +2443,8 @@ const ProductCard = ({ item }: { item: MenuItem }) => (
   );
 
   const overlayLabel = isLoading
-    ? (language === 'FR' ? 'Lade...' : 'Loading...')
-    : mutatingLabel || (language === 'FR' ? 'Bitte warten...' : 'Please wait...');
+    ? (language === 'DE' ? 'Lade...' : 'Loading...')
+    : mutatingLabel || (language === 'DE' ? 'Bitte warten...' : 'Please wait...');
 
   return (
     <AdminLayout
@@ -2454,8 +2454,8 @@ const ProductCard = ({ item }: { item: MenuItem }) => (
       adminRoleLabel={t.admin.role}
       languageToggle={<AdminLanguageToggle language={language} onToggle={toggleLanguage} />}
       locale={locale}
-      openMenuLabel={language === 'FR' ? 'Ouvrir le menu' : 'Open menu'}
-      closeMenuLabel={language === 'FR' ? 'Fermer le menu' : 'Close menu'}
+      openMenuLabel={language === 'DE' ? 'Menü öffnen' : 'Open menu'}
+      closeMenuLabel={language === 'DE' ? 'Menü schließen' : 'Close menu'}
       headerMeta={
         <div className="flex items-center gap-2 sm:gap-4">
           <button
@@ -2465,20 +2465,20 @@ const ProductCard = ({ item }: { item: MenuItem }) => (
             className="px-3 py-2 rounded-xl bg-white border border-gray-200 text-gray-700 hover:bg-gray-50 transition-colors flex items-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
           >
             <RefreshCw className={`w-4 h-4 ${isLoading ? 'animate-spin' : ''}`} />
-            <span className="hidden sm:inline">{language === 'FR' ? 'Aktualisieren' : 'Refresh'}</span>
+            <span className="hidden sm:inline">{language === 'DE' ? 'Aktualisieren' : 'Refresh'}</span>
           </button>
           <ViewModeToggle />
           <span className="hidden md:inline text-sm text-gray-600">
             {t.header.totalProducts}: {menuItems.length} | {t.header.totalMenus}: {menus.length}
           </span>
-          {isLoading ? <LoadingSpinner label={language === 'FR' ? 'Lade...' : 'Loading...'} /> : null}
+          {isLoading ? <LoadingSpinner label={language === 'DE' ? 'Lade...' : 'Loading...'} /> : null}
         </div>
       }
     >
       <LoadingOverlay open={isLoading || isMutating} label={overlayLabel} minDurationMs={900} />
       {isLoading ? (
         <div className="py-10">
-          <LoadingSpinner label={language === 'FR' ? 'Lade...' : 'Loading...'} />
+          <LoadingSpinner label={language === 'DE' ? 'Lade...' : 'Loading...'} />
         </div>
       ) : null}
       {notification && (
@@ -2652,8 +2652,8 @@ const ProductCard = ({ item }: { item: MenuItem }) => (
                   <div className="flex items-center justify-between">
                     <h3 className="text-xl font-bold text-gray-900 font-elegant">
                       {selectedMenu
-                        ? `${getMenuDisplayName(selectedMenu)} - ${isFr ? 'Produkte' : 'Products'}`
-                        : (isFr ? 'Alle Produkte' : 'All Products')}
+                        ? `${getMenuDisplayName(selectedMenu)} - ${isDE ? 'Produkte' : 'Products'}`
+                        : (isDE ? 'Alle Produkte' : 'All Products')}
                     </h3>
 
                   </div>

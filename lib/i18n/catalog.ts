@@ -1,12 +1,12 @@
 import type { Language } from '@/lib/hooks/useTranslation';
 
 /**
- * The product catalogue is stored in German in the database. Every entry below is
+ * The product catalogue is stored in German. Every entry below is
  * [German name, German description, [EN, FR, TR] name, [EN, FR, TR] description].
  * Anything not listed (e.g. products an admin adds later) is shown as typed.
  */
 /** Translations an admin typed in for a product; they win over the built-in dictionary. */
-export type ProductTranslations = Partial<Record<Language, { name?: string; description?: string }>> | null;
+export type ProductTranslations = Partial<Record<'EN' | 'FR' | 'TR', { name?: string; description?: string }>> | null;
 
 type Row = [string, string, [string, string, string], [string, string, string]];
 
@@ -105,18 +105,20 @@ for (const [de, deDesc, names, descs] of ROWS) {
   DESC_INDEX.set(deDesc, descs);
 }
 
-const SLOT: Record<Language, 0 | 1 | 2> = { EN: 0, FR: 1, TR: 2 };
+const SLOT: Record<'EN' | 'FR' | 'TR', 0 | 1 | 2> = { EN: 0, FR: 1, TR: 2 };
 
-const lookup = (index: Map<string, [string, string, string]>, language: Language, text: string): string =>
-  index.get(text.trim())?.[SLOT[language]] ?? text;
+const lookup = (index: Map<string, [string, string, string]>, language: Language, text: string): string => {
+  if (language === 'DE') return text;
+  return index.get(text.trim())?.[SLOT[language]] ?? text;
+};
 
 /** Localised product / dish name (the stored name is German). */
 export const productName = (language: Language, name?: string | null, translations?: ProductTranslations): string =>
-  translations?.[language]?.name?.trim() || lookup(NAME_INDEX, language, name || '');
+  (language !== 'DE' && translations?.[language]?.name?.trim()) || lookup(NAME_INDEX, language, name || '');
 
 /** Localised product / dish description (the stored description is German). */
 export const productDesc = (language: Language, description?: string | null, translations?: ProductTranslations): string =>
-  translations?.[language]?.description?.trim() || lookup(DESC_INDEX, language, description || '');
+  (language !== 'DE' && translations?.[language]?.description?.trim()) || lookup(DESC_INDEX, language, description || '');
 
 // Service and accessory descriptions that were entered in German in the database.
 const TEXT: Record<string, [string, string, string]> = {
@@ -133,6 +135,7 @@ const TEXT: Record<string, [string, string, string]> = {
 /** Localised database text (service / accessory descriptions) that was stored in German. */
 export const dbText = (language: Language, text?: string | null): string => {
   const value = text || '';
+  if (language === 'DE') return value;
   return TEXT[value.trim()]?.[SLOT[language]] ?? value;
 };
 
@@ -150,6 +153,7 @@ const SERVICE_NAMES: Record<string, [string, string, string]> = {
 /** Localised service name (stored names are a mix of German and English). */
 export const serviceName = (language: Language, name?: string | null): string => {
   const value = name || '';
+  if (language === 'DE') return value;
   return SERVICE_NAMES[value.trim()]?.[SLOT[language]] ?? value;
 };
 

@@ -19,7 +19,7 @@ if (existingEnvPath) {
 
 // Vercel-managed Neon database (connected through the Vercel Storage integration): when present it wins over
 // DATABASE_URL, so the site runs on the permanent database instead of an old/temporary one.
-const managedDatabaseUrl = process.env.ECLATTRAITEURDB_DATABASE_URL || process.env.LACANNELLEDB_DATABASE_URL;
+const managedDatabaseUrl = process.env.LACANNELLEDB_DATABASE_URL;
 if (managedDatabaseUrl) {
   let url = managedDatabaseUrl;
   // Neon's pooled endpoint is PgBouncer in transaction mode: Prisma needs pgbouncer=true there
