@@ -5,7 +5,7 @@ const normalizeTrailingSlash = (value?: string) => {
 };
 
 export const INSTAGRAM_PROFILE_URL = normalizeTrailingSlash(process.env.NEXT_PUBLIC_INSTAGRAM_PROFILE_URL)
-  || 'https://www.instagram.com/lacannelle.de/';
+  || 'https://www.instagram.com/lacannellecatering/';
 
 const deriveInstagramHandle = (profileUrl: string) => {
   try {
@@ -21,6 +21,7 @@ const deriveInstagramHandle = (profileUrl: string) => {
 
 export const INSTAGRAM_HANDLE = (process.env.NEXT_PUBLIC_INSTAGRAM_HANDLE || '').trim()
   || deriveInstagramHandle(INSTAGRAM_PROFILE_URL)
-  || 'lacannelle';
+  || 'lacannellecatering';
 
 export const INSTAGRAM_HANDLE_DISPLAY = `@${INSTAGRAM_HANDLE}`;
+

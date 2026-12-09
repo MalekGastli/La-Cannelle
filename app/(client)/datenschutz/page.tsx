@@ -5,146 +5,163 @@ import OpenConsentSettings from "@/components/legal/OpenConsentSettings";
 import { LEGAL } from "@/lib/config/legal";
 
 export const metadata: Metadata = {
-  title: "Politique de confidentialité | La Cannelle",
+  title: "Datenschutzerklärung | La Cannelle",
   robots: { index: true, follow: true },
 };
 
 export default function DatenschutzPage() {
   return (
-    <LegalShell title="Politique de confidentialité">
+    <LegalShell title="Datenschutzerklärung">
       <p>
-        Dernière mise à jour : {new Date(LEGAL.lastUpdated).toLocaleDateString("fr-FR", { day: "2-digit", month: "long", year: "numeric" })}
+        Stand: {new Date(LEGAL.lastUpdated).toLocaleDateString("de-DE", { day: "2-digit", month: "long", year: "numeric" })}
       </p>
 
-      <h2>1. Responsable du traitement</h2>
+      <h2>1. Verantwortlicher</h2>
       <p>
         {LEGAL.companyName} {LEGAL.legalForm && <>({LEGAL.legalForm})</>}, {LEGAL.street}, {LEGAL.zip} {LEGAL.city},{" "}
         {LEGAL.country}
         <br />
-        Représentant légal : <Field value={LEGAL.owner} />
+        Vertreten durch: <Field value={LEGAL.owner} />
         <br />
-        E-mail : <a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a> · Téléphone : {LEGAL.phone}
+        E-Mail: <a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a> · Telefon: {LEGAL.phone}
       </p>
 
-      <h2>2. Aperçu</h2>
+      <h2>2. Überblick</h2>
       <p>
-        Nous ne traitons les données personnelles que dans la mesure nécessaire au fonctionnement de ce site,
-        au traitement des demandes et commandes, ou sur la base de votre consentement. Nous n&apos;utilisons
-        aucun cookie de suivi, d&apos;analyse ou publicitaire. Les polices sont servies depuis notre propre serveur.
+        Wir verarbeiten personenbezogene Daten nur, soweit dies zur Bereitstellung dieser Website, zur Bearbeitung von
+        Anfragen und Bestellungen oder aufgrund Ihrer Einwilligung nötig ist. Wir setzen weder Tracking- noch
+        Analyse- oder Werbe-Cookies ein. Schriftarten werden von unserem eigenen Server ausgeliefert; es erfolgt keine
+        Verbindung zu Schriftarten-Servern Dritter.
       </p>
 
-      <h2>3. Hébergement et journaux serveur</h2>
+      <h2>3. Hosting und Server-Logfiles</h2>
       {LEGAL.hostingName ? (
         <>
           <p>
-            Le site et son API sont hébergés chez {LEGAL.hostingName}
+            Die Website und die zugehörige Schnittstelle werden bei {LEGAL.hostingName}
             {LEGAL.hostingAddress ? `, ${LEGAL.hostingAddress}` : ""}
-            {LEGAL.hostingLocation ? ` (${LEGAL.hostingLocation})` : ""}. Lors de la consultation des pages,
-            des données techniques sont enregistrées dans les journaux serveur (adresse IP, date et heure, URL consultée,
-            volume de données, type de navigateur). Ces données sont nécessaires au fonctionnement sûr et stable du site.
+            {LEGAL.hostingLocation ? ` (${LEGAL.hostingLocation})` : ""} betrieben. Beim Aufruf der Seiten werden technisch
+            notwendige Daten in Server-Logfiles verarbeitet (IP-Adresse, Datum und Uhrzeit, aufgerufene URL,
+            übertragene Datenmenge, Browsertyp). Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (sicherer und stabiler
+            Betrieb). Mit dem Anbieter besteht ein Auftragsverarbeitungsvertrag.
           </p>
           <p>
-            Les données de commande, de demande et les images téléchargées sont stockées sur le même serveur.
+            Bestell- und Anfragedaten sowie hochgeladene Bilder der Speisekarte speichern wir auf demselben Server.
           </p>
         </>
       ) : (
         <>
           <p>
-            Le site et son API sont hébergés par Netlify, Inc. Lors de la consultation, des données techniques sont
-            enregistrées dans les journaux serveur (adresse IP, date et heure, URL, volume de données, navigateur).
+            Die Website und die zugehörige Schnittstelle werden bei Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723,
+            USA, betrieben. Beim Aufruf der Seiten werden technisch notwendige Daten in Server-Logfiles verarbeitet
+            (IP-Adresse, Datum und Uhrzeit, aufgerufene URL, übertragene Datenmenge, Browsertyp). Rechtsgrundlage ist
+            Art. 6 Abs. 1 lit. f DSGVO (sicherer und stabiler Betrieb). Eine Übermittlung in die USA stützt sich auf den
+            Angemessenheitsbeschluss zum EU-US Data Privacy Framework bzw. auf EU-Standardvertragsklauseln. Mit dem
+            Anbieter besteht ein Auftragsverarbeitungsvertrag.
           </p>
           <p>
-            Les données de commande sont stockées dans une base de données chez un hébergeur ; les images téléchargées
-            sont stockées sur le même service. Fournisseur et localisation : <Field value={null} />
+            Bestell- und Anfragedaten speichern wir in einer Datenbank bei einem Hosting-Dienstleister (Auftragsverarbeiter);
+            hochgeladene Bilder der Speisekarte liegen bei Vercel Blob. Bitte nennen Sie hier den aktuell eingesetzten
+            Datenbank-Anbieter und dessen Standort: <Field value={null} />
           </p>
         </>
       )}
 
-      <h2>4. Formulaire de contact et demandes</h2>
+      <h2>4. Kontaktformular und Anfragen</h2>
       <p>
-        Lorsque vous nous écrivez via le formulaire de contact, nous traitons votre nom, votre adresse e-mail,
-        éventuellement votre numéro de téléphone, le type d&apos;événement, la date, le nombre d&apos;invités et votre message
-        afin de répondre à votre demande. Le message est transmis par e-mail via{" "}
-        {LEGAL.emailProvider ? LEGAL.emailProvider : <Field value={null} />}. Nous supprimons les données dès que la
-        demande est traitée, sauf obligation légale de conservation.
+        Wenn Sie uns über das Kontaktformular schreiben, verarbeiten wir Ihren Namen, Ihre E-Mail-Adresse, optional Ihre
+        Telefonnummer, Veranstaltungstyp, -datum, Gästezahl und Ihre Nachricht, um Ihre Anfrage zu beantworten.
+        Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche Maßnahmen) bzw. lit. f (Beantwortung von
+        Anfragen). Die Nachricht wird per E-Mail über{" "}
+        {LEGAL.emailProvider ? LEGAL.emailProvider : <Field value={null} />} an uns übermittelt. Wir löschen die Daten,
+        sobald die Anfrage erledigt ist und keine gesetzlichen Aufbewahrungspflichten entgegenstehen.
       </p>
 
-      <h2>5. Commandes</h2>
+      <h2>5. Bestellungen</h2>
       <p>
-        Lors d&apos;une commande, nous traitons les coordonnées, les informations sur l&apos;événement et la livraison,
-        le contenu de la commande et le statut du paiement pour exécuter le contrat. Les obligations légales de
-        conservation nous imposent de conserver les pièces comptables pendant la durée légale applicable.
-        Aucune décision automatisée n&apos;est effectuée.
+        Bei einer Bestellung verarbeiten wir Kontaktdaten, ggf. Firmenangaben, Veranstaltungs- und Lieferadresse,
+        Bestellinhalt und Zahlungsstatus, um den Vertrag zu erfüllen (Art. 6 Abs. 1 lit. b DSGVO). Handels- und
+        steuerrechtliche Aufbewahrungspflichten (z. B. § 147 AO, § 257 HGB) verpflichten uns, Buchungsbelege bis zu zehn
+        Jahre aufzubewahren (Art. 6 Abs. 1 lit. c DSGVO). Zahlungen erfolgen nach den im Bestellprozess angegebenen
+        Zahlungswegen. Eine automatisierte Entscheidungsfindung findet nicht statt.
       </p>
 
-      <h2>6. Stockage dans votre navigateur</h2>
-      <p>Nous stockons les éléments suivants localement dans votre navigateur :</p>
+      <h2>6. Speicherung in Ihrem Browser</h2>
+      <p>Wir speichern folgende Einträge lokal in Ihrem Browser (§ 25 Abs. 2 Nr. 2 TDDDG, soweit unbedingt erforderlich):</p>
       <ul>
         <li>
-          <code>lc_language</code> : votre langue choisie (français/anglais).
+          <code>lacannelle_language</code>: Ihre gewählte Sprache (Deutsch/Englisch).
         </li>
         <li>
-          <code>lc_consent_v1</code> : votre choix concernant les contenus externes (voir section 7).
+          <code>lacannelle_consent_v1</code>: Ihre Entscheidung zu externen Inhalten (siehe Abschnitt 7).
         </li>
         <li>
-          Uniquement pour l&apos;espace d&apos;administration : un cookie de session (<code>admin_token</code>).
-          Les visiteurs du site public ne le reçoivent pas.
+          Nur für den Administrationsbereich: ein Sitzungs-Cookie (<code>admin_token</code>) bzw. ein Anmelde-Token.
+          Besucher der öffentlichen Seiten erhalten diese nicht.
         </li>
       </ul>
 
-      <h2>7. Contenus externes (uniquement avec votre consentement)</h2>
+      <h2>7. Externe Inhalte (nur mit Ihrer Einwilligung)</h2>
       <p>
-        Les services suivants ne sont chargés qu&apos;après votre accord via la bannière de consentement ou le
-        bouton de chargement. Votre adresse IP est alors transmise au fournisseur.
+        Die folgenden Dienste werden erst geladen, wenn Sie im Hinweis zu Beginn Ihres Besuchs zugestimmt oder den
+        Platzhalter bestätigt haben. Rechtsgrundlage ist Ihre Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO und § 25
+        Abs. 1 TDDDG. Dabei wird mindestens Ihre IP-Adresse an den Anbieter übertragen, teils in die USA.
       </p>
       <ul>
         <li>
-          <strong>Google Maps</strong> (carte sur la page contact) : Google Ireland Limited / Google LLC.{" "}
+          <strong>Google Maps</strong> (Kartenansicht auf der Kontaktseite): Google Ireland Limited, Gordon House,
+          Barrow Street, Dublin 4, Irland, sowie Google LLC, USA.{" "}
           <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
-            Politique de confidentialité
+            Datenschutzhinweise
           </a>
         </li>
         <li>
-          <strong>Publications Instagram</strong> (publications intégrées, si configurées) : Meta Platforms Ireland
-          Limited / Meta Platforms, Inc.{" "}
+          <strong>Instagram-Beiträge</strong> (eingebettete Beiträge, falls konfiguriert): Meta Platforms Ireland
+          Limited, Merrion Road, Dublin 4, Irland, sowie Meta Platforms, Inc., USA.{" "}
           <a href="https://privacycenter.instagram.com/policy" target="_blank" rel="noopener noreferrer">
-            Politique de confidentialité
+            Datenschutzhinweise
           </a>
         </li>
         <li>
-          <strong>Cloudflare Turnstile</strong> (protection anti-spam du formulaire de commande) : Cloudflare, Inc.
-          Des caractéristiques techniques de votre navigateur sont analysées pour distinguer les humains des robots.{" "}
+          <strong>Cloudflare Turnstile</strong> (Spam-Schutz im Bestellformular, falls aktiviert): Cloudflare, Inc., 101
+          Townsend St, San Francisco, CA 94107, USA. Es werden technische Merkmale Ihres Browsers ausgewertet, um
+          Menschen von automatisierten Zugriffen zu unterscheiden.{" "}
           <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">
-            Politique de confidentialité
+            Datenschutzhinweise
           </a>
         </li>
       </ul>
       <p>
-        Vous pouvez modifier votre consentement à tout moment : <OpenConsentSettings />
+        Ihre Einwilligung können Sie jederzeit mit Wirkung für die Zukunft ändern: <OpenConsentSettings />
       </p>
 
-      <h2>8. Services liés</h2>
+      <h2>8. Verlinkte Dienste</h2>
       <p>
-        Les liens vers Instagram et TikTok sont de simples renvois. Les données ne sont transmises à ces fournisseurs
-        que lorsque vous cliquez sur le lien ; leurs conditions de confidentialité s&apos;appliquent alors.
+        Links zu Instagram und TikTok sind einfache Verweise. Daten werden an diese Anbieter erst übertragen, wenn Sie
+        den Link anklicken; ab dann gelten deren Datenschutzbestimmungen.
       </p>
 
-      <h2>9. Vos droits</h2>
-      <p>Vous disposez des droits suivants concernant vos données personnelles :</p>
+      <h2>9. Ihre Rechte</h2>
+      <p>Sie haben gegenüber uns folgende Rechte hinsichtlich Ihrer personenbezogenen Daten:</p>
       <ul>
-        <li>Accès, rectification, suppression, limitation du traitement</li>
-        <li>Portabilité des données</li>
-        <li>Opposition au traitement fondé sur des intérêts légitimes</li>
-        <li>Retrait de votre consentement à tout moment</li>
+        <li>Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18)</li>
+        <li>Datenübertragbarkeit (Art. 20)</li>
+        <li>
+          Widerspruch gegen Verarbeitungen auf Grundlage berechtigter Interessen (Art. 21 DSGVO), wenn sich aus Ihrer
+          besonderen Situation Gründe ergeben
+        </li>
+        <li>Widerruf erteilter Einwilligungen mit Wirkung für die Zukunft (Art. 7 Abs. 3 DSGVO)</li>
       </ul>
       <p>
-        Veuillez nous contacter à <a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a>. Vous pouvez également
-        déposer une plainte auprès de l&apos;Instance Nationale de Protection des Données Personnelles (INPDP), Tunis.
+        Bitte wenden Sie sich dazu an <a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a>. Außerdem können Sie sich bei
+        einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel bei der Landesbeauftragten für Datenschutz und
+        Informationsfreiheit Nordrhein-Westfalen, Kavalleriestraße 2–4, 40213 Düsseldorf.
       </p>
 
-      <h2>10. Modifications</h2>
+      <h2>10. Änderungen</h2>
       <p>
-        Nous adaptons cette politique lorsque nos services ou la législation évoluent. La version publiée ici fait foi.
+        Wir passen diese Erklärung an, wenn sich unsere Dienste oder die Rechtslage ändern. Es gilt die jeweils hier
+        veröffentlichte Fassung.
       </p>
     </LegalShell>
   );

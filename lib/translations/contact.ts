@@ -1,17 +1,17 @@
 import type { BaseLanguage as Language } from '../hooks/useTranslation';
 
 const base = {
-  nav: {
-    about: 'About',
-    services: 'Services',
-    menus: 'Menus',
-    contact: 'Contact',
-    connect: 'Connect',
-    order: 'Order Now'
+  nav: { 
+    about: 'About', 
+    services: 'Services', 
+    menus: 'Menus', 
+    contact: 'Contact', 
+    connect: 'Connect', 
+    order: 'Order Now' 
   },
-  hero: {
-    title: 'Get in Touch',
-    subtitle: "Let's create something extraordinary together"
+  hero: { 
+    title: 'Get in Touch', 
+    subtitle: "Let's create something extraordinary together" 
   },
   quickOrder: {
     title: 'Quick Order',
@@ -45,19 +45,19 @@ const base = {
   },
   contactInfo: {
     title: 'Contact Information',
-    phone: '+49 345 1234567',
-    mobile: '+49 345 1234567',
-    email: 'info@la-cannelle.de',
-    address: 'Halle (Saale), Deutschland',
+    phone: '02133 978 2992',
+    mobile: '0163 599 7062',
+    email: 'booking@la-cannelle.com',
+    address: 'Borsigstrasse 2, 41541 Dormagen',
     hours: {
       title: 'Business Hours',
       weekdays: 'Monday - Friday: 9:00 AM - 6:00 PM',
-      saturday: 'Saturday: 9:00 AM - 6:00 PM',
+      saturday: 'Saturday: 10:00 AM - 4:00 PM',
       sunday: 'Sunday: Closed',
     },
   },
-  success: {
-    message: 'Thank you for reaching out! We will get back to you soon.'
+  success: { 
+    message: 'Thank you for reaching out! We will get back to you soon.' 
   },
   alerts: {
     invalidEmail: 'Please enter a valid email address.',
@@ -65,9 +65,9 @@ const base = {
     failedToSend: 'Failed to send. Please try again.',
   },
   placeholders: {
-    name: 'Ahmed Ben Ali',
-    email: 'ahmed@example.com',
-    phone: '+216 50 123 456',
+    name: 'John Smith',
+    email: 'john@example.com',
+    phone: '+49 123 456 789',
     guests: '50',
     message: 'Tell us about your event and any special requirements...',
   }
@@ -75,79 +75,79 @@ const base = {
 
 export const contactTranslations: Record<Language, typeof base> = {
   EN: base,
-  FR: {
+  DE: {
     ...base,
     nav: {
-      about: 'À propos',
-      services: 'Services',
+      about: 'Über uns',
+      services: 'Dienstleistungen',
       menus: 'Menus',
-      contact: 'Contact',
-      connect: 'Espace client',
-      order: 'Commander',
+      contact: 'Kontakt',
+      connect: 'Verbinden',
+      order: 'Jetzt bestellen',
     },
-    hero: {
-      title: 'Contactez-nous',
-      subtitle: 'Créons ensemble quelque chose d\'extraordinaire'
+    hero: { 
+      title: 'Kontaktieren Sie uns', 
+      subtitle: 'Lassen Sie uns gemeinsam etwas Besonderes schaffen' 
     },
     quickOrder: {
-      title: 'Commande rapide',
-      subtitle: 'Besoin d\'aide immédiate ? Passez une commande rapide',
-      button: 'Commander maintenant',
+      title: 'Schnellbestellung',
+      subtitle: 'Brauchen Sie sofort Hilfe? Geben Sie eine Schnellbestellung auf',
+      button: 'Jetzt schnell bestellen',
     },
     social: {
-      title: 'Suivez-nous',
+      title: 'Folgen Sie uns',
       instagram: 'Instagram',
       tiktok: 'TikTok',
     },
     location: {
-      title: 'Notre emplacement',
-      loading: 'Chargement de Google Maps...',
-      openMap: 'Ouvrir dans Google Maps',
+      title: 'Unser Standort',
+      loading: 'Google Maps wird geladen...',
+      openMap: 'In Google Maps öffnen',
     },
     contactForm: {
       ...base.contactForm,
-      title: 'Envoyez-nous un message',
-      name: 'Nom complet',
-      email: 'Adresse e-mail',
-      phone: 'Numéro de téléphone',
-      eventType: 'Type d\'événement',
-      eventTypePlaceholder: 'Sélectionnez le type d\'événement',
-      eventDate: 'Date de l\'événement',
-      invalidEventDate: 'Veuillez choisir aujourd\'hui ou une date future.',
-      guests: 'Nombre d\'invités',
-      message: 'Votre message',
-      eventTypes: ['Événement d\'entreprise', 'Mariage', 'Fête privée', 'Conférence', 'Lancement de produit', 'Autre'],
-      button: 'Envoyer le message',
-      submit: 'Envoyer le message',
+      title: 'Senden Sie uns eine Nachricht',
+      name: 'Vollständiger Name',
+      email: 'E-Mail-Adresse',
+      phone: 'Telefonnummer',
+      eventType: 'Veranstaltungstyp',
+      eventTypePlaceholder: 'Veranstaltungstyp wählen',
+      eventDate: 'Veranstaltungsdatum',
+      invalidEventDate: 'Bitte wählen Sie heute oder ein zukünftiges Datum.',
+      guests: 'Anzahl der Gäste',
+      message: 'Ihre Nachricht',
+      eventTypes: ['Firmenevent', 'Hochzeit', 'Private Feier', 'Konferenz', 'Produktvorstellung', 'Andere'],
+      button: 'Nachricht senden',
+      submit: 'Nachricht senden',
     },
     contactInfo: {
       ...base.contactInfo,
-      title: 'Coordonnées',
-      phone: '+49 345 1234567',
-      mobile: '+49 345 1234567',
-      email: 'info@la-cannelle.de',
-      address: 'Halle (Saale), Deutschland',
+      title: 'Kontaktinformationen',
+      phone: '+49 2133 978 2992',
+      mobile: '+49 163 599 7062',
+      email: 'booking@la-cannelle.com',
+      address: 'Borsigstraße 2, 41541 Dormagen',
       hours: {
-        title: 'Horaires d\'ouverture',
-        weekdays: 'Lundi - Vendredi : 9h00 - 18h00',
-        saturday: 'Samedi : 9h00 - 18h00',
-        sunday: 'Dimanche : Fermé',
+        title: 'Geschäftszeiten',
+        weekdays: 'Montag - Freitag: 9:00 - 18:00 Uhr',
+        saturday: 'Samstag: 10:00 - 16:00 Uhr',
+        sunday: 'Sonntag: Geschlossen',
       },
     },
-    success: {
-      message: 'Merci pour votre message ! Nous vous répondrons bientôt.'
+    success: { 
+      message: 'Vielen Dank für Ihre Nachricht! Wir melden uns bald bei Ihnen.' 
     },
     alerts: {
-      invalidEmail: 'Veuillez saisir une adresse e-mail valide.',
-      invalidPhone: 'Veuillez saisir un numéro de téléphone valide.',
-      failedToSend: 'Échec de l\'envoi. Veuillez réessayer.',
+      invalidEmail: 'Bitte geben Sie eine gültige E-Mail-Adresse ein.',
+      invalidPhone: 'Bitte geben Sie eine gültige Telefonnummer ein.',
+      failedToSend: 'Senden fehlgeschlagen. Bitte versuchen Sie es erneut.',
     },
     placeholders: {
-      name: 'Ahmed Ben Ali',
-      email: 'ahmed@example.com',
-      phone: '+216 50 123 456',
+      name: 'Max Mustermann',
+      email: 'max@example.com',
+      phone: '+49 123 456 789',
       guests: '50',
-      message: 'Parlez-nous de votre événement et de vos besoins particuliers...',
+      message: 'Erzählen Sie uns von Ihrer Veranstaltung und besonderen Anforderungen...',
     }
   },
 };

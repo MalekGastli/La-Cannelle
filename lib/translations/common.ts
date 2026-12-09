@@ -13,10 +13,10 @@ type CommonTranslations = Record<
       order: string;
     };
     accessibility: {
-      switchToFrench: string;
+      switchToGerman: string;
       switchToEnglish: string;
       englishFlagAlt: string;
-      frenchFlagAlt: string;
+      germanFlagAlt: string;
     };
     footer: {
       quickLinks: string;
@@ -54,10 +54,10 @@ export const commonTranslations: CommonTranslations = {
       order: 'Order',
     },
     accessibility: {
-      switchToFrench: 'Switch to French',
+      switchToGerman: 'Switch to German',
       switchToEnglish: 'Switch to English',
       englishFlagAlt: 'English flag',
-      frenchFlagAlt: 'French flag',
+      germanFlagAlt: 'German flag',
     },
     footer: {
       quickLinks: 'Quick Links',
@@ -65,10 +65,10 @@ export const commonTranslations: CommonTranslations = {
       followUs: 'Follow Us',
       brandTitle: 'La Cannelle',
       brandTagline: 'Creating unforgettable culinary experiences',
-      contactPhone: '+49 345 1234567',
-      contactEmail: 'info@la-cannelle.de',
-      contactAddress: 'Halle (Saale), Deutschland',
-      copyright: '© 2026 La Cannelle Catering GmbH. All rights reserved.',
+      contactPhone: '+49 2133 978 2992',
+      contactEmail: 'booking@la-cannelle.com',
+      contactAddress: 'Borsigstrasse 2, 41541 Dormagen',
+      copyright: '(c) 2025 La Cannelle Catering. All rights reserved.',
       social: {
         instagram: 'Instagram',
         tiktok: 'TikTok',
@@ -81,42 +81,42 @@ export const commonTranslations: CommonTranslations = {
       backToHome: 'Back to Home',
     },
   },
-  FR: {
+  DE: {
     nav: {
-      home: 'Accueil',
-      about: 'À propos',
-      services: 'Services',
+      home: 'Startseite',
+      about: 'Über uns',
+      services: 'Dienstleistungen',
       menus: 'Menus',
-      contact: 'Contact',
-      connect: 'Connexion',
-      order: 'Commander',
+      contact: 'Kontakt',
+      connect: 'Verbinden',
+      order: 'Bestellen',
     },
     accessibility: {
-      switchToFrench: 'Passer au français',
-      switchToEnglish: 'Passer à l\'anglais',
-      englishFlagAlt: 'Drapeau anglais',
-      frenchFlagAlt: 'Drapeau français',
+      switchToGerman: 'Zur deutschen Sprache wechseln',
+      switchToEnglish: 'Zur englischen Sprache wechseln',
+      englishFlagAlt: 'Englische Flagge',
+      germanFlagAlt: 'Deutsche Flagge',
     },
     footer: {
-      quickLinks: 'Liens rapides',
-      contact: 'Contact',
-      followUs: 'Suivez-nous',
+      quickLinks: 'Schnellzugriff',
+      contact: 'Kontakt',
+      followUs: 'Folgen Sie uns',
       brandTitle: 'La Cannelle',
-      brandTagline: 'L\'éclat du goût, livré avec soin',
-      contactPhone: '+49 345 1234567',
-      contactEmail: 'info@la-cannelle.de',
-      contactAddress: 'Halle (Saale), Deutschland',
-      copyright: '© 2026 La Cannelle Catering GmbH. Tous droits réservés.',
+      brandTagline: 'Unvergessliche kulinarische Erlebnisse',
+      contactPhone: '+49 2133 978 2992',
+      contactEmail: 'booking@la-cannelle.com',
+      contactAddress: 'Borsigstrasse 2, 41541 Dormagen',
+      copyright: '(c) 2025 La Cannelle Catering. Alle Rechte vorbehalten.',
       social: {
         instagram: 'Instagram',
         tiktok: 'TikTok',
       },
     },
     buttons: {
-      next: 'Suivant',
-      back: 'Retour',
-      confirm: 'Confirmer',
-      backToHome: 'Retour à l\'accueil',
+      next: 'Weiter',
+      back: 'Zurück',
+      confirm: 'Bestätigen',
+      backToHome: 'Zurück zur Startseite',
     },
   },
 };

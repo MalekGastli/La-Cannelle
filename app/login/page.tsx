@@ -56,10 +56,10 @@ function LoginInner() {
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(166,146,86,0.22),transparent_60%)]" />
       <div className="relative w-full max-w-md rounded-3xl border border-white/10 bg-[#1b1510]/90 shadow-[0_30px_90px_rgba(0,0,0,0.55)] backdrop-blur p-8 sm:p-10">
         <Image
-          src="/images/brand/eclat-logo-white.svg"
+          src="/images/logo-header-dark.png"
           alt="La Cannelle"
-          width={240}
-          height={60}
+          width={1438}
+          height={439}
           priority
           quality={100}
           className="mx-auto h-auto w-full max-w-[260px] object-contain"
@@ -75,7 +75,7 @@ function LoginInner() {
               name="login"
               id="login"
               type="email"
-              placeholder="nom@la-cannelle.de"
+              placeholder="name@lacannelle.com"
               autoComplete="username"
               required
               className="w-full px-4 py-3 rounded-xl border border-white/15 bg-white/5 text-white placeholder:text-white/30 focus:outline-none focus:ring-2 focus:ring-[color:var(--accent)]/40 focus:border-[color:var(--accent)]"
@@ -104,29 +104,6 @@ function LoginInner() {
         </form>
 
         {error && <p className="mt-4 text-sm text-red-400">{error}</p>}
-
-        <div className="mt-6 border-t border-white/10 pt-5">
-          <button
-            type="button"
-            onClick={async () => {
-              setLoading(true)
-              setError('')
-              const res = await fetch('/api/admin/login', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ login: 'demo@la-cannelle.de', password: 'demo2026' }),
-                credentials: 'include',
-              })
-              setLoading(false)
-              if (res.ok) { window.location.href = nextUrl } else { setError('Demo login failed') }
-            }}
-            disabled={loading}
-            className="w-full py-3 rounded-xl border border-[color:var(--accent)]/30 bg-[color:var(--accent)]/10 text-[color:var(--accent)] text-sm font-semibold uppercase tracking-[0.15em] hover:bg-[color:var(--accent)]/20 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
-          >
-            Accès démo
-          </button>
-          <p className="mt-2 text-center text-xs text-white/40">Connexion sans mot de passe pour explorer le tableau de bord</p>
-        </div>
       </div>
     </div>
   )

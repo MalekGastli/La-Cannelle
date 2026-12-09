@@ -129,10 +129,10 @@ export default function AdminLayout({
           <div className="flex items-center justify-between p-6 border-b border-white/10">
             <div className="text-2xl">
               <Image
-                src="/images/brand/eclat-logo-white.svg"
+                src="/images/logo-header-dark.png"
                 alt="La Cannelle"
-                width={240}
-                height={60}
+                width={1438}
+                height={439}
                 priority
                 quality={100}
                 className="h-auto max-w-[240px] w-auto object-contain"
@@ -184,8 +184,8 @@ export default function AdminLayout({
               <button
                 type="button"
                 onClick={signOut}
-                aria-label={L(language, 'Déconnexion', 'Sign out')}
-                title={L(language, 'Déconnexion', 'Sign out')}
+                aria-label={L(language, 'Abmelden', 'Sign out')}
+                title={L(language, 'Abmelden', 'Sign out')}
                 className="shrink-0 rounded-lg p-2 text-white/60 transition-colors hover:bg-white/10 hover:text-white"
               >
                 <LogOut size={18} />

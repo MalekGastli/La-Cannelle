@@ -4,26 +4,26 @@ import { TERMS } from "@/lib/legal/terms";
 import { LEGAL } from "@/lib/config/legal";
 
 export const metadata: Metadata = {
-  title: "CGV | La Cannelle",
+  title: "AGB | La Cannelle",
   robots: { index: true, follow: true },
 };
 
 export default function AgbPage() {
   return (
-    <LegalShell title="Conditions Générales de Vente">
+    <LegalShell title="Allgemeine Geschäftsbedingungen">
       <p>
-        Les présentes conditions s&apos;appliquent aux commandes passées auprès de {LEGAL.companyName}, {LEGAL.street}, {LEGAL.zip} {LEGAL.city}.
+        Diese Bedingungen gelten für Bestellungen bei {LEGAL.companyName}, {LEGAL.street}, {LEGAL.zip} {LEGAL.city}.
       </p>
-      {TERMS.FR.map((section, index) => (
+      {TERMS.DE.map((section, index) => (
         <section key={section.title}>
           <h2>
-            Article {index + 1} — {section.title}
+            § {index + 1} {section.title}
           </h2>
           <p>{section.text}</p>
         </section>
       ))}
       <p>
-        Pour toute question relative à ces conditions, contactez-nous à <a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a>.
+        Fragen zu diesen Bedingungen beantworten wir unter <a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a>.
       </p>
     </LegalShell>
   );
