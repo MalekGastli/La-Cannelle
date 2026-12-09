@@ -725,11 +725,11 @@ export default function OrderPage() {
       fromPerGuest: (price: any) => {
         // Keep legacy key name but remove "Ab/From" prefix.
         const shown = Number.isFinite(Number(price)) ? Number(price).toFixed(2) : price;
-        return P(language, { DE: `€${shown}/Gast`, EN: `€${shown}/guest`, FR: `€${shown}/convive`, TR: `kişi başı €${shown}` });
+        return L(language, `€${shown}/Gast`, `€${shown}/guest`);
       },
       customPricing: L(language, 'Preis auf Anfrage', 'Custom Pricing'),
       exclVat: L(language, 'zzgl. MwSt.', 'Excl. VAT'),
-      guestMinimum: (count: any) => P(language, { DE: `${count} Gäste Minimum`, EN: `${count} Guest Minimum`, FR: `Minimum ${count} convives`, TR: `En az ${count} misafir` }),
+      guestMinimum: (count: any) => L(language, `${count} Gäste Minimum`, `${count} Guest Minimum`),
       selectFood: L(language, 'Speisen auswählen', 'Select Food'),
       optionalAccessoriesTitle: L(language, 'Optionales Zubehör', 'Optional Accessories'),
       optionalAccessoriesSubtitle: L(language, 'Wählen Sie Teller, Besteck und weiteres Zubehör für Ihr Event', 'Select plates, cutlery, and other accessories for your event'),
@@ -2130,12 +2130,9 @@ export default function OrderPage() {
       if (subtotal < MIN_ORDER_VALUE) {
         showNotification(
           'error',
-          P(language, {
-            DE: `Der Mindestbestellwert beträgt ${MIN_ORDER_VALUE} € (netto). Aktuell: ${subtotal.toFixed(2)} €.`,
-            EN: `The minimum order value is €${MIN_ORDER_VALUE} (excl. VAT). Currently: €${subtotal.toFixed(2)}.`,
-            FR: `La valeur minimale de commande est de ${MIN_ORDER_VALUE} € HT. Actuellement : ${subtotal.toFixed(2)} €.`,
-            TR: `Asgari sipariş tutarı ${MIN_ORDER_VALUE} € (KDV hariç). Şu an: ${subtotal.toFixed(2)} €.`,
-          }),
+          L(language,
+            `Der Mindestbestellwert beträgt ${MIN_ORDER_VALUE} € (netto). Aktuell: ${subtotal.toFixed(2)} €.`,
+            `The minimum order value is €${MIN_ORDER_VALUE} (excl. VAT). Currently: €${subtotal.toFixed(2)}.`),
           4000
         );
         return;
@@ -3062,8 +3059,7 @@ export default function OrderPage() {
                   {categoryTitle}
                 </h2>
                 <p className="text-gray-600">
-                  {P(language, { DE: `Wählen Sie aus den verfügbaren Optionen für ${categoryTitle.toLowerCase()}`, EN: `Select from available options for ${categoryTitle.toLowerCase()}`, FR: `Choisissez parmi les options disponibles pour ${categoryTitle.toLowerCase()}`, TR: `${categoryTitle.toLowerCase()} için mevcut seçeneklerden seçin` })
-                  }
+                  {L(language, `Wählen Sie aus den verfügbaren Optionen für ${categoryTitle.toLowerCase()}`, `Select from available options for ${categoryTitle.toLowerCase()}`)}
                 </p>
               </div>
               <div className="text-sm text-gray-500">

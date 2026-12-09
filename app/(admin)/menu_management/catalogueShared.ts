@@ -50,7 +50,7 @@ export const euro = (value: number | null | undefined, locale: string) =>
 
 export const hasTranslations = (p: Pick<Product, 'translations'>) => {
   const t = p.translations || {};
-  return ['EN', 'FR', 'TR'].every((l) => Boolean((t as any)[l]?.name));
+  return ['EN'].every((l) => Boolean((t as any)[l]?.name));
 };
 
 /** Downscale a picked photo so the upload stays small, returns a JPEG data URL. */

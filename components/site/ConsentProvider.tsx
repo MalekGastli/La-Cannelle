@@ -132,12 +132,7 @@ function ConsentBanner() {
       </div>
       {external !== null && (
         <p className="mt-3 text-xs text-black/55">
-          {P(language, {
-            DE: `Aktuell: externe Inhalte ${external ? "erlaubt" : "nicht erlaubt"}.`,
-            EN: `Currently: external content ${external ? "allowed" : "not allowed"}.`,
-            FR: `Actuellement : contenus externes ${external ? "autorisés" : "non autorisés"}.`,
-            TR: `Şu anda: harici içerikler ${external ? "izinli" : "izinli değil"}.`,
-          })}
+          {L(language, `Aktuell: externe Inhalte ${external ? "erlaubt" : "nicht erlaubt"}.`, `Currently: external content ${external ? "allowed" : "not allowed"}.`)}
         </p>
       )}
     </div>
@@ -164,20 +159,10 @@ export function ConsentGate({
   return (
     <div className={`flex flex-col items-start justify-center gap-3 bg-[#e5dfd4] p-6 text-[#1a1410] ${className ?? ""}`}>
       <p className="font-display text-xl">
-        {P(language, {
-          DE: `${service} wird erst nach Ihrer Zustimmung geladen`,
-          EN: `${service} loads only after you agree`,
-          FR: `${service} ne se charge qu'après votre accord`,
-          TR: `${service} yalnızca onayınızdan sonra yüklenir`,
-        })}
+        {L(language, `${service} wird erst nach Ihrer Zustimmung geladen`, `${service} loads only after you agree`)}
       </p>
       <p className="max-w-md text-sm leading-relaxed text-black/70">
-        {P(language, {
-          DE: `Beim Laden überträgt Ihr Browser Daten, etwa Ihre IP-Adresse, an ${provider}. Mehr dazu in der `,
-          EN: `Loading it sends data such as your IP address from your browser to ${provider}. More in the `,
-          FR: `Son chargement transmet des données, comme votre adresse IP, de votre navigateur à ${provider}. Plus d'informations dans la `,
-          TR: `Yüklendiğinde tarayıcınız IP adresiniz gibi verileri ${provider} sağlayıcısına iletir. Daha fazlası için: `,
-        })}
+        {L(language, `Beim Laden überträgt Ihr Browser Daten, etwa Ihre IP-Adresse, an ${provider}. Mehr dazu in der `, `Loading it sends data such as your IP address from your browser to ${provider}. More in the `)}
         <Link href="/datenschutz" className="underline underline-offset-4">
           {L(language, "Datenschutzerklärung", "privacy policy")}
         </Link>

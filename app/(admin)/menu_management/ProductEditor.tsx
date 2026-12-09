@@ -30,13 +30,11 @@ export type ProductDraft = {
   menuIds: number[];
   image: string | null;
   imageChanged: boolean;
-  translations: Record<'EN' | 'FR' | 'TR', { name: string; description: string }>;
+  translations: Record<'EN', { name: string; description: string }>;
 };
 
-const LANGS: Array<{ key: 'EN' | 'FR' | 'TR'; label: string }> = [
+const LANGS: Array<{ key: 'EN'; label: string }> = [
   { key: 'EN', label: 'English' },
-  { key: 'FR', label: 'Français' },
-  { key: 'TR', label: 'Türkçe' },
 ];
 
 export const emptyDraft = (): ProductDraft => ({
@@ -53,7 +51,7 @@ export const emptyDraft = (): ProductDraft => ({
   menuIds: [],
   image: null,
   imageChanged: false,
-  translations: { EN: { name: '', description: '' }, FR: { name: '', description: '' }, TR: { name: '', description: '' } },
+  translations: { EN: { name: '', description: '' } },
 });
 
 export const draftFromProduct = (p: Product): ProductDraft => ({
@@ -72,14 +70,12 @@ export const draftFromProduct = (p: Product): ProductDraft => ({
   imageChanged: false,
   translations: {
     EN: { name: p.translations?.EN?.name || '', description: p.translations?.EN?.description || '' },
-    FR: { name: p.translations?.FR?.name || '', description: p.translations?.FR?.description || '' },
-    TR: { name: p.translations?.TR?.name || '', description: p.translations?.TR?.description || '' },
   },
 });
 
 export const draftToPayload = (d: ProductDraft) => {
   const translations: Record<string, { name?: string; description?: string }> = {};
-  (['EN', 'FR', 'TR'] as const).forEach((l) => {
+  (['EN'] as const).forEach((l) => {
     const { name, description } = d.translations[l];
     if (name.trim() || description.trim()) translations[l] = { name: name.trim(), description: description.trim() };
   });
@@ -144,7 +140,7 @@ export default function ProductEditor({
 }) {
   const [d, setD] = useState<ProductDraft>(initial);
   const [showTranslations, setShowTranslations] = useState(
-    Boolean(initial.translations.EN.name || initial.translations.FR.name || initial.translations.TR.name)
+    Boolean(initial.translations.EN.name)
   );
   const [imageError, setImageError] = useState('');
   const isDe = language === 'DE';
@@ -181,7 +177,7 @@ export default function ProductEditor({
 
   const fillSuggestions = () => {
     const next = { ...d.translations };
-    (['EN', 'FR', 'TR'] as const).forEach((l) => {
+    (['EN'] as const).forEach((l) => {
       const name = productName(l, d.name);
       const description = productDesc(l, d.description);
       next[l] = {

@@ -174,6 +174,5 @@ const ALLERGEN_NAMES: Record<string, { FR: string; TR: string }> = {
   Molluscs: { FR: 'Mollusques', TR: 'Yumuşakçalar' },
 };
 
-/** Allergen label for French / Turkish (English and German are stored with the product). */
-export const allergenName = (language: Language, english: string): string =>
-  language === 'FR' || language === 'TR' ? ALLERGEN_NAMES[english]?.[language] ?? english : english;
+/** Allergen label (English and German are stored with the product). */
+export const allergenName = (_language: Language, english: string): string => english;
