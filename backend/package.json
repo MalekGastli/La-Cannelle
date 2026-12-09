@@ -1,7 +1,7 @@
 {
-  "name": "catering-backend",
+  "name": "eclat-traiteur-backend",
   "version": "1.0.0",
-  "description": "Backend API for catering management system",
+  "description": "Backend API for Éclat Traiteur catering management system",
   "main": "dist/src/server.js",
   "scripts": {
     "dev": "tsx watch src/server.ts",

@@ -147,7 +147,7 @@ export default function ProductEditor({
     Boolean(initial.translations.EN.name || initial.translations.FR.name || initial.translations.TR.name)
   );
   const [imageError, setImageError] = useState('');
-  const isDe = language === 'DE';
+  const isDe = language === 'FR';
   const set = (patch: Partial<ProductDraft>) => setD((prev) => ({ ...prev, ...patch }));
 
   const price = Number(String(d.price).replace(',', '.')) || 0;

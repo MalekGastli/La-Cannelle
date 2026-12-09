@@ -13,10 +13,10 @@ type CommonTranslations = Record<
       order: string;
     };
     accessibility: {
-      switchToGerman: string;
+      switchToFrench: string;
       switchToEnglish: string;
       englishFlagAlt: string;
-      germanFlagAlt: string;
+      frenchFlagAlt: string;
     };
     footer: {
       quickLinks: string;
@@ -54,21 +54,21 @@ export const commonTranslations: CommonTranslations = {
       order: 'Order',
     },
     accessibility: {
-      switchToGerman: 'Switch to German',
+      switchToFrench: 'Switch to French',
       switchToEnglish: 'Switch to English',
       englishFlagAlt: 'English flag',
-      germanFlagAlt: 'German flag',
+      frenchFlagAlt: 'French flag',
     },
     footer: {
       quickLinks: 'Quick Links',
       contact: 'Contact',
       followUs: 'Follow Us',
-      brandTitle: 'La Cannelle',
+      brandTitle: 'Éclat Traiteur',
       brandTagline: 'Creating unforgettable culinary experiences',
-      contactPhone: '+49 2133 978 2992',
-      contactEmail: 'booking@la-cannelle.com',
-      contactAddress: 'Borsigstrasse 2, 41541 Dormagen',
-      copyright: '(c) 2025 La Cannelle Catering. All rights reserved.',
+      contactPhone: '+216 98 653 910',
+      contactEmail: 'contact@eclat-traiteur.com',
+      contactAddress: 'Tunis, Tunisie',
+      copyright: '© 2026 Éclat Traiteur SARL. All rights reserved.',
       social: {
         instagram: 'Instagram',
         tiktok: 'TikTok',
@@ -81,42 +81,42 @@ export const commonTranslations: CommonTranslations = {
       backToHome: 'Back to Home',
     },
   },
-  DE: {
+  FR: {
     nav: {
-      home: 'Startseite',
-      about: 'Über uns',
-      services: 'Dienstleistungen',
+      home: 'Accueil',
+      about: 'À propos',
+      services: 'Services',
       menus: 'Menus',
-      contact: 'Kontakt',
-      connect: 'Verbinden',
-      order: 'Bestellen',
+      contact: 'Contact',
+      connect: 'Connexion',
+      order: 'Commander',
     },
     accessibility: {
-      switchToGerman: 'Zur deutschen Sprache wechseln',
-      switchToEnglish: 'Zur englischen Sprache wechseln',
-      englishFlagAlt: 'Englische Flagge',
-      germanFlagAlt: 'Deutsche Flagge',
+      switchToFrench: 'Passer au français',
+      switchToEnglish: 'Passer à l\'anglais',
+      englishFlagAlt: 'Drapeau anglais',
+      frenchFlagAlt: 'Drapeau français',
     },
     footer: {
-      quickLinks: 'Schnellzugriff',
-      contact: 'Kontakt',
-      followUs: 'Folgen Sie uns',
-      brandTitle: 'La Cannelle',
-      brandTagline: 'Unvergessliche kulinarische Erlebnisse',
-      contactPhone: '+49 2133 978 2992',
-      contactEmail: 'booking@la-cannelle.com',
-      contactAddress: 'Borsigstrasse 2, 41541 Dormagen',
-      copyright: '(c) 2025 La Cannelle Catering. Alle Rechte vorbehalten.',
+      quickLinks: 'Liens rapides',
+      contact: 'Contact',
+      followUs: 'Suivez-nous',
+      brandTitle: 'Éclat Traiteur',
+      brandTagline: 'L\'éclat du goût, livré avec soin',
+      contactPhone: '+216 98 653 910',
+      contactEmail: 'contact@eclat-traiteur.com',
+      contactAddress: 'Tunis, Tunisie',
+      copyright: '© 2026 Éclat Traiteur SARL. Tous droits réservés.',
       social: {
         instagram: 'Instagram',
         tiktok: 'TikTok',
       },
     },
     buttons: {
-      next: 'Weiter',
-      back: 'Zurück',
-      confirm: 'Bestätigen',
-      backToHome: 'Zurück zur Startseite',
+      next: 'Suivant',
+      back: 'Retour',
+      confirm: 'Confirmer',
+      backToHome: 'Retour à l\'accueil',
     },
   },
 };

@@ -28,45 +28,43 @@ import { INSTAGRAM_PROFILE_URL } from '@/lib/config/social';
 // Each service is a folder: its photographs sit inside and fan out when the folder is opened.
 const SNAPSHOT_IMAGES = ['/images/services/corporate.jpg', '/images/truffle-arancini.jpg', '/images/community-feast.jpg'];
 
-const SERVICE_FOLDERS: { cover: string; files: { image: string; de: string; en: string }[] }[] = [
+const SERVICE_FOLDERS: { cover: string; files: { fr: string; en: string; image: string }[] }[] = [
   {
     cover: '/images/services/event.jpg',
     files: [
-      { image: '/images/chef-passion.jpg', de: 'Aus der Küche', en: 'From the kitchen' },
-      { image: '/images/mediterranean-buffet.jpg', de: 'Fingerfood-Buffet', en: 'Finger food buffet' },
-      { image: '/images/community-feast.jpg', de: 'Abendbuffet', en: 'Evening buffet' },
+      { image: '/images/chef-passion.jpg', fr: 'Depuis la cuisine', en: 'From the kitchen' },
+      { image: '/images/mediterranean-buffet.jpg', fr: 'Buffet finger food', en: 'Finger food buffet' },
+      { image: '/images/community-feast.jpg', fr: 'Buffet du soir', en: 'Evening buffet' },
     ],
   },
   {
     cover: '/images/services/office.jpg',
     files: [
-      { image: '/images/services/office.jpg', de: 'Kaffeepause im Büro', en: 'Office coffee break' },
-      { image: '/images/salad.jpg', de: 'Frisch geliefert', en: 'Delivered fresh' },
-      { image: '/images/services/corporate.jpg', de: 'Frühstücksbuffet', en: 'Breakfast buffet' },
+      { image: '/images/services/office.jpg', fr: 'Pause café au bureau', en: 'Office coffee break' },
+      { image: '/images/salad.jpg', fr: 'Livré frais', en: 'Delivered fresh' },
+      { image: '/images/services/corporate.jpg', fr: 'Buffet petit-déjeuner', en: 'Breakfast buffet' },
     ],
   },
   {
     cover: '/images/restaurant-interior.jpg',
     files: [
-      { image: '/images/accessories/table-setting.jpg', de: 'Gläser und Tafel', en: 'Glassware and table' },
-      { image: '/images/restaurant-interior.jpg', de: 'Grazing-Tisch', en: 'Grazing table' },
-      { image: '/images/exclusive-service.jpg', de: 'Empfang', en: 'Reception' },
+      { image: '/images/accessories/table-setting.jpg', fr: 'Verrerie et table', en: 'Glassware and table' },
+      { image: '/images/restaurant-interior.jpg', fr: 'Table de partage', en: 'Grazing table' },
+      { image: '/images/exclusive-service.jpg', fr: 'Réception', en: 'Reception' },
     ],
   },
 ];
 
 // Partner logos shown in the banner below the hero. Only keep brands that have given permission.
 const BRAND_LOGOS = [
-  { name: 'Montblanc', src: '/images/logos/banner/montblanc.png' },
-  { name: 'Omnicom Media Group', src: '/images/logos/banner/omnicom-media-group.png' },
-  { name: 'OMG', src: '/images/logos/banner/omg.png' },
-  { name: 'DoiT International', src: '/images/logos/banner/doit.png' },
-  { name: 'BBDO', src: '/images/logos/banner/bbdo.png' },
-  { name: 'IWC Schaffhausen', src: '/images/logos/banner/iwc.png' },
-  { name: 'RIMOWA', src: '/images/logos/banner/rimowa.png' },
-  { name: 'Ralph Lauren', src: '/images/logos/banner/ralph-lauren.png' },
-  { name: 'Samsonite', src: '/images/logos/banner/samsonite.png' },
-  { name: 'SABIC', src: '/images/logos/banner/sabic.png' },
+  { name: 'Ooredoo', src: '/images/logos/banner/ooredoo.svg' },
+  { name: 'BIAT', src: '/images/logos/banner/biat.svg' },
+  { name: 'Groupe Poulina', src: '/images/logos/banner/poulina.svg' },
+  { name: 'Tunisair', src: '/images/logos/banner/tunisair.svg' },
+  { name: 'Orange Tunisie', src: '/images/logos/banner/orange.svg' },
+  { name: 'Total Energies', src: '/images/logos/banner/total.svg' },
+  { name: 'Délice Danone', src: '/images/logos/banner/delice.svg' },
+  { name: 'Carthage Cement', src: '/images/logos/banner/carthage.svg' },
 ];
 
 export default function CateringHomepage() {
@@ -147,10 +145,10 @@ export default function CateringHomepage() {
 
     const quickMenuIcons = [Star, Heart, Shield, Crown];
   const quickMenuCategoryMeta = [
-    { gradient: 'from-[#A69256]/25 via-white to-[#F2F2F2]', countEn: '12 dishes', countDe: '12 Gerichte' },
-    { gradient: 'from-[#404040]/15 via-white to-[#F2F2F2]', countEn: '8 menus', countDe: '8 Menus' },
-    { gradient: 'from-[#A6A6A6]/18 via-white to-[#F2F2F2]', countEn: '15 options', countDe: '15 Optionen' },
-    { gradient: 'from-[#A69256]/15 via-white to-[#F2F2F2]', countEn: '10 highlights', countDe: '10 Highlights' },
+    { gradient: 'from-[#A69256]/25 via-white to-[#F2F2F2]', countEn: '12 dishes', countFr: '12 plats' },
+    { gradient: 'from-[#404040]/15 via-white to-[#F2F2F2]', countEn: '8 menus', countFr: '8 menus' },
+    { gradient: 'from-[#A6A6A6]/18 via-white to-[#F2F2F2]', countEn: '15 options', countFr: '15 options' },
+    { gradient: 'from-[#A69256]/15 via-white to-[#F2F2F2]', countEn: '10 highlights', countFr: '10 coups de cœur' },
   ];
 
   const companyValues = [
@@ -171,7 +169,7 @@ export default function CateringHomepage() {
         id: product.id,
         name: productName(language, product.name, product.translations),
         category: product.category,
-        price: product.price !== undefined ? `${product.price.toFixed(2)} EUR` : undefined,
+        price: product.price !== undefined ? `${product.price.toFixed(2)} TND` : undefined,
         description: productDesc(language, product.description, product.translations),
         image: product.image,
         popular: product.popularity ? product.popularity >= 80 : false,
@@ -203,7 +201,7 @@ export default function CateringHomepage() {
         id: menu.id,
         name: menu.name,
         desc: menuDesc(language, menu.description),
-        price: menu.price !== undefined ? `${menu.price.toFixed(2)} EUR` : undefined,
+        price: menu.price !== undefined ? `${menu.price.toFixed(2)} TND` : undefined,
         productIds: menu.products,
       }))
     : t.menus.items.map((item) => ({
@@ -249,7 +247,7 @@ export default function CateringHomepage() {
           <div className="grid lg:grid-cols-12 items-center gap-12">
             <div className="lg:col-span-8 text-left">
               <p className={`eyebrow eyebrow-light mb-6 ${isVisible ? 'animate-fade-in-down lux-type lux-type-run lux-type-caret' : 'opacity-0'}`}>
-                {L(language, 'Mehr als Geschmack', 'Beyond taste')}
+                {L(language, 'Au-delà du goût', 'Beyond taste')}
               </p>
 
               <div className={`transition-all duration-1000 ${isVisible ? 'animate-fade-in-up' : 'opacity-0'}`}>
@@ -292,15 +290,15 @@ export default function CateringHomepage() {
               <ul className="mt-14 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-white/15 pt-6 text-[11px] font-medium uppercase tracking-[0.22em] text-white/70">
                 <li className="inline-flex items-center gap-2">
                   <span className="h-1.5 w-1.5 rounded-full bg-[color:var(--accent)]"></span>
-                  {L(language, 'Kuratierte Menus', 'Crafted menus')}
+                  {L(language, 'Menus raffinés', 'Crafted menus')}
                 </li>
                 <li className="inline-flex items-center gap-2">
                   <span className="h-1.5 w-1.5 rounded-full bg-[color:var(--accent)]"></span>
-                  {L(language, 'Nahtlose Lieferung', 'Seamless delivery')}
+                  {L(language, 'Livraison impeccable', 'Seamless delivery')}
                 </li>
                 <li className="inline-flex items-center gap-2">
                   <span className="h-1.5 w-1.5 rounded-full bg-[color:var(--accent)]"></span>
-                  {L(language, 'Premium-Service', 'Premium service')}
+                  {L(language, 'Service premium', 'Premium service')}
                 </li>
               </ul>
             </div>
@@ -363,14 +361,14 @@ export default function CateringHomepage() {
             {t.services.items.map((service, index) => {
               const folder = SERVICE_FOLDERS[index % SERVICE_FOLDERS.length];
               const files: FolderFile[] = folder.files.map((file) => ({
-                name: L(language, file.de, file.en),
+                name: L(language, file.fr, file.en),
                 image: file.image,
               }));
               return (
                 <div key={service.title} className="flex w-full max-w-[340px] flex-col items-center">
                   <GlassFolder
                     label={service.title}
-                    meta={L(language, `${files.length} Fotos`, `${files.length} photos`)}
+                    meta={L(language, `${files.length} photos`, `${files.length} photos`)}
                     tone="dark"
                     image={folder.cover}
                     action="none"
@@ -411,7 +409,7 @@ export default function CateringHomepage() {
           </div>
 
           {isLoadingData && !menus.length && (
-            <LoadingSpinner className="mb-8" label={L(language, 'Menüs werden geladen...', 'Loading menus...')} />
+            <LoadingSpinner className="mb-8" label={L(language, 'Chargement des menus...', 'Loading menus...')} />
           )}
 
           <div className="grid gap-6 md:grid-cols-3">
@@ -469,7 +467,7 @@ export default function CateringHomepage() {
                 {L(language, 'Signature Moments', 'Signature moments')}
               </h2>
               <p className="text-black/70 text-lg lux-reveal lux-type" data-lux-delay="120">
-                {L(language, 'Ein Einblick in Private Dining, Brand Launches und unvergessliche Feiern.', 'A glimpse into private dining, brand launches, and unforgettable celebrations.')}
+                {L(language, 'Un aperçu de nos dîners privés, lancements de marque et célébrations inoubliables.', 'A glimpse into private dining, brand launches, and unforgettable celebrations.')}
               </p>
             </div>
 
@@ -479,7 +477,7 @@ export default function CateringHomepage() {
               rel="noreferrer"
               className="inline-flex items-center gap-2 rounded-full bg-black px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-white hover:bg-black/90 transition-colors"
             >
-              {L(language, 'Reels ansehen', 'Watch reels')}
+              {L(language, 'Voir les reels', 'Watch reels')}
               <ArrowUpRight size={16} />
             </a>
           </div>
@@ -499,15 +497,15 @@ export default function CateringHomepage() {
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-transparent" />
               <div className="absolute left-6 bottom-6 right-6">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-white/70">
-                  {L(language, 'Fingerfood', 'Finger food')}
+                  {L(language, 'Finger food', 'Finger food')}
                 </p>
                 <h3 className="mt-2 text-2xl font-semibold text-white font-display">
-                  {L(language, 'Kleine Bissen, groß inszeniert.', 'Small bites, staged with care.')}
+                  {L(language, 'Petites bouchées, grandes mises en scène.', 'Small bites, staged with care.')}
                 </h3>
               </div>
               <div className="absolute top-6 right-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-white">
                 <PlayCircle size={16} />
-                {L(language, 'Ansehen', 'View')}
+                {L(language, 'Voir', 'View')}
               </div>
             </a>
             </ImageReveal>
@@ -516,13 +514,13 @@ export default function CateringHomepage() {
                 {[
                 {
                   image: '/images/restaurant-interior.jpg',
-                  label: L(language, 'Grazing Tables', 'Grazing tables'),
-                  title: L(language, 'Großzügig angerichtet, ohne Aufwand für Sie.', 'Generously laid out, effortless for you.'),
+                  label: L(language, 'Tables de partage', 'Grazing tables'),
+                  title: L(language, 'Généreusement dressées, sans effort pour vous.', 'Generously laid out, effortless for you.'),
                 },
                 {
                   image: '/images/community-feast.jpg',
                   label: L(language, 'Desserts', 'Desserts'),
-                  title: L(language, 'Süßer Abschluss für jedes Fest.', 'A sweet finish for every celebration.'),
+                  title: L(language, 'Une touche sucrée pour chaque fête.', 'A sweet finish for every celebration.'),
                 },
               ].map((card) => (
                 <ImageReveal key={card.image} from="right">
@@ -560,10 +558,10 @@ export default function CateringHomepage() {
             <SplitText
               as="h2"
               className="block text-4xl lg:text-5xl font-medium tracking-tight text-white mb-5 font-display"
-              text={L(language, 'Planung, perfekt umgesetzt.', 'Planning, perfected.')}
+              text={L(language, 'Planification, exécution parfaite.', 'Planning, perfected.')}
             />
             <p className="text-white/75 text-lg leading-relaxed lux-reveal lux-type" data-lux-delay="120">
-              {L(language, 'Von der Menukuration bis zum Service vor Ort: Wir führen Ihr Event mit ruhiger Präzision — elegant, zuverlässig, diskret.', 'From menu curation to on-site service, we guide your event with calm precision — elegant, reliable, discreet.')}
+              {L(language, 'De la création du menu au service sur place : nous guidons votre événement avec une précision sereine — élégant, fiable, discret.', 'From menu curation to on-site service, we guide your event with calm precision — elegant, reliable, discreet.')}
             </p>
 
             <div className="mt-8 flex flex-col sm:flex-row gap-3">
@@ -573,7 +571,7 @@ export default function CateringHomepage() {
                   onClick={() => router.push('/order')}
                   className="group btn-accent btn-shimmer"
                 >
-                  {L(language, 'Jetzt bestellen', 'Order now')}
+                  {L(language, 'Commander maintenant', 'Order now')}
                   <ChevronRight size={18} className="group-hover:translate-x-1 transition-transform duration-300" />
                 </button>
               </Magnetic>
@@ -582,7 +580,7 @@ export default function CateringHomepage() {
                 onClick={() => router.push('/contact')}
                 className="btn-outline-light"
               >
-                {L(language, 'Angebot anfragen', 'Request a quote')}
+{L(language, 'Demander un devis', 'Request a quote')}
                 <ArrowUpRight size={18} className="text-white/80" />
               </button>
             </div>
@@ -590,20 +588,20 @@ export default function CateringHomepage() {
             <div className="mt-10 grid sm:grid-cols-2 gap-4">
               {[
                 {
-                  title: L(language, 'Antwort in 24h', '24h response'),
-                  desc: L(language, 'schnell, verbindlich, persönlich.', 'Fast, reliable, personal.'),
+                  title: L(language, 'Réponse en 24h', '24h response'),
+                  desc: L(language, 'Rapide, fiable, personnalisé.', 'Fast, reliable, personal.'),
                 },
                 {
-                  title: L(language, 'White Glove Service', 'White Glove Service'),
-                  desc: L(language, 'Team, Setup, Ablauf — aus einer Hand.', 'Team, setup, flow — end to end.'),
+                  title: L(language, 'Service White Glove', 'White Glove Service'),
+                  desc: L(language, 'Équipe, mise en place, déroulement — clé en main.', 'Team, setup, flow — end to end.'),
                 },
                 {
-                  title: L(language, 'Saisonale Menus', 'Seasonal menus'),
-                  desc: L(language, 'modern, fein, mit Handschrift.', 'Modern, refined, signature-led.'),
+                  title: L(language, 'Menus saisonniers', 'Seasonal menus'),
+                  desc: L(language, 'Moderne, raffiné, avec notre signature.', 'Modern, refined, signature-led.'),
                 },
                 {
-                  title: L(language, 'Transparente Angebote', 'Clear proposals'),
-                  desc: L(language, 'Details, Kosten, Timing — sauber erklärt.', 'Details, cost, timing — explained.'),
+                  title: L(language, 'Devis transparents', 'Clear proposals'),
+                  desc: L(language, 'Détails, coûts, timing — clairement expliqués.', 'Details, cost, timing — explained.'),
                 },
               ].map((item) => (
                 <div key={item.title} className="rounded-2xl border border-white/10 bg-white/[0.04] p-5">
@@ -623,10 +621,10 @@ export default function CateringHomepage() {
               />
               <div className="absolute left-8 bottom-8 right-8">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-white/70">
-                  {L(language, 'Haute Catering', 'Haute catering')}
+                  {L(language, 'Haute cuisine traiteur', 'Haute catering')}
                 </p>
                 <p className="mt-2 text-2xl font-semibold text-white font-display">
-                  {L(language, 'Moderne Technik, großzügige hospitality.', 'Modern technique, generous hospitality.')}
+                  {L(language, 'Technique moderne, hospitalité généreuse.', 'Modern technique, generous hospitality.')}
                 </p>
               </div>
             </div>

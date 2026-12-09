@@ -29,7 +29,7 @@ export default function LegalShell({ title, children }: { title: string; childre
           <h1 className="mb-4 font-display text-4xl font-medium tracking-tight lg:text-5xl">{title}</h1>
           {language === "EN" && (
             <p className="mb-8 max-w-3xl text-sm text-black/60">
-              The legal texts are provided in German, as required for a business based in Germany.
+              The legal texts are provided in French, as required for a business based in Tunisia.
             </p>
           )}
           <div className="legal-prose mt-8 max-w-3xl">{children}</div>

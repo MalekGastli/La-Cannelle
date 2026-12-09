@@ -235,81 +235,81 @@ export default function MenuShowcaseHorizontal({
           chefNote: 'Decadent chocolate dessert with seasonal berries'
         }
       ],
-      DE: [
+      FR: [
         {
           id: 1,
-          name: 'Trüffel-Wildpilz-Risotto',
+          name: 'Risotto aux champignons sauvages et truffe',
           category: 'corporate',
-          description: 'Arborio-Reis mit saisonalen Wildpilzen, weißem Trüffelöl und Parmigiano-Reggiano',
+          description: 'Riz arborio aux champignons sauvages de saison, huile de truffe blanche et Parmigiano-Reggiano',
           price: 24,
           organic: true,
           preparation: '25 min',
           image: '/images/buffet-fingerfood.jpg',
           popularity: 95,
-          dietary: ['Vegetarisch', 'Glutenfrei'],
-          chefNote: 'Unser Signature-Gericht mit importierten italienischen Trüffeln'
+          dietary: ['Végétarien', 'Sans gluten'],
+          chefNote: 'Notre plat signature avec des truffes italiennes importées'
         },
         {
           id: 2,
-          name: 'Kräuterkruste Lammkarree',
+          name: 'Carré d\'agneau en croûte d\'herbes',
           category: 'wedding',
-          description: 'Neuseeländisches Lamm mit Rosmarinkruste, Minzjus und geröstetem Wurzelgemüse',
+          description: 'Agneau de Nouvelle-Zélande en croûte de romarin, jus à la menthe et légumes racines rôtis',
           price: 38,
           preparation: '35 min',
           image: '/images/lamb.jpg',
           popularity: 88,
-          dietary: ['Glutenfrei'],
-          chefNote: 'Premium-Lamm aus Neuseeland mit frischen Gartenkräutern'
+          dietary: ['Sans gluten'],
+          chefNote: 'Agneau premium de Nouvelle-Zélande aux herbes fraîches du jardin'
         },
         {
           id: 3,
-          name: 'Gebratene Jakobsmuscheln mit Zitrus-Beurre Blanc',
+          name: 'Saint-Jacques poêlées, beurre blanc aux agrumes',
           category: 'cocktail',
-          description: 'Frische Jakobsmuscheln mit Orangensoße, Mikrogrün und knusprigem Prosciutto',
+          description: 'Saint-Jacques fraîches à la sauce orange, micro-pousses et prosciutto croustillant',
           price: 28,
           organic: true,
           preparation: '20 min',
           image: '/images/scallops.jpg',
           popularity: 92,
-          dietary: ['Glutenfrei'],
-          chefNote: 'Frische Atlantik-Jakobsmuscheln mit Zitrus-Emulsion'
+          dietary: ['Sans gluten'],
+          chefNote: 'Saint-Jacques de l\'Atlantique avec émulsion d\'agrumes'
         },
         {
           id: 4,
-          name: 'Alte Tomatensorten Burrata Salat',
+          name: 'Salade de tomates anciennes et burrata',
           category: 'seasonal',
-          description: 'Bunte alte Tomatensorten mit frischer Burrata, Basilikumöl und Balsamico-Reduktion',
+          description: 'Tomates anciennes colorées avec burrata fraîche, huile de basilic et réduction de balsamique',
           price: 18,
           organic: true,
           preparation: '15 min',
           image: '/images/salad.jpg',
           popularity: 85,
-          dietary: ['Vegetarisch', 'Glutenfrei'],
-          chefNote: 'Frische alte Tomatensorten vom Bauernhof mit italienischer Burrata'
+          dietary: ['Végétarien', 'Sans gluten'],
+          chefNote: 'Tomates anciennes de la ferme avec burrata italienne'
         },
         {
           id: 5,
-          name: 'Beef Wellington Canapés',
+          name: 'Canapés Beef Wellington',
           category: 'premium',
-          description: 'Mini Beef Wellington mit Pilz-Duxelles und Blätterteig',
+          description: 'Mini Beef Wellington avec duxelles de champignons et pâte feuilletée',
           price: 22,
           preparation: '30 min',
           image: '/images/beef-wellington.jpg',
           popularity: 90,
           dietary: [],
-          chefNote: 'Elegante mundgerechte Version des Klassikers'
+          chefNote: 'Version bouchée élégante du classique'
         },
         {
           id: 6,
-          name: 'Schokoladen-Fondant mit Himbeer-Coulis',
+          name: 'Fondant au chocolat, coulis de framboises',
           category: 'wedding',
-          description: 'Warmer Schokoladenkuchen mit flüssigem Kern und frischer Himbeersauce',
+          description: 'Gâteau au chocolat chaud au cœur coulant avec sauce aux framboises fraîches',
           price: 16,
           preparation: '18 min',
           image: '/images/fondant.jpg',
           popularity: 94,
-          dietary: ['Vegetarisch'],
-          chefNote: 'Üppiges Schokoladendessert mit saisonalen Beeren'
+          dietary: ['Végétarien'],
+          chefNote: 'Dessert au chocolat gourmand avec fruits rouges de saison'
         }
       ]
     };
@@ -336,7 +336,7 @@ export default function MenuShowcaseHorizontal({
             category: categoryMap[rawCategory] || 'general',
           };
         })
-      : fallbackMenuItems[language === 'DE' ? 'DE' : 'EN'];
+      : fallbackMenuItems[language === 'FR' ? 'FR' : 'EN'];
 
     const groupedItems = sourceItems.reduce((acc, item) => {
       const category = item.category || 'general';
@@ -433,7 +433,7 @@ export default function MenuShowcaseHorizontal({
               </h3>
               {priceLabel && (
                 <p className="text-sm font-semibold text-[#A69256]">
-                  {menuT.menuHighlights?.priceLabel || homeT.menus?.priceLabel || (L(language, 'Ab', 'Starting at'))} €{priceLabel}
+                  {menuT.menuHighlights?.priceLabel || homeT.menus?.priceLabel || (L(language, 'Ab', 'Starting at'))} TND {priceLabel}
                 </p>
               )}
             </div>
@@ -483,7 +483,7 @@ export default function MenuShowcaseHorizontal({
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-12">
           <p className="text-[11px] font-semibold uppercase tracking-[0.32em] text-black/60 mb-4">
-            {L(language, 'AUSWAHL', 'CURATED')}
+            {L(language, 'SÉLECTION', 'CURATED')}
           </p>
           <SplitText
             as="h2"
@@ -514,9 +514,9 @@ export default function MenuShowcaseHorizontal({
                 menuT.menuShowcase?.viewDetails || homeT.menus?.viewDetails || (L(language, 'Details ansehen', 'View details'));
               
               const displayPrice = menu.price 
-                ? `€${menu.price.toFixed(2)}`
+                ? `TND{menu.price.toFixed(2)}`
                 : menu.items?.length 
-                  ? `€${(menu.items.reduce((sum, item) => sum + (item.price || 0), 0)).toFixed(2)}`
+                  ? `TND{(menu.items.reduce((sum, item) => sum + (item.price || 0), 0)).toFixed(2)}`
                   : null;
 
               return (
@@ -565,7 +565,7 @@ export default function MenuShowcaseHorizontal({
                     
                     <div className="absolute inset-x-0 bottom-0 p-6">
                       <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-white/70">
-                        {menu.category || menu.type || menuT.categories?.all || homeT.menus?.categoryAll || (L(language, 'Menü', 'Menu'))}
+                        {menu.category || menu.type || menuT.categories?.all || homeT.menus?.categoryAll || (L(language, 'Menu', 'Menu'))}
                       </p>
                       <h3 className="mt-2 text-2xl font-semibold text-white font-elegant leading-tight capitalize">
                         {menu.name}

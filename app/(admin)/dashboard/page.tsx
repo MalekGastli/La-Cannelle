@@ -39,7 +39,7 @@ export default function AdminDashboard() {
   const [loadError, setLoadError] = useState<string | null>(null);
   const router = useRouter();
   const { language, toggleLanguage } = useTranslation('admin');
-  const locale = language === 'DE' ? 'de-DE' : 'en-US';
+  const locale = language === 'FR' ? 'fr-FR' : 'en-US';
 
   const copy = {
     EN: {
@@ -108,7 +108,7 @@ export default function AdminDashboard() {
         reports: 'Berichte',
       },
       admin: {
-        user: 'Admin Benutzer',
+        user: 'Utilisateur admin',
         role: 'Administrator',
       },
       header: {
@@ -171,7 +171,7 @@ export default function AdminDashboard() {
         setTodos(items);
       } catch (err) {
         console.error('Failed to load todos', err);
-        setTodosError(language === 'DE' ? 'To-dos konnten nicht geladen werden.' : 'Unable to load todos right now.');
+        setTodosError(language === 'FR' ? 'To-dos konnten nicht geladen werden.' : 'Unable to load todos right now.');
       } finally {
         setTodosLoading(false);
       }
@@ -188,7 +188,7 @@ export default function AdminDashboard() {
         setDashboardData(data);
       } catch (err) {
         console.error('Failed to load dashboard', err);
-        setLoadError(language === 'DE' ? 'Dashboard-Daten konnten nicht geladen werden.' : 'Unable to load dashboard data right now.');
+        setLoadError(language === 'FR' ? 'Dashboard-Daten konnten nicht geladen werden.' : 'Unable to load dashboard data right now.');
       } finally {
         setIsLoading(false);
       }
@@ -222,7 +222,7 @@ export default function AdminDashboard() {
       setNewTodoText('');
     } catch (err) {
       console.error('Failed to create todo', err);
-      setTodosError(language === 'DE' ? 'To-do konnte nicht gespeichert werden.' : 'Unable to save todo.');
+      setTodosError(language === 'FR' ? 'To-do konnte nicht gespeichert werden.' : 'Unable to save todo.');
     }
   };
 
@@ -232,7 +232,7 @@ export default function AdminDashboard() {
       setTodos(prev => prev.map(item => (item.id === updated.id ? updated : item)));
     } catch (err) {
       console.error('Failed to update todo', err);
-      setTodosError(language === 'DE' ? 'To-do konnte nicht aktualisiert werden.' : 'Unable to update todo.');
+      setTodosError(language === 'FR' ? 'To-do konnte nicht aktualisiert werden.' : 'Unable to update todo.');
     }
   };
 
@@ -242,7 +242,7 @@ export default function AdminDashboard() {
       setTodos(prev => prev.filter(item => item.id !== id));
     } catch (err) {
       console.error('Failed to delete todo', err);
-      setTodosError(language === 'DE' ? 'To-do konnte nicht gelöscht werden.' : 'Unable to delete todo.');
+      setTodosError(language === 'FR' ? 'To-do konnte nicht gelöscht werden.' : 'Unable to delete todo.');
     }
   };
 
@@ -254,8 +254,8 @@ export default function AdminDashboard() {
       adminRoleLabel={t.admin.role}
       languageToggle={<AdminLanguageToggle language={language} onToggle={toggleLanguage} />}
       locale={locale}
-      openMenuLabel={language === 'DE' ? 'Menü öffnen' : 'Open menu'}
-      closeMenuLabel={language === 'DE' ? 'Menü schließen' : 'Close menu'}
+      openMenuLabel={language === 'FR' ? 'Ouvrir le menu' : 'Open menu'}
+      closeMenuLabel={language === 'FR' ? 'Fermer le menu' : 'Close menu'}
     >
       <style jsx global>{`
         @keyframes fadeInUp {
@@ -389,7 +389,7 @@ export default function AdminDashboard() {
                 <div>
                   <h2 className="text-xl font-bold text-gray-900 font-elegant">{t.sections.todos}</h2>
                   <p className="text-sm text-gray-500 mt-1">
-                    {incompleteTodos} {language === 'DE' ? 'offen' : 'open'}
+                    {incompleteTodos} {language === 'FR' ? 'en cours' : 'open'}
                   </p>
                 </div>
                 <ListChecks className="text-gray-400" size={20} />
@@ -423,7 +423,7 @@ export default function AdminDashboard() {
 
               <div className="space-y-3">
                 {todosLoading ? (
-                  <p className="text-sm text-gray-500">{language === 'DE' ? 'To-dos werden geladen...' : 'Loading todos...'}</p>
+                  <p className="text-sm text-gray-500">{language === 'FR' ? 'Chargement des tâches...' : 'Loading todos...'}</p>
                 ) : todos.length === 0 ? (
                   <p className="text-sm text-gray-500">{t.labels.emptyTodos}</p>
                 ) : (

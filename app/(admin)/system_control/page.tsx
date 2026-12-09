@@ -19,7 +19,7 @@ export default function SystemControl() {
   const [activeTab, setActiveTab] = useState('ordering');
   const [isLoading, setIsLoading] = useState(true);
   const { language, toggleLanguage } = useTranslation('admin');
-  const locale = language === 'DE' ? 'de-DE' : 'en-US';
+  const locale = language === 'FR' ? 'fr-FR' : 'en-US';
 
   useEffect(() => {
     setIsVisible(true);
@@ -153,7 +153,7 @@ export default function SystemControl() {
         reports: 'Berichte',
       },
       admin: {
-        user: 'Admin Benutzer',
+        user: 'Utilisateur admin',
         role: 'Administrator',
       },
       header: {
@@ -440,8 +440,8 @@ export default function SystemControl() {
       adminRoleLabel={t.admin.role}
       languageToggle={<AdminLanguageToggle language={language} onToggle={toggleLanguage} />}
       locale={locale}
-      openMenuLabel={language === 'DE' ? 'Menü öffnen' : 'Open menu'}
-      closeMenuLabel={language === 'DE' ? 'Menü schließen' : 'Close menu'}
+      openMenuLabel={language === 'FR' ? 'Ouvrir le menu' : 'Open menu'}
+      closeMenuLabel={language === 'FR' ? 'Fermer le menu' : 'Close menu'}
     >
       <style jsx global>{`
         .calendar-input {

@@ -624,7 +624,7 @@ async function main() {
 
   const finalSql = finalSqlParts.join('\n');
 
-  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'la-cannelle-seed-'));
+  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'eclat-traiteur-seed-'));
   const tempSqlPath = outPath ? path.resolve(outPath) : path.join(tempDir, path.basename(sqlPath));
   fs.writeFileSync(tempSqlPath, finalSql, 'utf8');
 

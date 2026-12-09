@@ -2,25 +2,25 @@
 
 This is a technical checklist, not legal advice. Have the texts reviewed by a lawyer before relying on them.
 
-## Must be filled in (shown as "[bitte ergänzen]" on /impressum until set)
+## Must be filled in (shown as "[à compléter]" on /mentions-legales until set)
 Set these as environment variables on the frontend Vercel project, then redeploy:
 
 | Variable | Used for |
 |---|---|
-| `NEXT_PUBLIC_LEGAL_COMPANY_NAME` | Legal name of the business (default: "La Cannelle Catering") |
-| `NEXT_PUBLIC_LEGAL_FORM` | e.g. GmbH, Einzelunternehmen |
-| `NEXT_PUBLIC_LEGAL_OWNER` | Owner / authorised representative, also "responsible for content" (§ 18 Abs. 2 MStV) |
-| `NEXT_PUBLIC_LEGAL_REGISTER_COURT`, `NEXT_PUBLIC_LEGAL_REGISTER_NUMBER` | Only if entered in a commercial register |
-| `NEXT_PUBLIC_LEGAL_VAT_ID` | USt-IdNr. (§ 27a UStG), if assigned |
+| `NEXT_PUBLIC_LEGAL_COMPANY_NAME` | Legal name of the business (default: "Éclat Traiteur SARL") |
+| `NEXT_PUBLIC_LEGAL_FORM` | e.g. SARL (société à responsabilité limitée) |
+| `NEXT_PUBLIC_LEGAL_OWNER` | Owner / gérant, also "directeur de la publication" |
+| `NEXT_PUBLIC_LEGAL_REGISTER_COURT`, `NEXT_PUBLIC_LEGAL_REGISTER_NUMBER` | Registre du commerce (if registered) |
+| `NEXT_PUBLIC_LEGAL_VAT_ID` | Matricule fiscal, if assigned |
 | `NEXT_PUBLIC_LEGAL_EMAIL_PROVIDER` | Provider that sends contact mails (named in the privacy policy) |
-| `NEXT_PUBLIC_LEGAL_ARBITRATION` | `yes` only if you are willing to join consumer arbitration; default text says you are not |
+| `NEXT_PUBLIC_LEGAL_ARBITRATION` | `yes` only if you are willing to join consumer mediation; default text says you are not |
 
 The privacy policy also asks you to name the database provider and its location (section 3).
 
 ## To clarify with a lawyer
-- AGB (`lib/legal/terms.ts`): the current text is the short sample from the order dialog. Cancellation and payment terms are business decisions.
-- Right of withdrawal (Widerrufsrecht) for consumer orders, and whether a notice is needed.
-- Price display for consumers (VAT included? § 3 PAngV) and allergen information for non-prepackaged food (LMIV).
+- CGV (`lib/legal/terms.ts`): the current text is the short sample from the order dialog. Cancellation and payment terms are business decisions.
+- Right of withdrawal (droit de rétractation) for consumer orders, and whether a notice is needed.
+- Price display for consumers (TVA included?) and allergen information for non-prepackaged food.
 - Partner banner: the client logos are shown again on the home page on the owner's instruction. Make sure each brand has agreed to be shown (ideally in writing); remove any that haven't in `BRAND_LOGOS` in `app/(client)/home/page.tsx`.
 
 ## Images

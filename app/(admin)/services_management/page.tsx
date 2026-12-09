@@ -52,77 +52,77 @@ function getEmptyForm(): FormState {
 
 export default function AdminServicesManagement() {
   const { language, toggleLanguage } = useTranslation('admin');
-  const isDE = language === 'DE';
-  const locale = isDE ? 'de-DE' : 'en-US';
+  const isFr = language === 'FR';
+  const locale = isFr ? 'fr-FR' : 'en-US';
 
   const t = useMemo(() => {
     return {
       nav: {
-        dashboard: isDE ? 'Übersicht' : 'Dashboard',
-        orders: isDE ? 'Bestellungen' : 'Orders',
-        menu: isDE ? 'Menüverwaltung' : 'Menu Management',
-        services: isDE ? 'Services' : 'Services',
-        accessories: isDE ? 'Zubehör' : 'Accessories',
-        system: isDE ? 'Systemsteuerung' : 'System Control',
-        customers: isDE ? 'Kunden' : 'Customers',
-        reports: isDE ? 'Berichte' : 'Reports'
+        dashboard: isFr ? 'Tableau de bord' : 'Dashboard',
+        orders: isFr ? 'Commandes' : 'Orders',
+        menu: isFr ? 'Gestion des menus' : 'Menu Management',
+        services: isFr ? 'Services' : 'Services',
+        accessories: isFr ? 'Accessoires' : 'Accessories',
+        system: isFr ? 'Paramètres' : 'System Control',
+        customers: isFr ? 'Clients' : 'Customers',
+        reports: isFr ? 'Rapports' : 'Reports'
       },
-      title: isDE ? 'Services' : 'Services',
-      subtitle: isDE
+      title: isFr ? 'Services' : 'Services',
+      subtitle: isFr
         ? 'Erstellen, bearbeiten und zu Menüs zuweisen'
         : 'Create, edit, and assign to menus',
       actions: {
-        new: isDE ? 'Neuer Service' : 'New service',
-        edit: isDE ? 'Bearbeiten' : 'Edit',
-        delete: isDE ? 'Löschen' : 'Delete',
-        cancel: isDE ? 'Abbrechen' : 'Cancel',
-        save: isDE ? 'Speichern' : 'Save',
-        active: isDE ? 'Aktiv' : 'Active',
-        inactive: isDE ? 'Inaktiv' : 'Inactive',
-        enable: isDE ? 'Aktivieren' : 'Enable',
-        disable: isDE ? 'Deaktivieren' : 'Disable'
+        new: isFr ? 'Nouveau service' : 'New service',
+        edit: isFr ? 'Modifier' : 'Edit',
+        delete: isFr ? 'Supprimer' : 'Delete',
+        cancel: isFr ? 'Annuler' : 'Cancel',
+        save: isFr ? 'Enregistrer' : 'Save',
+        active: isFr ? 'Actif' : 'Active',
+        inactive: isFr ? 'Inactif' : 'Inactive',
+        enable: isFr ? 'Activer' : 'Enable',
+        disable: isFr ? 'Désactiver' : 'Disable'
       },
       placeholders: {
-        search: isDE ? 'Name' : 'Name'
+        search: isFr ? 'Name' : 'Name'
       },
       status: {
-        loading: isDE ? 'Lade...' : 'Loading...',
-        empty: isDE ? 'Keine Services gefunden.' : 'No services found.'
+        loading: isFr ? 'Chargement...' : 'Loading...',
+        empty: isFr ? 'Aucun service trouvé.' : 'No services found.'
       },
       errors: {
-        failedLoad: isDE ? 'Services konnten nicht geladen werden.' : 'Failed to load services',
-        failedSave: isDE ? 'Service konnte nicht gespeichert werden.' : 'Failed to save service',
-        failedDelete: isDE ? 'Service konnte nicht gelöscht werden.' : 'Failed to delete service',
-        failedUpdate: isDE ? 'Service konnte nicht aktualisiert werden.' : 'Failed to update service'
+        failedLoad: isFr ? 'Impossible de charger les services.' : 'Failed to load services',
+        failedSave: isFr ? 'Impossible d\'enregistrer le service.' : 'Failed to save service',
+        failedDelete: isFr ? 'Impossible de supprimer le service.' : 'Failed to delete service',
+        failedUpdate: isFr ? 'Impossible de mettre à jour le service.' : 'Failed to update service'
       },
       labels: {
-        serviceImageAlt: isDE ? 'Service-Bild' : 'Service image'
+        serviceImageAlt: isFr ? 'Image du service' : 'Service image'
       },
       modal: {
-        createTitle: isDE ? 'Service erstellen' : 'Create service',
-        editTitle: isDE ? 'Service bearbeiten' : 'Edit service'
+        createTitle: isFr ? 'Créer un service' : 'Create service',
+        editTitle: isFr ? 'Modifier le service' : 'Edit service'
       },
       fields: {
-        name: isDE ? 'Name (EN)' : 'Name (EN)',
-        nameDe: isDE ? 'Name (DE)' : 'Name (DE)',
-        occasion: isDE ? 'Anlass' : 'Occasion',
-        description: isDE ? 'Beschreibung (EN)' : 'Description (EN)',
-        descriptionDe: isDE ? 'Beschreibung (DE)' : 'Description (DE)',
-        image: isDE ? 'Bild (URL oder Upload)' : 'Image (URL or upload)',
-        imageUrl: isDE ? 'Bild-URL' : 'Image URL',
-        upload: isDE ? 'Bild hochladen' : 'Upload image',
-        status: isDE ? 'Status' : 'Status'
+        name: isFr ? 'Nom (EN)' : 'Name (EN)',
+        nameDe: isFr ? 'Nom (FR)' : 'Name (FR)',
+        occasion: isFr ? 'Occasion' : 'Occasion',
+        description: isFr ? 'Description (EN)' : 'Description (EN)',
+        descriptionDe: isFr ? 'Description (FR)' : 'Description (FR)',
+        image: isFr ? 'Image (URL ou téléchargement)' : 'Image (URL or upload)',
+        imageUrl: isFr ? 'URL de l\'image' : 'Image URL',
+        upload: isFr ? 'Télécharger une image' : 'Upload image',
+        status: isFr ? 'Statut' : 'Status'
       },
       filters: {
-        search: isDE ? 'Suchen' : 'Search',
-        allOccasions: isDE ? 'Alle Anlaesse' : 'All occasions',
-        business: isDE ? 'Business' : 'Business',
-        private: isDE ? 'Privat' : 'Private',
-        both: isDE ? 'Beides' : 'Both'
+        search: isFr ? 'Rechercher' : 'Search',
+        allOccasions: isFr ? 'Tous les types' : 'All occasions',
+        business: isFr ? 'Professionnel' : 'Business',
+        private: isFr ? 'Privé' : 'Private',
+        both: isFr ? 'Les deux' : 'Both'
       },
-      confirmDelete: isDE ? 'Service wirklich löschen?' : 'Delete this service?'
+      confirmDelete: isFr ? 'Supprimer ce service ?' : 'Delete this service?'
     };
-  }, [isDE]);
+  }, [isFr]);
 
   const navigation = useMemo(() => {
     return [
@@ -258,7 +258,7 @@ export default function AdminServicesManagement() {
   };
 
   const remove = async (service: Service) => {
-    await runMutation(isDE ? 'Lösche...' : 'Deleting...', async () => {
+    await runMutation(isFr ? 'Suppression...' : 'Deleting...', async () => {
       try {
         setError('');
         await servicesApi.deleteService(service.id);
@@ -270,7 +270,7 @@ export default function AdminServicesManagement() {
   };
 
   const toggleActive = async (service: Service) => {
-    await runMutation(isDE ? 'Aktualisiere...' : 'Updating...', async () => {
+    await runMutation(isFr ? 'Mise à jour...' : 'Updating...', async () => {
       try {
         setError('');
         await servicesApi.updateService(service.id, { isActive: !service.isActive } as any);
@@ -284,19 +284,19 @@ export default function AdminServicesManagement() {
   const overlayLabel = loading
     ? t.status.loading
     : saving
-    ? (isDE ? 'Speichert...' : 'Saving...')
-    : mutatingLabel || (isDE ? 'Bitte warten...' : 'Please wait...');
+    ? (isFr ? 'Enregistrement...' : 'Saving...')
+    : mutatingLabel || (isFr ? 'Veuillez patienter...' : 'Please wait...');
 
   return (
     <AdminLayout
       navigation={navigation}
       title={t.title}
-      adminUserLabel={isDE ? 'Admin Benutzer' : 'Admin User'}
-      adminRoleLabel={isDE ? 'Administrator' : 'Administrator'}
+      adminUserLabel={isFr ? 'Utilisateur admin' : 'Admin User'}
+      adminRoleLabel={isFr ? 'Administrateur' : 'Administrator'}
       languageToggle={<AdminLanguageToggle language={language} onToggle={toggleLanguage} />}
       locale={locale}
-      openMenuLabel={isDE ? 'Menü öffnen' : 'Open menu'}
-      closeMenuLabel={isDE ? 'Menü schließen' : 'Close menu'}
+      openMenuLabel={isFr ? 'Ouvrir le menu' : 'Open menu'}
+      closeMenuLabel={isFr ? 'Fermer le menu' : 'Close menu'}
       headerMeta={
         <div className="flex items-center gap-3">
           <button
@@ -306,7 +306,7 @@ export default function AdminServicesManagement() {
             className="px-4 py-2 rounded-xl bg-white border border-gray-200 text-gray-700 hover:bg-gray-50 transition-colors flex items-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
           >
             <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
-            <span className="hidden sm:inline">{isDE ? 'Aktualisieren' : 'Refresh'}</span>
+            <span className="hidden sm:inline">{isFr ? 'Actualiser' : 'Refresh'}</span>
           </button>
           <button
             onClick={openCreate}
@@ -371,8 +371,8 @@ export default function AdminServicesManagement() {
             <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-4">
               {filtered.map((service) => (
                 (() => {
-                  const displayName = isDE ? (service.nameDe || service.name) : service.name;
-                  const displayDescription = isDE ? (service.descriptionDe || service.description) : service.description;
+                  const displayName = service.name;
+                  const displayDescription = service.description;
                   return (
                 <div key={service.id} className="rounded-2xl border border-gray-200 overflow-hidden bg-white">
                   <div className="h-32 bg-gray-100">
@@ -554,7 +554,7 @@ export default function AdminServicesManagement() {
                       value={form.image}
                       onChange={(e) => setForm((prev) => ({ ...prev, image: e.target.value }))}
                       className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-amber-500 focus:border-amber-500 text-gray-900"
-                      placeholder={isDE ? 'https://beispiel.de/bild.jpg' : 'https://example.com/image.jpg'}
+                      placeholder={isFr ? 'https://exemple.com/image.jpg' : 'https://example.com/image.jpg'}
                     />
                   </div>
                   <div>
@@ -595,7 +595,7 @@ export default function AdminServicesManagement() {
 
       <ConfirmDialog
         open={confirmOpen}
-        title={isDE ? 'Service löschen' : 'Delete service'}
+        title={isFr ? 'Supprimer le service' : 'Delete service'}
         description={t.confirmDelete}
         confirmText={t.actions.delete}
         cancelText={t.actions.cancel}

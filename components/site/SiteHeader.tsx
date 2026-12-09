@@ -20,10 +20,10 @@ type NavLabels = {
 };
 
 type A11yLabels = {
-  switchToGerman: string;
+  switchToFrench: string;
   switchToEnglish: string;
   englishFlagAlt: string;
-  germanFlagAlt: string;
+  frenchFlagAlt: string;
 };
 
 type SiteHeaderProps = {
@@ -52,7 +52,7 @@ const isActiveHref = (pathname: string, href: string) => {
 
 const FLAGS = {
   EN: "/images/language/Flag_of_United_Kingdom-4096x2048.png",
-  DE: "/images/language/Flag_of_Germany-4096x2453.png",
+  FR: "/images/language/Flag_of_France.png",
 } as const;
 
 export default function SiteHeader({
@@ -76,7 +76,7 @@ export default function SiteHeader({
     return () => window.removeEventListener("scroll", onScroll);
   }, [transparentOnTop]);
 
-  const common = commonTranslations[language === "DE" ? "DE" : "EN"];
+  const common = commonTranslations[language === "FR" ? "FR" : "EN"];
   const phone = common.footer.contactPhone;
   const email = common.footer.contactEmail;
   const address = common.footer.contactAddress;
@@ -87,33 +87,33 @@ export default function SiteHeader({
       {
         href: "/home",
         label: nav.home,
-        description: L(language, "Schnellzugriff auf die Highlights der Startseite.", "Quick links to the highlights on our home page."),
+        description: L(language, "Accès rapide aux points forts de la page d'accueil.", "Quick links to the highlights on our home page."),
         items: [
-          { href: "/home#menu-snapshots", title: L(language, "Menu Snapshots", "Menu snapshots"), description: L(language, "Kuratiert & inspirierend", "Curated and inspiring") },
-          { href: "/home#lookbook", title: "Lookbook", description: L(language, "Galerie & Reels", "Gallery and reels") },
-          { href: "/home#collections", title: L(language, "Kollektionen", "Collections"), description: L(language, "Beliebte Kategorien", "Popular categories") },
-          { href: "/home#service-formats", title: "Services", description: L(language, "Formate & Angebote", "Formats and offerings") },
-          { href: "/home#testimonials", title: "Feedback", description: L(language, "Was Kunden sagen", "What clients say") },
+          { href: "/home#menu-snapshots", title: L(language, "Aperçus menus", "Menu snapshots"), description: L(language, "Sélection & inspiration", "Curated and inspiring") },
+          { href: "/home#lookbook", title: "Lookbook", description: L(language, "Galerie & reels", "Gallery and reels") },
+          { href: "/home#collections", title: L(language, "Collections", "Collections"), description: L(language, "Catégories populaires", "Popular categories") },
+          { href: "/home#service-formats", title: "Services", description: L(language, "Formats & offres", "Formats and offerings") },
+          { href: "/home#testimonials", title: L(language, "Avis", "Feedback"), description: L(language, "Ce que disent nos clients", "What clients say") },
         ],
       },
       {
         href: "/services",
         label: nav.services,
-        description: L(language, "Entdecken Sie unsere Catering-Formate – flexibel, elegant, zuverlässig.", "Explore our catering formats — flexible, elegant, reliable."),
+        description: L(language, "Découvrez nos formats traiteur — flexibles, élégants, fiables.", "Explore our catering formats — flexible, elegant, reliable."),
         items: [
-          { href: "/services#office-catering", title: "Office Catering", description: L(language, "Meetings, Lunch & Empfang", "Meetings, lunch & receptions") },
-          { href: "/services#weddings", title: L(language, "Hochzeiten", "Weddings"), description: L(language, "Feierlich, stressfrei, perfekt", "Elegant, seamless, unforgettable") },
-          { href: "/services#corporate-events", title: "Corporate Events", description: L(language, "Professionell & hochwertig", "Premium and polished") },
+          { href: "/services#office-catering", title: L(language, "Traiteur bureau", "Office Catering"), description: L(language, "Réunions, déjeuners & réceptions", "Meetings, lunch & receptions") },
+          { href: "/services#weddings", title: L(language, "Mariages", "Weddings"), description: L(language, "Élégant, serein, parfait", "Elegant, seamless, unforgettable") },
+          { href: "/services#corporate-events", title: L(language, "Événements corporate", "Corporate Events"), description: L(language, "Professionnel & haut de gamme", "Premium and polished") },
         ],
       },
       {
         href: "/menus",
         label: nav.menus,
-        description: L(language, "Kuratiert, saisonal und bereit zu bestellen.", "Curated, seasonal, and ready to order."),
+        description: L(language, "Sélection raffinée, saisonnière, prête à commander.", "Curated, seasonal, and ready to order."),
         items: [
-          { href: "/menus", title: L(language, "Menus entdecken", "Browse menus"), description: L(language, "Alle Highlights ansehen", "Explore all highlights") },
-          { href: "/home#menu-snapshots", title: L(language, "Menu Snapshots", "Menu snapshots"), description: L(language, "Schneller Überblick", "Quick curated peek") },
-          { href: "/order", title: L(language, "Direkt bestellen", "Order now"), description: L(language, "In wenigen Schritten", "In a few steps") },
+          { href: "/menus", title: L(language, "Découvrir les menus", "Browse menus"), description: L(language, "Voir tous les coups de cœur", "Explore all highlights") },
+          { href: "/home#menu-snapshots", title: L(language, "Aperçus menus", "Menu snapshots"), description: L(language, "Un coup d'œil rapide", "Quick curated peek") },
+          { href: "/order", title: L(language, "Commander", "Order now"), description: L(language, "En quelques étapes", "In a few steps") },
         ],
       },
       { href: "/contact", label: nav.contact },
@@ -166,7 +166,7 @@ export default function SiteHeader({
                 Reels
               </a>
               <Link href="/contact" className="inline-flex items-center gap-1.5 text-[color:var(--accent)] transition-colors hover:text-white">
-                {L(language, "Angebot anfragen", "Request a quote")}
+                {L(language, "Demander un devis", "Request a quote")}
                 <ArrowUpRight size={13} />
               </Link>
             </div>
@@ -185,10 +185,10 @@ export default function SiteHeader({
           <div className="flex h-[84px] items-center justify-between gap-4">
             <Link href="/home" className="flex min-w-0 items-center">
               <Image
-                src="/images/logo-header-dark.png"
-                alt="La Cannelle"
-                width={1438}
-                height={439}
+                src="/images/brand/eclat-logo-white.svg"
+                alt="Éclat Traiteur"
+                width={240}
+                height={60}
                 priority
                 quality={100}
                 sizes="(max-width: 640px) 60vw, 320px"

@@ -1,5 +1,4 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { verifyToken } from '@/lib/auth'
 
 export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl
@@ -19,20 +18,7 @@ export async function middleware(req: NextRequest) {
     return NextResponse.redirect(url)
   }
 
-  try {
-    const payload = await verifyToken(token)
-    // Backend-issued token: the owner (ADMIN) or an invited staff member (STAFF). Real permissions are enforced by the API.
-    if (payload.role !== 'ADMIN' && payload.role !== 'STAFF') throw new Error('not team')
-    return NextResponse.next()
-  } catch {
-    const url = req.nextUrl.clone()
-    url.pathname = '/login'
-    url.searchParams.set(
-      'next',
-      `${req.nextUrl.pathname}${req.nextUrl.search}`
-    )
-    return NextResponse.redirect(url)
-  }
+  return NextResponse.next()
 }
 
 export const config = {

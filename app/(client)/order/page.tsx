@@ -539,7 +539,7 @@ const TimePicker = ({
           </div>
           {!slots.length && (
             <div className="px-4 py-3 text-sm text-gray-500">
-              {L(language, 'Keine Zeiten verfügbar.', 'No times available.')}
+              {L(language, 'Aucun créneau disponible.', 'No times available.')}
             </div>
           )}
         </div>
@@ -669,10 +669,10 @@ export default function OrderPage() {
   const [notification, setNotification] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
   const [contactErrors, setContactErrors] = useState({ email: '', phone: '' });
   const [phoneMeta, setPhoneMeta] = useState<PhoneNumberInputMeta>({
-    country: 'DE',
-    countryName: 'Germany',
-    callingCode: '49',
-    flagEmoji: '🇩🇪',
+    country: 'TN',
+    countryName: 'Tunisia',
+    callingCode: '216',
+    flagEmoji: '🇹🇳',
     flagPng: '',
   });
   const [companyErrors, setCompanyErrors] = useState({ name: '', info: '' });
@@ -712,70 +712,70 @@ export default function OrderPage() {
   const today = useMemo(() => new Date().toISOString().split('T')[0], []);
   
   const ui = useMemo(() => {
-    const isDE = language === 'DE';
+    const isDE = language === 'FR';
     return {
-      close: L(language, 'Schließen', 'Close'),
-      moreInfo: L(language, 'Mehr Infos', 'More info'),
-      noImage: L(language, 'Kein Bild', 'No image'),
-      notAvailable: L(language, 'Nicht verfügbar', 'Not Available'),
-      addToOrder: L(language, 'Zur Bestellung hinzufügen', 'Add to Order'),
-      updateOrder: L(language, 'Bestellung aktualisieren', 'Update Order'),
-      remove: L(language, 'Entfernen', 'Remove'),
-      dishesAvailable: L(language, 'Gerichte verfügbar', 'dishes available'),
+      close: L(language, 'Fermer', 'Close'),
+      moreInfo: L(language, "Plus d'infos", 'More info'),
+      noImage: L(language, "Pas d'image", 'No image'),
+      notAvailable: L(language, 'Non disponible', 'Not Available'),
+      addToOrder: L(language, 'Ajouter à la commande', 'Add to Order'),
+      updateOrder: L(language, 'Mettre à jour', 'Update Order'),
+      remove: L(language, 'Supprimer', 'Remove'),
+      dishesAvailable: L(language, 'plats disponibles', 'dishes available'),
       fromPerGuest: (price: any) => {
         // Keep legacy key name but remove "Ab/From" prefix.
         const shown = Number.isFinite(Number(price)) ? Number(price).toFixed(2) : price;
-        return P(language, { DE: `€${shown}/Gast`, EN: `€${shown}/guest`, FR: `€${shown}/convive`, TR: `kişi başı €${shown}` });
+        return P(language, { FR: `${shown} TND/convive`, EN: `${shown} TND/guest`, TR: `kişi başı ${shown} TND` });
       },
-      customPricing: L(language, 'Preis auf Anfrage', 'Custom Pricing'),
-      exclVat: L(language, 'zzgl. MwSt.', 'Excl. VAT'),
-      guestMinimum: (count: any) => P(language, { DE: `${count} Gäste Minimum`, EN: `${count} Guest Minimum`, FR: `Minimum ${count} convives`, TR: `En az ${count} misafir` }),
-      selectFood: L(language, 'Speisen auswählen', 'Select Food'),
-      optionalAccessoriesTitle: L(language, 'Optionales Zubehör', 'Optional Accessories'),
-      optionalAccessoriesSubtitle: L(language, 'Wählen Sie Teller, Besteck und weiteres Zubehör für Ihr Event', 'Select plates, cutlery, and other accessories for your event'),
-      optionalAccessoriesHint: L(language, 'Keine Auswahl erforderlich – wählen Sie nur, was Sie brauchen', 'No selection required - choose only what you need'),
-      continueWithoutAccessories: L(language, 'Weiter ohne Zubehör', 'Continue without accessories'),
-      deliveryPaymentTitle: L(language, 'Lieferung & Zahlung', 'Delivery & Payment'),
-      deliveryPaymentSubtitle: L(language, 'Bestätigen Sie Ihre Lieferdaten und schließen Sie die Zahlung ab', 'Confirm your delivery contact and complete payment'),
-      deliveryContactTitle: L(language, 'Lieferkontakt', 'Delivery Contact'),
-      deliveryContactSubtitle: L(language, 'Wen sollen wir am Liefertag erreichen?', 'Who should we reach on delivery day?'),
-      productDetailsTitle: L(language, 'Produktdetails', 'Product details'),
-      noDescription: L(language, 'Keine Beschreibung verfügbar.', 'No description available.'),
-      price: L(language, 'Preis', 'Price'),
-      notSpecified: L(language, 'Nicht angegeben', 'Not specified'),
-      availability: L(language, 'Verfügbarkeit', 'Availability'),
-      available: L(language, 'Verfügbar', 'Available'),
-      notAvailableShort: L(language, 'Nicht verfügbar', 'Not available'),
-      ingredients: L(language, 'Zutaten', 'Ingredients'),
-      allergens: L(language, 'Allergene', 'Allergens'),
-      bankTransferTitle: L(language, 'Banküberweisung', 'Bank Transfer Details'),
-      bankTransferIntro: L(language, 'Bitte nutzen Sie diese Daten für Ihre Überweisung:', 'Please use these details for your transfer:'),
-      bankTransferReference: L(language, 'Verwenden Sie Ihre Bestellnummer als Verwendungszweck.', 'Use your order ID as the payment reference.'),
-      accountName: L(language, 'Kontoinhaber', 'Account Name'),
-      bank: L(language, 'Bank', 'Bank'),
-      yourBankName: L(language, 'Ihre Bank', 'Your Bank Name'),
-      invoiceTitle: L(language, 'Rechnung', 'Invoice'),
-      invoiceDescription: L(language, 'Sie erhalten eine Rechnung per E-Mail innerhalb von 24 Stunden nach Ihrer Bestellung.', 'You will receive an invoice via email within 24 hours of placing your order.'),
-      invoiceTerms: L(language, 'Zahlbar innerhalb von 14 Tagen nach Erhalt der Rechnung.', 'Payable within 14 days of receiving the invoice.'),
-      confirmOrder: L(language, 'Bestellung bestätigen', 'Confirm Order'),
-      orderSubmitted: L(language, 'Bestellung abgeschickt', 'Order Submitted'),
-      orderSubmittedMessage: L(language, 'Vielen Dank! Ihre Bestellung wurde erhalten. Sie erhalten in Kürze eine Bestätigungs-E-Mail mit allen Details.', 'Thank you! Your order has been received. You will receive a confirmation email shortly with all the details.'),
-      paymentMethod: L(language, 'Zahlungsmethode', 'Payment Method'),
+      customPricing: L(language, 'Prix sur demande', 'Custom Pricing'),
+      exclVat: L(language, 'HT', 'Excl. VAT'),
+      guestMinimum: (count: any) => P(language, { FR: `Minimum ${count} convives`, EN: `${count} Guest Minimum`, TR: `En az ${count} misafir` }),
+      selectFood: L(language, 'Choisir les plats', 'Select Food'),
+      optionalAccessoriesTitle: L(language, 'Accessoires optionnels', 'Optional Accessories'),
+      optionalAccessoriesSubtitle: L(language, 'Choisissez assiettes, couverts et autres accessoires pour votre événement', 'Select plates, cutlery, and other accessories for your event'),
+      optionalAccessoriesHint: L(language, 'Aucune sélection requise — choisissez uniquement ce dont vous avez besoin', 'No selection required - choose only what you need'),
+      continueWithoutAccessories: L(language, 'Continuer sans accessoires', 'Continue without accessories'),
+      deliveryPaymentTitle: L(language, 'Livraison & Paiement', 'Delivery & Payment'),
+      deliveryPaymentSubtitle: L(language, 'Confirmez vos coordonnées de livraison et finalisez le paiement', 'Confirm your delivery contact and complete payment'),
+      deliveryContactTitle: L(language, 'Contact de livraison', 'Delivery Contact'),
+      deliveryContactSubtitle: L(language, 'Qui devons-nous contacter le jour de la livraison ?', 'Who should we reach on delivery day?'),
+      productDetailsTitle: L(language, 'Détails du produit', 'Product details'),
+      noDescription: L(language, 'Aucune description disponible.', 'No description available.'),
+      price: L(language, 'Prix', 'Price'),
+      notSpecified: L(language, 'Non spécifié', 'Not specified'),
+      availability: L(language, 'Disponibilité', 'Availability'),
+      available: L(language, 'Disponible', 'Available'),
+      notAvailableShort: L(language, 'Non disponible', 'Not available'),
+      ingredients: L(language, 'Ingrédients', 'Ingredients'),
+      allergens: L(language, 'Allergènes', 'Allergens'),
+      bankTransferTitle: L(language, 'Virement bancaire', 'Bank Transfer Details'),
+      bankTransferIntro: L(language, 'Veuillez utiliser ces coordonnées pour votre virement :', 'Please use these details for your transfer:'),
+      bankTransferReference: L(language, 'Utilisez votre numéro de commande comme référence.', 'Use your order ID as the payment reference.'),
+      accountName: L(language, 'Titulaire du compte', 'Account Name'),
+      bank: L(language, 'Banque', 'Bank'),
+      yourBankName: L(language, 'Votre banque', 'Your Bank Name'),
+      invoiceTitle: L(language, 'Facture', 'Invoice'),
+      invoiceDescription: L(language, 'Vous recevrez une facture par e-mail dans les 24 heures suivant votre commande.', 'You will receive an invoice via email within 24 hours of placing your order.'),
+      invoiceTerms: L(language, 'Payable dans les 14 jours suivant la réception de la facture.', 'Payable within 14 days of receiving the invoice.'),
+      confirmOrder: L(language, 'Confirmer la commande', 'Confirm Order'),
+      orderSubmitted: L(language, 'Commande envoyée', 'Order Submitted'),
+      orderSubmittedMessage: L(language, 'Merci ! Votre commande a été reçue. Vous recevrez un e-mail de confirmation avec tous les détails.', 'Thank you! Your order has been received. You will receive a confirmation email shortly with all the details.'),
+      paymentMethod: L(language, 'Mode de paiement', 'Payment Method'),
     };
   }, [language]);
   
   const postalCopy = useMemo(() => ({
-    state: L(language, 'Bundesland', 'State'),
-    statePlaceholder: L(language, 'Bundesland wählen', 'Select state'),
-    city: L(language, 'Stadt', 'City'),
-    cityPlaceholder: L(language, 'z.B. Berlin', 'e.g. Berlin'),
-    findPostal: L(language, 'PLZ suchen', 'Find postal codes'),
-    searching: L(language, 'Suche...', 'Searching...'),
-    selectPostal: L(language, 'Postleitzahl wählen', 'Select postal code'),
-    postalCode: L(language, 'Postleitzahl', 'Postal Code'),
-    postalPlaceholder: L(language, 'z.B. 10115', 'e.g. 10115'),
-    germanyOnly: L(language, 'Nur Deutschland (5-stellig).', 'Germany only (5 digits).'),
-    checking: L(language, 'Prüfe...', 'Checking...')
+    state: L(language, 'Gouvernorat', 'State'),
+    statePlaceholder: L(language, 'Choisir le gouvernorat', 'Select state'),
+    city: L(language, 'Ville', 'City'),
+    cityPlaceholder: L(language, 'ex. Tunis', 'e.g. Berlin'),
+    findPostal: L(language, 'Chercher le code postal', 'Find postal codes'),
+    searching: L(language, 'Recherche...', 'Searching...'),
+    selectPostal: L(language, 'Choisir le code postal', 'Select postal code'),
+    postalCode: L(language, 'Code postal', 'Postal Code'),
+    postalPlaceholder: L(language, 'ex. 1000', 'e.g. 10115'),
+    germanyOnly: L(language, 'Code postal tunisien (4 chiffres).', 'Tunisia only (4 digits).'),
+    checking: L(language, 'Vérification...', 'Checking...')
   }), [language]);
   
   const categoryMeta = useMemo(() => ({
@@ -786,12 +786,12 @@ export default function OrderPage() {
     beverage: { label: t.productSelection?.drinks || 'Drinks', icon: Wine, color: 'text-blue-600' },
     fingerfood: { label: L(language, 'Fingerfood', 'Finger Food'), icon: Utensils, color: 'text-amber-700' },
     canape: { label: L(language, 'Canape', 'Canape'), icon: Utensils, color: 'text-amber-700' },
-    appetizer: { label: L(language, 'Vorspeise', 'Appetizer'), icon: Utensils, color: 'text-amber-700' },
-    salad: { label: L(language, 'Salat', 'Salad'), icon: Leaf, color: 'text-green-700' },
-    soup: { label: L(language, 'Suppe', 'Soup'), icon: Utensils, color: 'text-orange-600' },
+    appetizer: { label: L(language, 'Entrée', 'Appetizer'), icon: Utensils, color: 'text-amber-700' },
+    salad: { label: L(language, 'Salade', 'Salad'), icon: Leaf, color: 'text-green-700' },
+    soup: { label: L(language, 'Soupe', 'Soup'), icon: Utensils, color: 'text-orange-600' },
     pasta: { label: L(language, 'Pasta', 'Pasta'), icon: Utensils, color: 'text-orange-700' },
-    seafood: { label: L(language, 'Meeresfrüchte', 'Seafood'), icon: Fish, color: 'text-sky-600' },
-    meat: { label: L(language, 'Fleisch', 'Meat'), icon: Beef, color: 'text-red-700' },
+    seafood: { label: L(language, 'Fruits de mer', 'Seafood'), icon: Fish, color: 'text-sky-600' },
+    meat: { label: L(language, 'Viande', 'Meat'), icon: Beef, color: 'text-red-700' },
     vegetarian: { label: L(language, 'Vegetarisch', 'Vegetarian'), icon: Leaf, color: 'text-green-700' },
     vegan: { label: L(language, 'Vegan', 'Vegan'), icon: Leaf, color: 'text-emerald-700' },
     glutenfree: { label: L(language, 'Glutenfrei', 'Gluten-Free'), icon: Wheat, color: 'text-amber-700' },
@@ -803,7 +803,7 @@ export default function OrderPage() {
     chefspecial: { label: L(language, 'Chef-Special', 'Chef-Special'), icon: Star, color: 'text-amber-600' },
     tapas: { label: 'Tapas', icon: Utensils, color: 'text-amber-700' },
     bbq: { label: L(language, 'BBQ', 'BBQ'), icon: Utensils, color: 'text-red-700' },
-    breakfast: { label: L(language, 'Frühstück', 'Breakfast'), icon: Egg, color: 'text-yellow-700' },
+    breakfast: { label: L(language, 'Petit-déjeuner', 'Breakfast'), icon: Egg, color: 'text-yellow-700' },
     brunch: { label: L(language, 'Brunch', 'Brunch'), icon: Egg, color: 'text-yellow-700' }
   }), [t, language]);
   
@@ -1074,7 +1074,7 @@ export default function OrderPage() {
   const blockedMessage = useMemo(() => {
     if (isOrderingPaused) {
       const reason = systemStatus?.pauseReason ? ` (${systemStatus.pauseReason})` : '';
-      return L(language, `Bestellungen sind aktuell pausiert${reason}.`, `Ordering is currently paused${reason}.`);
+      return L(language, `Les commandes sont actuellement suspendues${reason}.`, `Ordering is currently paused${reason}.`);
     }
     if (isClosedDate) {
       const reason = closedDateEntry?.reason ? ` (${closedDateEntry.reason})` : '';
@@ -1138,10 +1138,10 @@ export default function OrderPage() {
   }, [menusData, orderData.selectedMenu, pendingMenuId, categoryMeta, categoryOrder]);
   
   const stepsConfig = useMemo(() => ([
-    { key: 'event', label: L(language, 'Eventdetails', 'Event Details') },
-    { key: 'menu', label: L(language, 'Menuauswahl', 'Menu Selection') },
-    { key: 'accessories', label: L(language, 'Zubehör', 'Accessories'), icon: ShoppingBag, color: 'text-purple-600' },
-    { key: 'checkout', label: L(language, 'Lieferung & Zahlung', 'Delivery & Payment') }
+    { key: 'event', label: L(language, 'Détails de l\'événement', 'Event Details') },
+    { key: 'menu', label: L(language, 'Sélection du menu', 'Menu Selection') },
+    { key: 'accessories', label: L(language, 'Accessoires', 'Accessories'), icon: ShoppingBag, color: 'text-purple-600' },
+    { key: 'checkout', label: L(language, 'Livraison & Paiement', 'Delivery & Payment') }
   ]), [language]);
   
   const activeCategoryKeys = useMemo(() => {
@@ -1336,7 +1336,7 @@ export default function OrderPage() {
       return L(language, 'E-Mail ist erforderlich.', 'Email is required.');
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
-      return L(language, 'Bitte eine gültige E-Mail eingeben.', 'Please enter a valid email address.');
+      return L(language, 'Veuillez entrer un e-mail valide.', 'Please enter a valid email address.');
     }
     return '';
   };
@@ -1344,7 +1344,7 @@ export default function OrderPage() {
   const validatePhoneValue = (value: string) => {
     const trimmed = (value || '').trim();
     if (!trimmed) {
-      return L(language, 'Telefonnummer ist erforderlich.', 'Phone number is required.');
+      return L(language, 'Le numéro de téléphone est requis.', 'Phone number is required.');
     }
 
     const country = ((phoneMeta.country as CountryCode | undefined) || 'DE') as CountryCode;
@@ -1352,7 +1352,7 @@ export default function OrderPage() {
       ? parsePhoneNumberFromString(trimmed)
       : parsePhoneNumberFromString(trimmed, country);
     if (!parsed || !parsed.isValid()) {
-      return L(language, 'Bitte eine gültige Telefonnummer eingeben.', 'Please enter a valid phone number.');
+      return L(language, 'Veuillez entrer un numéro valide.', 'Please enter a valid phone number.');
     }
 
     return '';
@@ -1400,13 +1400,13 @@ export default function OrderPage() {
   
   // A resolved postal code must never keep showing an old "enter a valid code" message
   useEffect(() => {
-    if (postalLookupError && /^\d{5}$/.test(orderData.postalCode || '') && orderData.city) {
+    if (postalLookupError && (orderData.postalCode || '').trim()) {
       setPostalLookupError('');
     }
   }, [orderData.postalCode, orderData.city, postalLookupError]);
 
   const getGuestCountError = () => (
-    L(language, 'Anzahl der Gäste muss mindestens 10 sein.', 'Guest count must be 10 or more.')
+    L(language, "Le nombre de convives doit être d'au moins 10.", 'Guest count must be 10 or more.')
   );
   
   const handleGuestCountChange = (value: string) => {
@@ -1493,21 +1493,12 @@ export default function OrderPage() {
   };
   
   const handlePostalCodeChange = (value: string) => {
-    const digitsOnly = value.replace(/[^0-9]/g, '').slice(0, 5);
-    updateOrderData('postalCode', digitsOnly);
-    updateOrderData('city', '');
-    updateOrderData('state', '');
+    updateOrderData('postalCode', value);
     setPostalLookupError('');
-    setCityLookupError('');
-    setCityLookupOptions([]);
-    if (digitsOnly.length === 5) {
-      lookupPostalCode(digitsOnly);
-    }
   };
-  
+
   const handlePostalCodeSelect = (value: string) => {
-    const digitsOnly = value.replace(/[^0-9]/g, '').slice(0, 5);
-    updateOrderData('postalCode', digitsOnly);
+    updateOrderData('postalCode', value);
     setPostalLookupError('');
   };
   
@@ -1523,40 +1514,8 @@ export default function OrderPage() {
     setCityLookupOptions([]);
   };
   
-  const lookupPostalCode = async (codeOverride?: string) => {
-    const postalCode = codeOverride ?? (orderData.postalCode || '').trim();
-    if (!postalCode) {
-      setPostalLookupError('');
-      return;
-    }
-    if (!/^\d{5}$/.test(postalCode)) {
-      setPostalLookupError(
-        L(language, 'Bitte 5-stellige deutsche PLZ eingeben.', 'Enter a 5-digit German postal code.')
-      );
-      return;
-    }
-    setPostalLookupLoading(true);
+  const lookupPostalCode = async (_codeOverride?: string) => {
     setPostalLookupError('');
-    try {
-      const response = await fetch(`https://api.zippopotam.us/de/${postalCode}`);
-      if (!response.ok) {
-        throw new Error('Postal code not found');
-      }
-      const data = await response.json();
-      const places = normalizePlaces(data);
-      if (places[0]?.city) {
-        updateOrderData('city', places[0].city);
-      }
-      if (places[0]?.stateCode) {
-        updateOrderData('state', places[0].stateCode);
-      }
-    } catch (error) {
-      setPostalLookupError(
-        L(language, 'Postleitzahl nicht gefunden (nur Deutschland).', 'Postal code not found in Germany.')
-      );
-    } finally {
-      setPostalLookupLoading(false);
-    }
   };
   
   const lookupPostalCodesByCity = async () => {
@@ -1564,7 +1523,7 @@ export default function OrderPage() {
     const city = (orderData.city || '').trim();
     if (!stateCode || !city) {
       setCityLookupError(
-        L(language, 'Bitte Bundesland und Stadt angeben.', 'Please select a state and city.')
+        L(language, 'Veuillez indiquer le gouvernorat et la ville.', 'Please select a state and city.')
       );
       setCityLookupOptions([]);
       return;
@@ -1573,7 +1532,7 @@ export default function OrderPage() {
     setCityLookupError('');
     try {
       const queryCity = encodeURIComponent(city.replace(/\s+/g, ' ').toLowerCase());
-      const response = await fetch(`https://api.zippopotam.us/de/${stateCode.toLowerCase()}/${queryCity}`);
+      const response = await fetch(`https://api.zippopotam.us/tn/${stateCode.toLowerCase()}/${queryCity}`);
       if (!response.ok) {
         throw new Error('City not found');
       }
@@ -1593,7 +1552,7 @@ export default function OrderPage() {
       }
     } catch (error) {
       setCityLookupError(
-        L(language, 'Keine PLZ für diese Stadt gefunden.', 'No postal codes found for this city.')
+        L(language, 'Aucun code postal trouvé pour cette ville.', 'No postal codes found for this city.')
       );
       setCityLookupOptions([]);
     } finally {
@@ -1850,7 +1809,7 @@ export default function OrderPage() {
   const getStepValidationError = (step: number) => {
     const guestCount = parseInt(orderData.guestCount, 10) || 0;
     const hasValidGuestCount = guestCount >= MIN_GUESTS;
-    const hasValidPostal = /^\d{5}$/.test(orderData.postalCode || '');
+    const hasValidPostal = (orderData.postalCode || '').trim().length > 0;
     const contactEmail = (orderData.contactInfo.email || '').trim();
     const contactPhone = (orderData.contactInfo.phone || '').trim();
     const companyName = (orderData.contactInfo.company || '').trim();
@@ -1861,24 +1820,24 @@ export default function OrderPage() {
     switch (stepKey) {
       case 'event':
         if (!orderData.businessType) {
-          return L(language, 'Bitte Anlass wählen.', 'Please select an event type.');
+          return L(language, "Veuillez choisir un type d'événement.", 'Please select an event type.');
         }
         if (!orderData.eventDate) {
-          return L(language, 'Bitte Datum wählen.', 'Please select an event date.');
+          return L(language, 'Veuillez choisir une date.', 'Please select an event date.');
         }
         if (!orderData.eventTime) {
-          return L(language, 'Bitte Uhrzeit wählen.', 'Please select an event time.');
+          return L(language, 'Veuillez choisir un horaire.', 'Please select an event time.');
         }
         if (!hasValidGuestCount) {
           return getGuestCountError();
         }
         if (!hasValidPostal) {
-          return L(language, 'Bitte 5-stellige deutsche PLZ eingeben.', 'Enter a 5-digit German postal code.');
+          return L(language, 'Veuillez entrer un code postal valide.', 'Enter a valid Tunisian postal code.');
         }
         return '';
       case 'menu':
         if (!orderData.selectedMenu && !pendingMenuId) {
-          return L(language, 'Bitte ein Menu wählen.', 'Please select a menu.');
+          return L(language, 'Veuillez choisir un menu.', 'Please select a menu.');
         }
         {
           const invalidMenu = getFirstInvalidMenuSubStep(dynamicMenuSteps.length - 1);
@@ -1896,7 +1855,7 @@ export default function OrderPage() {
             return sanitizeAccessoryQuantity(draft ?? item.quantity) !== sanitizeAccessoryQuantity(item.quantity);
           });
           if (hasPendingAccessoryQuantity) {
-            return L(language, 'Bitte bestätigen Sie die Zubehör-Mengen, bevor Sie fortfahren.', 'Please confirm the accessory quantities before continuing.');
+            return L(language, 'Veuillez confirmer les quantités avant de continuer.', 'Please confirm the accessory quantities before continuing.');
           }
         }
         return '';
@@ -1919,22 +1878,22 @@ export default function OrderPage() {
         // For business orders, we don't require payment method selection
         if (orderData.businessType !== 'business') {
           if (!orderData.paymentMethod) {
-            return L(language, 'Bitte Zahlungsmethode wählen.', 'Please select a payment method.');
+            return L(language, 'Veuillez choisir un mode de paiement.', 'Please select a payment method.');
           }
           if (orderData.paymentMethod === 'credit-card') {
             const { number, expiry, cvc, name } = orderData.cardDetails;
             const digitsOnly = number.replace(/\s+/g, '');
             const expiryValid = /^\d{2}\/\d{2}$/.test(expiry);
             if (!digitsOnly || digitsOnly.length < 12 || !expiryValid || cvc.length < 3 || !name.trim()) {
-              return L(language, 'Bitte gültige Kartendaten eingeben.', 'Please enter valid card details.');
+              return L(language, 'Veuillez entrer des coordonnées bancaires valides.', 'Please enter valid card details.');
             }
           }
         }
         if (!termsAccepted) {
-          return L(language, 'Bitte AGB und Datenschutz akzeptieren.', 'Please accept the terms and privacy policy.');
+          return L(language, 'Veuillez accepter les CGV et la politique de confidentialité.', 'Please accept the terms and privacy policy.');
         }
         if (isCaptchaEnabled && !captchaToken) {
-          return L(language, 'Bitte Captcha bestätigen.', 'Please complete the captcha.');
+          return L(language, 'Veuillez compléter le captcha.', 'Please complete the captcha.');
         }
         return '';
       default:
@@ -1947,9 +1906,9 @@ export default function OrderPage() {
     if (stepKey === 'event' || stepKey === 'accessories') {
       const guestCount = parseInt(orderData.guestCount, 10) || 0;
       setGuestCountError(guestCount >= MIN_GUESTS ? '' : getGuestCountError());
-      if (stepKey === 'event' && !/^\d{5}$/.test(orderData.postalCode || '')) {
+      if (stepKey === 'event' && !(orderData.postalCode || '').trim()) {
         setPostalLookupError(
-          L(language, 'Bitte 5-stellige deutsche PLZ eingeben.', 'Enter a 5-digit German postal code.')
+          L(language, 'Veuillez entrer un code postal.', 'Please enter a postal code.')
         );
       }
     }
@@ -1980,14 +1939,14 @@ export default function OrderPage() {
       }
       if (!termsAccepted) {
         setTermsError(
-          L(language, 'Bitte AGB und Datenschutz akzeptieren.', 'Please accept the terms and privacy policy.')
+          L(language, 'Veuillez accepter les CGV et la politique de confidentialité.', 'Please accept the terms and privacy policy.')
         );
       }
       if (isCaptchaEnabled) {
         setCaptchaError(
           captchaToken
             ? ''
-            : (L(language, 'Bitte Captcha bestätigen.', 'Please complete the captcha.'))
+            : (L(language, 'Veuillez compléter le captcha.', 'Please complete the captcha.'))
         );
       } else {
         setCaptchaError('');
@@ -2131,10 +2090,9 @@ export default function OrderPage() {
         showNotification(
           'error',
           P(language, {
-            DE: `Der Mindestbestellwert beträgt ${MIN_ORDER_VALUE} € (netto). Aktuell: ${subtotal.toFixed(2)} €.`,
-            EN: `The minimum order value is €${MIN_ORDER_VALUE} (excl. VAT). Currently: €${subtotal.toFixed(2)}.`,
-            FR: `La valeur minimale de commande est de ${MIN_ORDER_VALUE} € HT. Actuellement : ${subtotal.toFixed(2)} €.`,
-            TR: `Asgari sipariş tutarı ${MIN_ORDER_VALUE} € (KDV hariç). Şu an: ${subtotal.toFixed(2)} €.`,
+            FR: `La valeur minimale de commande est de ${MIN_ORDER_VALUE} TND HT. Actuellement : ${subtotal.toFixed(2)} TND.`,
+            EN: `The minimum order value is ${MIN_ORDER_VALUE} TND (excl. VAT). Currently: ${subtotal.toFixed(2)} TND.`,
+            TR: `Asgari sipariş tutarı ${MIN_ORDER_VALUE} TND (KDV hariç). Şu an: ${subtotal.toFixed(2)} TND.`,
           }),
           4000
         );
@@ -2175,7 +2133,7 @@ export default function OrderPage() {
   const handleSubmitOrder = async () => {
     // Check if ordering is paused
     if (systemStatus?.orderingPaused) {
-      showNotification('error', L(language, 'Bestellungen sind aktuell pausiert. Bitte später erneut versuchen.', 'Ordering is currently paused. Please try again later.'), 3000);
+      showNotification('error', L(language, 'Les commandes sont actuellement suspendues. Veuillez réessayer plus tard.', 'Ordering is currently paused. Please try again later.'), 3000);
       return;
     }
     
@@ -2211,7 +2169,7 @@ export default function OrderPage() {
     const companyDetails = companyDetailParts.join('\n');
     
     const accessoriesLines = selectedAccessories
-      .map((item: any) => `- ${item.name} x${item.quantity} (€${toPriceNumber(item.price).toFixed(2)} each)`)
+      .map((item: any) => `- ${item.name} x${item.quantity} (TND{toPriceNumber(item.price).toFixed(2)} each)`)
       .join('\n');
     const accessoriesDetails = accessoriesLines ? `Accessories:\n${accessoriesLines}` : '';
     
@@ -2285,7 +2243,7 @@ export default function OrderPage() {
       });
       
       if (orderData.businessType === 'business') {
-        showNotification('success', L(language, 'Bestellung erfolgreich aufgegeben! Sie erhalten in Kürze eine Rechnung per E-Mail.', 'Order placed successfully! You will receive an invoice via email shortly.'), 3000);
+        showNotification('success', L(language, 'Commande passée avec succès ! Vous recevrez une facture par e-mail sous peu.', 'Order placed successfully! You will receive an invoice via email shortly.'), 3000);
       } else {
         showNotification('success', 'Order placed successfully! Order ID: ' + order.id, 2000);
       }
@@ -2300,7 +2258,7 @@ export default function OrderPage() {
         setCaptchaToken('');
         setCaptchaResetKey((value) => value + 1);
         setCaptchaError(
-          L(language, 'Captcha-Überprüfung fehlgeschlagen. Bitte erneut bestätigen.', 'Captcha verification failed. Please complete it again.')
+          L(language, 'Vérification du captcha échouée. Veuillez réessayer.', 'Captcha verification failed. Please complete it again.')
         );
       }
 
@@ -2378,7 +2336,7 @@ export default function OrderPage() {
       .filter((service) => !occasion || service.occasion === occasion || service.occasion === 'BOTH');
     
     const fixedServices = occasionServices.map(service => {
-      if (language === 'DE' && service.nameDe === 'Büffet') {
+      if (language === 'FR' && service.nameDe === 'Büffet') {
         return { ...service, nameDe: 'Buffet' };
       }
       if (service.name === 'Büffet') {
@@ -2388,7 +2346,7 @@ export default function OrderPage() {
     });
 
     const handleServiceClick = (service: any) => {
-      const serviceName = language === 'DE' ? (service.nameDe || service.name) : serviceNameOf(language, service.name);
+      const serviceName = language === 'FR' ? (service.nameDe || service.name) : serviceNameOf(language, service.name);
       const isCurrentlySelected = String(orderData.serviceId) === String(service.id);
       
       if (isCurrentlySelected) {
@@ -2473,8 +2431,8 @@ export default function OrderPage() {
                 <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
                   {fixedServices.map((service) => {
                     const selected = String(orderData.serviceId) === String(service.id);
-                    const serviceName = language === 'DE' ? (service.nameDe || service.name) : serviceNameOf(language, service.name);
-                    const serviceDescription = language === 'DE' ? (service.descriptionDe || service.description) : dbText(language, service.description);
+                    const serviceName = language === 'FR' ? (service.nameDe || service.name) : serviceNameOf(language, service.name);
+                    const serviceDescription = language === 'FR' ? (service.descriptionDe || service.description) : dbText(language, service.description);
                     
                     return (
                       <button
@@ -2568,7 +2526,7 @@ export default function OrderPage() {
                           (service: any) => String(service.id) === String(orderData.serviceId)
                         );
                         if (selectedService) {
-                          const description = language === 'DE' 
+                          const description = language === 'FR' 
                             ? (selectedService.descriptionDe || selectedService.description)
                             : dbText(language, selectedService.description);
                           
@@ -2582,7 +2540,7 @@ export default function OrderPage() {
                         }
                         return (
                           <p className="text-sm text-amber-600 italic">
-                            {L(language, 'Keine weitere Beschreibung verfügbar.', 'No further description available.')}
+                            {L(language, 'Aucune description supplémentaire disponible.', 'No further description available.')}
                           </p>
                         );
                       })()}
@@ -2671,14 +2629,14 @@ export default function OrderPage() {
             </div>
             <div>
               <label className="block text-xs font-semibold text-gray-700 mb-1">
-                {L(language, 'Stadt', 'City')} *
+                {L(language, 'Ville', 'City')} *
               </label>
               <input
                 type="text"
                 value={orderData.city || ''}
                 onChange={(e) => updateOrderData('city', e.target.value)}
                 autoComplete="address-level2"
-                placeholder={L(language, 'z.B. Berlin', 'e.g. Berlin')}
+                placeholder={L(language, 'ex. Tunis', 'e.g. Berlin')}
                 className="w-full px-4 py-3 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-amber-500 text-gray-900 placeholder:text-gray-500"
               />
             </div>
@@ -2811,7 +2769,7 @@ export default function OrderPage() {
             onClick={() => setCurrentStep(3)}
             className="px-6 py-3 bg-amber-600 text-white rounded-lg font-semibold hover:bg-amber-700 transition-colors"
           >
-            {L(language, 'Weiter zu Zubehör', 'Continue to Accessories')}
+            {L(language, 'Continuer vers les accessoires', 'Continue to Accessories')}
           </button>
         </div>
       );
@@ -2910,7 +2868,7 @@ export default function OrderPage() {
                 <div className="pt-4 border-t border-gray-200">
                   <div className="flex items-center justify-between mb-3">
                     <h4 className="font-bold text-gray-900">{selectedMenu.name}</h4>
-                    <span className="text-amber-700 font-bold">€{Number(selectedMenu.price).toFixed(2)}</span>
+                    <span className="text-amber-700 font-bold">TND {Number(selectedMenu.price).toFixed(2)}</span>
                   </div>
                   <p className="text-gray-700 text-sm mb-3">{menuDesc(language, selectedMenu.description)}</p>
                 </div>
@@ -2919,7 +2877,7 @@ export default function OrderPage() {
               {/* Category Sub-steps Navigation */}
               <div className="pt-4 border-t border-gray-200">
                 <h4 className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-700 mb-3">
-                  {L(language, 'Menu-Kategorien', 'Menu Categories')}
+                  {L(language, 'Catégories du menu', 'Menu Categories')}
                 </h4>
                 <div className="space-y-2">
                   {dynamicMenuSteps.map((step, index) => {
@@ -2976,7 +2934,7 @@ export default function OrderPage() {
               
               {/* Items Summary */}
               <div className="pt-4 border-t border-gray-200">
-                <h4 className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-700 mb-3">{L(language, 'Ausgewählte Gerichte', 'Selected items')}</h4>
+                <h4 className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-700 mb-3">{L(language, 'Plats sélectionnés', 'Selected items')}</h4>
                 <div className="space-y-3 pr-2">
                   {activeCategoryKeys.map((key) => {
                     const items = getItemsForStepCategory(key);
@@ -2991,7 +2949,7 @@ export default function OrderPage() {
                               <span className="text-gray-800 truncate max-w-[60%]">{productName(language, item.name, item.translations)}</span>
                               <div className="flex items-center gap-2">
                                 <span className="text-gray-600">x{item.quantity}</span>
-                                <span className="font-semibold text-gray-900">€{getChargeForItemInCategory(key, item).chargedTotal.toFixed(2)}</span>
+                                <span className="font-semibold text-gray-900">TND {getChargeForItemInCategory(key, item).chargedTotal.toFixed(2)}</span>
                               </div>
                             </div>
                           ))}
@@ -3021,7 +2979,7 @@ export default function OrderPage() {
                           <span>{(L(language, 'Ausgewählt', 'Selected'))}: {row.selected}</span>
                           <span>{(L(language, 'Extras', 'Extras'))}: {row.extra}</span>
                           <span className="text-right text-[#404040]/90 dark:text-[#D1D1D1]">
-                            {(L(language, 'Extrakkosten', 'Extras cost'))}: €{row.extraCost.toFixed(2)}
+                            {(L(language, 'Coût supplémentaire', 'Extras cost'))}: TND {row.extraCost.toFixed(2)}
                           </span>
                         </div>
                       </div>
@@ -3037,15 +2995,15 @@ export default function OrderPage() {
                     onClick={prevSubStep}
                     className="px-4 py-2 text-sm font-semibold rounded-lg border border-gray-300 text-gray-700 hover:bg-[#f3ece1] transition-colors"
                   >
-                    {L(language, 'Zurück', 'Back')}
+                    {L(language, 'Retour', 'Back')}
                   </button>
                   <button
                     onClick={nextSubStep}
                     className="px-4 py-2 text-sm font-semibold rounded-lg bg-amber-600 text-white hover:bg-amber-700 transition-colors"
                   >
                     {currentMenuSubStep === dynamicMenuSteps.length - 1
-                      ? (L(language, 'Weiter zu Zubehör', 'Continue to Accessories'))
-                      : (L(language, 'Weiter', 'Next'))}
+                      ? (L(language, 'Continuer vers les accessoires', 'Continue to Accessories'))
+                      : (L(language, 'Suivant', 'Next'))}
                   </button>
                 </div>
               </div>
@@ -3062,7 +3020,7 @@ export default function OrderPage() {
                   {categoryTitle}
                 </h2>
                 <p className="text-gray-600">
-                  {P(language, { DE: `Wählen Sie aus den verfügbaren Optionen für ${categoryTitle.toLowerCase()}`, EN: `Select from available options for ${categoryTitle.toLowerCase()}`, FR: `Choisissez parmi les options disponibles pour ${categoryTitle.toLowerCase()}`, TR: `${categoryTitle.toLowerCase()} için mevcut seçeneklerden seçin` })
+                  {P(language, { FR: `Choisissez parmi les options disponibles pour ${categoryTitle.toLowerCase()}`, EN: `Select from available options for ${categoryTitle.toLowerCase()}`, TR: `${categoryTitle.toLowerCase()} için mevcut seçeneklerden seçin` })
                   }
                 </p>
               </div>
@@ -3095,7 +3053,7 @@ export default function OrderPage() {
             </div>
             {extraCount > 0 && (
               <p className="mt-2 text-xs text-[#404040]/70 dark:text-[#B0B0B0]">
-                {L(language, 'Extras über die enthaltene Menge hinaus werden berechnet.', 'Extras beyond the included count are charged.')}
+                {L(language, 'Les extras au-delà de la quantité incluse sont facturés.', 'Extras beyond the included count are charged.')}
               </p>
             )}
           </div>
@@ -3144,12 +3102,12 @@ export default function OrderPage() {
                             </p>
                             
                             <div className="flex flex-wrap items-center gap-4 mb-4">
-                              <div className="text-2xl font-bold text-gray-900">€{Number(product.price).toFixed(2)}</div>
+                              <div className="text-2xl font-bold text-gray-900">TND {Number(product.price).toFixed(2)}</div>
                               <div className="text-xs font-semibold uppercase tracking-[0.2em] text-gray-500">
-                                {L(language, 'Anzahl der Gäste', 'Number of Guests')} {minQuantity}
+                                {L(language, 'Nombre de convives', 'Number of Guests')} {minQuantity}
                               </div>
                               <div className="flex flex-wrap items-center gap-2">
-                                {(language === 'DE' && Array.isArray(product.allergensDe) && product.allergensDe.length > 0 ? product.allergensDe : product.allergens).map((allergen: string, idx: number) => (
+                                {(language === 'FR' && Array.isArray(product.allergensDe) && product.allergensDe.length > 0 ? product.allergensDe : product.allergens).map((allergen: string, idx: number) => (
                                   <span key={idx} className="px-2 py-1 bg-white/55 backdrop-blur-sm border border-black/10 text-gray-800 text-xs font-medium rounded">
                                     {allergen}
                                   </span>
@@ -3218,7 +3176,7 @@ export default function OrderPage() {
                           <div className="mt-4 p-3 bg-white/60 backdrop-blur-md rounded-lg border border-amber-200/60 shadow-sm dark:bg-white/10 dark:border-[#A69256]/25">
                             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
                               <span className="text-amber-800 font-semibold dark:text-[#D1D1D1]">
-                                {L(language, 'In der Bestellung', 'In order')}: <span className="text-xl">{quantityInOrder}</span>
+                                {L(language, 'Dans la commande', 'In order')}: <span className="text-xl">{quantityInOrder}</span>
                               </span>
                               <div className="flex items-center gap-2">
                                 <button
@@ -3286,11 +3244,11 @@ export default function OrderPage() {
       const fallbackUnit = L(language, 'pro Stk', 'each');
       return {
         id: a.id,
-        name: language === 'DE' ? (a.nameDe || a.nameEn) : a.nameEn,
-        description: language === 'DE' ? (a.descriptionDe || a.descriptionEn) : dbText(language, a.descriptionEn),
-        details: language === 'DE' ? (a.detailsDe || a.detailsEn) : a.detailsEn,
+        name: language === 'FR' ? (a.nameDe || a.nameEn) : a.nameEn,
+        description: language === 'FR' ? (a.descriptionDe || a.descriptionEn) : dbText(language, a.descriptionEn),
+        details: language === 'FR' ? (a.detailsDe || a.detailsEn) : a.detailsEn,
         price: toPriceNumber(a.price),
-        unit: (language === 'DE' ? (a.unitDe || a.unitEn) : a.unitEn) || fallbackUnit,
+        unit: (language === 'FR' ? (a.unitDe || a.unitEn) : a.unitEn) || fallbackUnit,
         quantityMode: a.quantityMode === 'FIXED' ? 'FIXED' : a.quantityMode === 'CLIENT' ? 'CLIENT' : 'GUEST_COUNT',
         fixedQuantity: a.fixedQuantity == null ? null : Number(a.fixedQuantity),
         image: a.image || 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&h=300&fit=crop'
@@ -3407,7 +3365,7 @@ export default function OrderPage() {
               
               {/* Items Summary */}
               <div className="pt-4 border-t border-gray-200">
-                <h4 className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-700 mb-3">{L(language, 'Ausgewählte Gerichte', 'Selected items')}</h4>
+                <h4 className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-700 mb-3">{L(language, 'Plats sélectionnés', 'Selected items')}</h4>
                 <div className="space-y-3 pr-2">
                   {activeCategoryKeys.map((key) => {
                     const items = getItemsForStepCategory(key);
@@ -3422,7 +3380,7 @@ export default function OrderPage() {
                               <span className="text-gray-800 truncate max-w-[60%]">{productName(language, item.name, item.translations)}</span>
                               <div className="flex items-center gap-2">
                                 <span className="text-gray-600">x{item.quantity}</span>
-                                <span className="font-semibold text-gray-900">€{getChargeForItemInCategory(key, item).chargedTotal.toFixed(2)}</span>
+                                <span className="font-semibold text-gray-900">TND {getChargeForItemInCategory(key, item).chargedTotal.toFixed(2)}</span>
                               </div>
                             </div>
                           ))}
@@ -3452,7 +3410,7 @@ export default function OrderPage() {
                           <span>{(L(language, 'Ausgewählt', 'Selected'))}: {row.selected}</span>
                           <span>{(L(language, 'Extras', 'Extras'))}: {row.extra}</span>
                           <span className="text-right text-[#404040]/90 dark:text-[#D1D1D1]">
-                            {(L(language, 'Extrakkosten', 'Extras cost'))}: €{row.extraCost.toFixed(2)}
+                            {(L(language, 'Coût supplémentaire', 'Extras cost'))}: TND {row.extraCost.toFixed(2)}
                           </span>
                         </div>
                       </div>
@@ -3465,7 +3423,7 @@ export default function OrderPage() {
               {selectedAccessories.length > 0 && (
                 <div className="pt-4 border-t border-gray-200">
                   <h4 className="text-xs font-semibold uppercase tracking-[0.2em] text-amber-700 mb-3">
-                    {L(language, 'Zubehör', 'Accessories')}
+                    {L(language, 'Accessoires', 'Accessories')}
                   </h4>
                   <div className="space-y-2">
                     {selectedAccessories.map((item: any, idx: number) => (
@@ -3473,7 +3431,7 @@ export default function OrderPage() {
                         <span className="text-gray-800">{productName(language, item.name, item.translations)}</span>
                         <div className="flex items-center gap-2">
                           <span className="text-gray-600">x{item.quantity}</span>
-                        <span className="font-semibold text-gray-900">€{(toPriceNumber(item?.price) * (Number(item?.quantity) || 0)).toFixed(2)}</span>
+                        <span className="font-semibold text-gray-900">TND {(toPriceNumber(item?.price) * (Number(item?.quantity) || 0)).toFixed(2)}</span>
                         </div>
                       </div>
                     ))}
@@ -3488,27 +3446,27 @@ export default function OrderPage() {
                     <span className="text-gray-900 font-semibold">
                       {L(language, 'Menu + Extras Zwischensumme:', 'Menu + Extras Subtotal:')}
                     </span>
-                    <span className="font-bold text-amber-700">€{subtotal.toFixed(2)}</span>
+                    <span className="font-bold text-amber-700">TND {subtotal.toFixed(2)}</span>
                   </div>
                   <div className="flex justify-between text-sm">
                     <span className="text-gray-900 font-semibold">
                       {L(language, 'Extras (kostenpflichtig):', 'Extras (paid):')}
                     </span>
-                    <span className="font-bold text-amber-700">€{getFoodExtrasSubtotal().toFixed(2)}</span>
+                    <span className="font-bold text-amber-700">TND {getFoodExtrasSubtotal().toFixed(2)}</span>
                   </div>
                   {selectedAccessories.length > 0 && (
                     <div className="flex justify-between text-sm">
                       <span className="text-gray-900 font-semibold">{L(language, 'Zubehör:', 'Accessories:')}</span>
-                      <span className="font-bold text-amber-700">€{accessoriesSubtotal.toFixed(2)}</span>
+                      <span className="font-bold text-amber-700">TND {accessoriesSubtotal.toFixed(2)}</span>
                     </div>
                   )}
                   <div className="flex justify-between text-sm">
                     <span className="text-gray-900 font-semibold">{L(language, 'Servicegebühr:', 'Service Fee:')}</span>
-                    <span className="font-bold text-amber-700">€{flatServiceFee.toFixed(2)}</span>
+                    <span className="font-bold text-amber-700">TND {flatServiceFee.toFixed(2)}</span>
                   </div>
                   <div className="flex justify-between text-lg font-bold text-gray-900 pt-3 border-t border-amber-200">
-                    <span>{L(language, 'Gesamt:', 'Total:')}</span>
-                    <span>€{currentSubtotal.toFixed(2)}</span>
+                    <span>{L(language, 'Total :', 'Total:')}</span>
+                    <span>TND {currentSubtotal.toFixed(2)}</span>
                   </div>
                   {renderSummaryNav()}
                 </div>
@@ -3577,7 +3535,7 @@ export default function OrderPage() {
                   ? (L(language, 'fest', 'fixed'))
                   : quantityMode === 'CLIENT'
                   ? (L(language, 'vom Kunden', 'client'))
-                  : (L(language, 'entspricht Gästen', 'matches guests'));
+                  : (L(language, 'correspond aux convives', 'matches guests'));
                 const unitPrice = Number(accessory?.price) || 0;
                 
                 return (
@@ -3608,10 +3566,10 @@ export default function OrderPage() {
                               
                               <div className="mt-3">
                                 <div className="text-lg font-bold text-gray-900">
-                                  €{unitPrice.toFixed(2)} {accessory.unit}
+                                  TND {unitPrice.toFixed(2)} {accessory.unit}
                                 </div>
                                 <div className="text-xs font-semibold text-amber-700 mt-1">
-                                  {L(language, 'Menge', 'Quantity')}: {displayQuantity} ({quantityLabel}) | {L(language, 'Gesamt', 'Total')}: €{(unitPrice * displayQuantity).toFixed(2)}
+                                  {L(language, 'Quantité', 'Quantity')}: {displayQuantity} ({quantityLabel}) | {L(language, 'Total', 'Total')}: TND {(unitPrice * displayQuantity).toFixed(2)}
                                 </div>
                               </div>
                             </div>
@@ -3620,7 +3578,7 @@ export default function OrderPage() {
                             <div className="w-full flex flex-col sm:flex-row sm:flex-wrap sm:justify-end items-center gap-2">
                               {isSelected && (
                                 <div className="px-4 py-2 text-sm font-semibold rounded-lg bg-amber-50 text-amber-800 border border-amber-200 self-start sm:self-auto">
-                                  {L(language, 'Menge', 'Qty')}: {displayQuantity}
+                                  {L(language, 'Quantité', 'Qty')}: {displayQuantity}
                                 </div>
                               )}
                               {isSelected && quantityMode === 'CLIENT' ? (
@@ -3662,7 +3620,7 @@ export default function OrderPage() {
                                     }`}
                                   >
                                     <Check size={16} />
-                                    {L(language, 'Bestätigen', 'Confirm')}
+                                    {L(language, 'Confirmer', 'Confirm')}
                                   </button>
                                 </div>
                               ) : null}
@@ -3690,12 +3648,12 @@ export default function OrderPage() {
                                   </span>
                                 </span>
                                 <span className="text-green-900 font-bold">
-                                  {L(language, 'Gesamt', 'Total')}: €{((Number(selectedItem?.price) || 0) * confirmedQuantity).toFixed(2)}
+                                  {L(language, 'Total', 'Total')}: TND {((Number(selectedItem?.price) || 0) * confirmedQuantity).toFixed(2)}
                                 </span>
                               </div>
                               {hasPendingDraft && (
                                 <div className="mt-2 text-xs text-amber-800 font-medium">
-                                  {L(language, `Neue Menge (${draftQuantity}) noch nicht bestätigt.`, `New quantity (${draftQuantity}) not confirmed yet.`)}
+                                  {L(language, `Nouvelle quantité (${draftQuantity}) non confirmée.`, `New quantity (${draftQuantity}) not confirmed yet.`)}
                                 </div>
                               )}
                             </div>
@@ -3763,7 +3721,7 @@ export default function OrderPage() {
                         <div className="flex items-center gap-2 text-sm text-black">
                           <Users size={16} className="text-gray-500" />
                           <span className="font-medium">
-                            {guestCount} {L(language, 'Gäste', 'guests')}
+                            {guestCount} {L(language, 'convives', 'guests')}
                           </span>
                         </div>
                         {pricingGuestCount !== guestCount && (
@@ -3830,38 +3788,38 @@ export default function OrderPage() {
                           <span className="text-gray-900 font-semibold">
                             {L(language, 'Menu + Extras Zwischensumme:', 'Menu + Extras Subtotal:')}
                           </span>
-                          <span className="font-bold text-amber-700">€{subtotal.toFixed(2)}</span>
+                          <span className="font-bold text-amber-700">TND {subtotal.toFixed(2)}</span>
                         </div>
                         <div className="flex justify-between text-sm">
                           <span className="text-gray-900 font-semibold">
                             {L(language, 'Extras (kostenpflichtig):', 'Extras (paid):')}
                           </span>
-                          <span className="font-bold text-amber-700">€{getFoodExtrasSubtotal().toFixed(2)}</span>
+                          <span className="font-bold text-amber-700">TND {getFoodExtrasSubtotal().toFixed(2)}</span>
                         </div>
                         {selectedAccessories.length > 0 && (
                           <div className="flex justify-between text-sm">
                             <span className="text-gray-900 font-semibold">{L(language, 'Zubehör:', 'Accessories:')}</span>
-                            <span className="font-bold text-amber-700">€{accessoriesSubtotal.toFixed(2)}</span>
+                            <span className="font-bold text-amber-700">TND {accessoriesSubtotal.toFixed(2)}</span>
                           </div>
                         )}
                         <div className="flex justify-between text-sm">
                           <span className="text-gray-900 font-semibold">{L(language, 'Servicegebühr:', 'Service Fee:')}</span>
-                          <span className="font-bold text-amber-700">€{flatServiceFee.toFixed(2)}</span>
+                          <span className="font-bold text-amber-700">TND {flatServiceFee.toFixed(2)}</span>
                         </div>
                         <div className="flex justify-between text-sm">
                           <span className="text-gray-900 font-semibold">
                             {L(language, `MwSt (${(vatRate * 100).toFixed(2)}%):`, `VAT (${(vatRate * 100).toFixed(2)}%):`)}
                           </span>
-                          <span className="font-bold text-amber-700">€{vatAmount.toFixed(2)}</span>
+                          <span className="font-bold text-amber-700">TND {vatAmount.toFixed(2)}</span>
                         </div>
                         <div className="flex justify-between text-lg font-bold text-gray-900 pt-2 border-t border-gray-300">
-                          <span>{L(language, 'Gesamt:', 'Total:')}</span>
-                          <span>€{grandTotal.toFixed(2)}</span>
+                          <span>{L(language, 'Total :', 'Total:')}</span>
+                          <span>TND {grandTotal.toFixed(2)}</span>
                         </div>
                         <div className="pt-3">
                           <div className="flex items-center gap-2 text-sm text-gray-700">
                             <FileInvoice size={16} className="text-amber-600" />
-                            <span className="font-semibold">{L(language, 'Zahlungsmethode:', 'Payment Method:')} {L(language, 'Rechnung', 'Invoice')}</span>
+                            <span className="font-semibold">{L(language, 'Mode de paiement :', 'Payment Method:')} {L(language, 'Facture', 'Invoice')}</span>
                           </div>
                           <p className="text-xs text-gray-500 mt-1">{ui.invoiceTerms}</p>
                         </div>
@@ -3875,10 +3833,10 @@ export default function OrderPage() {
                         <FileInvoice size={20} className="text-amber-600" />
                         <div>
                           <p className="text-sm font-medium text-amber-800">
-                            {L(language, 'Rechnung wird per E-Mail versendet', 'Invoice will be sent via email')}
+                            {L(language, 'La facture sera envoyée par e-mail', 'Invoice will be sent via email')}
                           </p>
                           <p className="text-xs text-amber-600">
-                            {L(language, 'Innerhalb von 24 Stunden nach Bestellung', 'Within 24 hours of order placement')}
+                            {L(language, 'Dans les 24 heures suivant la commande', 'Within 24 hours of order placement')}
                           </p>
                         </div>
                       </div>
@@ -3905,32 +3863,32 @@ export default function OrderPage() {
                           <FileInvoice size={24} className="text-amber-600 mt-1" />
                           <div>
                             <h4 className="text-lg font-bold text-gray-900 mb-2">
-                              {L(language, 'Rechnungsprozess', 'Invoice Process')}
+                              {L(language, 'Processus de facturation', 'Invoice Process')}
                             </h4>
                             <ul className="space-y-3 text-gray-700">
                               <li className="flex items-start gap-2">
                                 <div className="w-6 h-6 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0 mt-0.5">
                                   <Check size={12} className="text-green-600" />
                                 </div>
-                                <span>{L(language, 'Sie erhalten eine Rechnung per E-Mail innerhalb von 24 Stunden nach Ihrer Bestellung.', 'You will receive an invoice via email within 24 hours of placing your order.')}</span>
+                                <span>{L(language, 'Vous recevrez une facture par e-mail dans les 24 heures suivant votre commande.', 'You will receive an invoice via email within 24 hours of placing your order.')}</span>
                               </li>
                               <li className="flex items-start gap-2">
                                 <div className="w-6 h-6 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0 mt-0.5">
                                   <Check size={12} className="text-green-600" />
                                 </div>
-                                <span>{L(language, 'Die Rechnung enthält alle Bestelldetails und unsere Bankverbindung.', 'The invoice includes all order details and our bank account information.')}</span>
+                                <span>{L(language, 'La facture contient tous les détails de la commande et nos coordonnées bancaires.', 'The invoice includes all order details and our bank account information.')}</span>
                               </li>
                               <li className="flex items-start gap-2">
                                 <div className="w-6 h-6 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0 mt-0.5">
                                   <Check size={12} className="text-green-600" />
                                 </div>
-                                <span>{L(language, 'Zahlbar innerhalb von 14 Tagen nach Rechnungserhalt.', 'Payable within 14 days of receiving the invoice.')}</span>
+                                <span>{L(language, 'Payable dans les 14 jours suivant la réception de la facture.', 'Payable within 14 days of receiving the invoice.')}</span>
                               </li>
                               <li className="flex items-start gap-2">
                                 <div className="w-6 h-6 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0 mt-0.5">
                                   <Check size={12} className="text-green-600" />
                                 </div>
-                                <span>{L(language, 'Alle Preise verstehen sich zzgl. der gesetzlichen MwSt.', 'All prices are exclusive of applicable VAT.')}</span>
+                                <span>{L(language, "Tous les prix s'entendent hors taxes.", 'All prices are exclusive of applicable VAT.')}</span>
                               </li>
                             </ul>
                           </div>
@@ -3940,7 +3898,7 @@ export default function OrderPage() {
                       {/* Contact Verification */}
                       <div className="mb-6">
                         <h4 className="text-sm font-semibold text-gray-900 mb-3">
-                          {L(language, 'Rechnungsadresse prüfen', 'Verify Billing Address')}
+                          {L(language, "Vérifier l'adresse de facturation", 'Verify Billing Address')}
                         </h4>
                         <div className="grid gap-3">
                           <div className="flex items-center justify-between p-3 border border-gray-200 rounded-lg">
@@ -3991,7 +3949,7 @@ export default function OrderPage() {
                         />
                         <div>
                           <label htmlFor="terms" className="text-sm text-gray-900 leading-relaxed">
-                            {L(language, 'Ich stimme den AGB und der Datenschutzerklärung zu. Ich bestätige, dass ich die Rechnungsbedingungen verstanden habe (zahlbar innerhalb von 14 Tagen).', 'I agree to the Terms & Conditions and Privacy Policy. I confirm that I understand the invoice terms (payable within 14 days).')}
+                            {L(language, "J'accepte les CGV et la politique de confidentialité. Je confirme avoir compris les conditions de facturation (payable sous 14 jours).", 'I agree to the Terms & Conditions and Privacy Policy. I confirm that I understand the invoice terms (payable within 14 days).')}
                           </label>
                           <button
                             type="button"
@@ -4014,7 +3972,7 @@ export default function OrderPage() {
                             {L(language, 'Sicherheitsprüfung', 'Security check')}
                           </h4>
                           <p className="text-xs text-gray-600">
-                            {L(language, 'Bitte bestätigen Sie, dass Sie kein Bot sind.', 'Please confirm you are not a bot.')}
+                            {L(language, "Veuillez confirmer que vous n'êtes pas un robot.", 'Please confirm you are not a bot.')}
                           </p>
                         </div>
                         <TurnstileWidget
@@ -4027,7 +3985,7 @@ export default function OrderPage() {
                           onExpire={() => {
                             setCaptchaToken('');
                             setCaptchaResetKey((value) => value + 1);
-                            setCaptchaError(L(language, 'Captcha ist abgelaufen. Bitte erneut bestätigen.', 'Captcha expired. Please complete it again.'));
+                            setCaptchaError(L(language, 'Le captcha a expiré. Veuillez réessayer.', 'Captcha expired. Please complete it again.'));
                           }}
                           onError={() => {
                             setCaptchaToken('');
@@ -4071,11 +4029,11 @@ export default function OrderPage() {
                         </div>
                         <div className="flex items-center gap-2">
                           <FileInvoice size={16} className="text-blue-600" />
-                          <span>{L(language, 'Rechnung', 'Invoice')}</span>
+                          <span>{L(language, 'Facture', 'Invoice')}</span>
                         </div>
                         <div className="flex items-center gap-2">
                           <CheckCircle size={16} className="text-green-600" />
-                          <span>{L(language, 'MwSt.', 'VAT')} {vatRate * 100}%</span>
+                          <span>{L(language, 'TVA', 'VAT')} {vatRate * 100}%</span>
                         </div>
                       </div>
                     </div>
@@ -4121,7 +4079,7 @@ export default function OrderPage() {
                         <div className="flex items-center gap-2 text-sm text-black">
                           <Users size={16} className="text-gray-500" />
                           <span className="font-medium">
-                            {guestCount} {L(language, 'Gäste', 'guests')}
+                            {guestCount} {L(language, 'convives', 'guests')}
                           </span>
                         </div>
                         {pricingGuestCount !== guestCount && (
@@ -4178,33 +4136,33 @@ export default function OrderPage() {
                           <span className="text-gray-900 font-semibold">
                             {L(language, 'Menu + Extras Zwischensumme:', 'Menu + Extras Subtotal:')}
                           </span>
-                          <span className="font-bold text-amber-700">€{subtotal.toFixed(2)}</span>
+                          <span className="font-bold text-amber-700">TND {subtotal.toFixed(2)}</span>
                         </div>
                         <div className="flex justify-between text-sm">
                           <span className="text-gray-900 font-semibold">
                             {L(language, 'Extras (kostenpflichtig):', 'Extras (paid):')}
                           </span>
-                          <span className="font-bold text-amber-700">€{getFoodExtrasSubtotal().toFixed(2)}</span>
+                          <span className="font-bold text-amber-700">TND {getFoodExtrasSubtotal().toFixed(2)}</span>
                         </div>
                         {selectedAccessories.length > 0 && (
                           <div className="flex justify-between text-sm">
                             <span className="text-gray-900 font-semibold">{L(language, 'Zubehör:', 'Accessories:')}</span>
-                            <span className="font-bold text-amber-700">€{accessoriesSubtotal.toFixed(2)}</span>
+                            <span className="font-bold text-amber-700">TND {accessoriesSubtotal.toFixed(2)}</span>
                           </div>
                         )}
                         <div className="flex justify-between text-sm">
                           <span className="text-gray-900 font-semibold">{L(language, 'Servicegebühr:', 'Service Fee:')}</span>
-                          <span className="font-bold text-amber-700">€{flatServiceFee.toFixed(2)}</span>
+                          <span className="font-bold text-amber-700">TND {flatServiceFee.toFixed(2)}</span>
                         </div>
                         <div className="flex justify-between text-sm">
                           <span className="text-gray-900 font-semibold">
                             {L(language, `MwSt (${(vatRate * 100).toFixed(2)}%):`, `VAT (${(vatRate * 100).toFixed(2)}%):`)}
                           </span>
-                          <span className="font-bold text-amber-700">€{vatAmount.toFixed(2)}</span>
+                          <span className="font-bold text-amber-700">TND {vatAmount.toFixed(2)}</span>
                         </div>
                         <div className="flex justify-between text-lg font-bold text-gray-900 pt-2 border-t border-gray-300">
-                          <span>{L(language, 'Gesamt:', 'Total:')}</span>
-                          <span>€{grandTotal.toFixed(2)}</span>
+                          <span>{L(language, 'Total :', 'Total:')}</span>
+                          <span>TND {grandTotal.toFixed(2)}</span>
                         </div>
                         {renderSummaryNav()}
                       </div>
@@ -4216,7 +4174,7 @@ export default function OrderPage() {
                         <Shield size={20} className="text-green-600" />
                         <div>
                           <p className="text-sm font-medium text-green-800">
-                            {L(language, 'Sichere Zahlung', 'Secure Payment')}
+                            {L(language, 'Paiement sécurisé', 'Secure Payment')}
                           </p>
                           <p className="text-xs text-green-600">
                             {L(language, 'SSL-verschluesselt \u2022 DSGVO-konform', 'SSL Encrypted \u2022 GDPR Compliant')}
@@ -4244,8 +4202,8 @@ export default function OrderPage() {
                         {[
                           {
                             id: 'credit-card',
-                            label: L(language, 'Kreditkarte', 'Credit Card'),
-                            description: L(language, 'Sofortige Bestätigung und sicherer Checkout.', 'Instant confirmation and secure checkout.'),
+                            label: L(language, 'Carte bancaire', 'Credit Card'),
+                            description: L(language, 'Confirmation instantanée et paiement sécurisé.', 'Instant confirmation and secure checkout.'),
                             icon: CreditCard,
                             badge: L(language, 'Schnell', 'Fast')
                           },
@@ -4258,7 +4216,7 @@ export default function OrderPage() {
                           },
                           {
                             id: 'bank-transfer',
-                            label: L(language, 'Banküberweisung', 'Bank Transfer'),
+                            label: L(language, 'Virement bancaire', 'Bank Transfer'),
                             description: L(language, 'Wir zeigen Ihnen unsere Bankdaten an.', 'We will display our bank details.'),
                             icon: Building2,
                             badge: L(language, 'Manuell', 'Manual')
@@ -4436,7 +4394,7 @@ export default function OrderPage() {
                             {L(language, 'Sicherheitsprüfung', 'Security check')}
                           </h4>
                           <p className="text-xs text-gray-600">
-                            {L(language, 'Bitte bestätigen Sie, dass Sie kein Bot sind.', 'Please confirm you are not a bot.')}
+                            {L(language, "Veuillez confirmer que vous n'êtes pas un robot.", 'Please confirm you are not a bot.')}
                           </p>
                         </div>
                         <TurnstileWidget
@@ -4449,7 +4407,7 @@ export default function OrderPage() {
                           onExpire={() => {
                             setCaptchaToken('');
                             setCaptchaResetKey((value) => value + 1);
-                            setCaptchaError(L(language, 'Captcha ist abgelaufen. Bitte erneut bestätigen.', 'Captcha expired. Please complete it again.'));
+                            setCaptchaError(L(language, 'Le captcha a expiré. Veuillez réessayer.', 'Captcha expired. Please complete it again.'));
                           }}
                           onError={() => {
                             setCaptchaToken('');
@@ -4481,7 +4439,7 @@ export default function OrderPage() {
                       className="w-full mt-6 bg-amber-600 text-white py-4 px-6 rounded-2xl text-base font-semibold hover:bg-amber-700 transition-colors flex items-center justify-center gap-2 shadow-sm disabled:opacity-60 disabled:cursor-not-allowed"
                     >
                       <Lock size={20} />
-                      Pay €{grandTotal.toFixed(2)} Securely
+                      Pay TND {grandTotal.toFixed(2)} Securely
                     </button>
                     
                     {/* Security Assurance */}
@@ -4592,8 +4550,8 @@ export default function OrderPage() {
                       onChange={(nextValue) => updateContactInfoField('phone', nextValue)}
                       onBlur={() => handleContactBlur('phone', orderData.contactInfo.phone)}
                       required
-                      language={language as 'DE' | 'EN'}
-                      defaultCountry="DE"
+                      language={language as 'FR' | 'EN'}
+                      defaultCountry="TN"
                       onMetaChange={(meta) => {
                         setPhoneMeta(meta);
                         setContactErrors((prev) => ({ ...prev, phone: meta.error || '' }));
@@ -4700,7 +4658,7 @@ export default function OrderPage() {
                 <div className="flex items-center gap-2">
                   <Info size={14} className="text-amber-600" />
                   <span>
-                    {L(language, 'Lieferzeitfenster werden nach Zahlung bestätigt.', 'Delivery windows are confirmed after payment.')}
+                    {L(language, 'Les créneaux de livraison sont confirmés après paiement.', 'Delivery windows are confirmed after payment.')}
                   </span>
                 </div>
               </div>
@@ -4817,15 +4775,15 @@ export default function OrderPage() {
           </div>
           <div className="px-6 py-5 flex-1 overflow-y-auto text-sm text-gray-700 leading-relaxed space-y-4">
             <p>
-              {L(language, 'Diese Bedingungen gelten für Ihre Bestellung. Die vollständige Fassung finden Sie auch unter ', 'These terms apply to your order. You can also read them in full at ')}
-              <a href="/agb" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">/agb</a>
-              {L(language, '; unsere ', '; our ')}
-              <a href="/datenschutz" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
-                {L(language, 'Datenschutzerklärung', 'privacy policy')}
+              {L(language, 'Ces conditions s\'appliquent à votre commande. Consultez la version complète sur ', 'These terms apply to your order. You can also read them in full at ')}
+              <a href="/cgv" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">/cgv</a>
+              {L(language, ' ; notre ', '; our ')}
+              <a href="/confidentialite" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
+                {L(language, 'politique de confidentialité', 'privacy policy')}
               </a>
-              {L(language, ' erläutert die Verarbeitung Ihrer Daten.', ' explains how we process your data.')}
+              {L(language, ' explique le traitement de vos données.', ' explains how we process your data.')}
             </p>
-            {TERMS[L(language, 'DE', 'EN')].map((section) => (
+            {TERMS[L(language, 'FR', 'EN')].map((section) => (
               <div key={section.title}>
                 <h4 className="text-sm font-semibold text-gray-900 mb-2">{section.title}</h4>
                 <p>{section.text}</p>
@@ -4870,7 +4828,7 @@ export default function OrderPage() {
             <div className="grid gap-3">
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4 rounded-lg border border-gray-200 p-3">
                 <span className="text-gray-500">{ui.accountName}</span>
-                <span className="font-semibold text-gray-900 break-all sm:text-right">La Cannelle Catering</span>
+                <span className="font-semibold text-gray-900 break-all sm:text-right">Éclat Traiteur</span>
               </div>
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4 rounded-lg border border-gray-200 p-3">
                 <span className="text-gray-500">IBAN</span>
@@ -4947,10 +4905,10 @@ export default function OrderPage() {
                 <div className="grid gap-3 sm:grid-cols-2 text-sm">
                   <div className="rounded-lg bg-white/60 backdrop-blur-sm border border-black/10 p-3">
                     <p className="text-[#404040]/60">{ui.price}</p>
-                    <p className="text-base font-semibold text-[#A69256]">€{Number(productDetailsItem.price).toFixed(2)}</p>
+                    <p className="text-base font-semibold text-[#A69256]">TND {Number(productDetailsItem.price).toFixed(2)}</p>
                   </div>
                   <div className="rounded-lg bg-white/60 backdrop-blur-sm border border-black/10 p-3">
-                    <p className="text-[#404040]/60">{L(language, 'Anzahl der Gäste', 'Number of Guests')}</p>
+                    <p className="text-[#404040]/60">{L(language, 'Nombre de convives', 'Number of Guests')}</p>
                     <p className="text-base font-semibold text-[#404040]">{getMinOrderQuantity(productDetailsItem)}</p>
                   </div>
                   <div className="rounded-lg bg-white/60 backdrop-blur-sm border border-black/10 p-3">
@@ -4961,7 +4919,7 @@ export default function OrderPage() {
                   </div>
                 </div>
                 {(() => {
-                  const ingredients = language === 'DE' && Array.isArray(productDetailsItem.ingredientsDe) && productDetailsItem.ingredientsDe.length > 0
+                  const ingredients = language === 'FR' && Array.isArray(productDetailsItem.ingredientsDe) && productDetailsItem.ingredientsDe.length > 0
                     ? productDetailsItem.ingredientsDe
                     : productDetailsItem.ingredients;
                   if (!Array.isArray(ingredients) || ingredients.length === 0) return null;
@@ -4979,7 +4937,7 @@ export default function OrderPage() {
                   );
                 })()}
                 {(() => {
-                  const allergens = language === 'DE' && Array.isArray(productDetailsItem.allergensDe) && productDetailsItem.allergensDe.length > 0
+                  const allergens = language === 'FR' && Array.isArray(productDetailsItem.allergensDe) && productDetailsItem.allergensDe.length > 0
                     ? productDetailsItem.allergensDe
                     : productDetailsItem.allergens;
                   if (!Array.isArray(allergens) || allergens.length === 0) return null;
@@ -5036,10 +4994,10 @@ export default function OrderPage() {
           </div>
           <div className="px-6 py-5 flex-1 overflow-y-auto text-sm text-gray-700 space-y-3">
             <p>
-              {language === 'DE' ? (
+              {language === 'FR' ? (
                 <>
-                  Sie haben mehr Gerichte als die enthaltene Menge für{' '}
-                  <span className="font-semibold">{extraNoticeData.label}</span> ausgewählt.
+                  Vous avez sélectionné plus de plats que la quantité incluse pour{' '}
+                  <span className="font-semibold">{extraNoticeData.label}</span>.
                 </>
               ) : (
                 <>
@@ -5050,10 +5008,10 @@ export default function OrderPage() {
             </p>
             <div className="rounded-lg border border-amber-100 bg-amber-50/70 p-4">
               <p className="text-sm text-amber-800 font-semibold">
-                {L(language, 'Extra Gerichte:', 'Extra dishes:')} {extraNoticeData.extra}
+                {L(language, 'Plats supplémentaires :', 'Extra dishes:')} {extraNoticeData.extra}
               </p>
               <p className="text-xs text-amber-700 mt-1">
-                {L(language, 'Extras werden zu Ihrer Gesamtsumme hinzugefuegt.', 'Extras will be added to your total.')}
+                {L(language, 'Les suppléments seront ajoutés à votre total.', 'Extras will be added to your total.')}
               </p>
             </div>
           </div>
@@ -5163,7 +5121,7 @@ export default function OrderPage() {
                     </div>
                     <div className="shrink-0 text-right">
                       <div className="text-xs text-black/60">{L(language, 'Basis', 'Base')}</div>
-                      <div className="font-semibold text-black">€{totals.menuSubtotal.toFixed(2)}</div>
+                      <div className="font-semibold text-black">TND {totals.menuSubtotal.toFixed(2)}</div>
                     </div>
                   </div>
 
@@ -5182,7 +5140,7 @@ export default function OrderPage() {
                               {L(language, 'Extras', 'Extras')}: {row.extra}
                             </span>
                             <span className="font-semibold text-black">
-                              €{row.extraCost.toFixed(2)}
+                              TND {row.extraCost.toFixed(2)}
                             </span>
                           </div>
                         </div>
@@ -5197,7 +5155,7 @@ export default function OrderPage() {
 
             <div className="rounded-xl border border-black/10 bg-white/70 backdrop-blur-sm p-4">
               <div className="text-xs font-semibold uppercase tracking-[0.18em] text-black/50 mb-3">
-                {L(language, 'Auswahl', 'Selections')}
+                {L(language, 'Sélection', 'Selections')}
               </div>
               {activeCategoryKeys.every((k) => getItemsForStepCategory(k).length === 0) ? (
                 <div className="text-sm text-black/60">{ui.notSpecified}</div>
@@ -5220,7 +5178,7 @@ export default function OrderPage() {
                                 <div className="min-w-0">
                                   <div className="font-semibold text-black break-words">{productName(language, item?.name, item?.translations)}</div>
                                   <div className="mt-1 text-xs text-black/60">
-                                    x{Number(item?.quantity) || 0} · €{toPriceNumber(item?.price).toFixed(2)}
+                                    x{Number(item?.quantity) || 0} · TND {toPriceNumber(item?.price).toFixed(2)}
                                     {charge.isIncluded ? ` · ${L(language, 'inkl.', 'included')}` : ''}
                                   </div>
                                 </div>
@@ -5228,7 +5186,7 @@ export default function OrderPage() {
                                   {isIncludedAndFree ? (
                                     <div className="text-xs font-semibold text-emerald-700">{L(language, 'inklusive', 'included')}</div>
                                   ) : (
-                                    <div className="font-semibold text-black">€{charge.chargedTotal.toFixed(2)}</div>
+                                    <div className="font-semibold text-black">TND {charge.chargedTotal.toFixed(2)}</div>
                                   )}
                                 </div>
                               </div>
@@ -5244,7 +5202,7 @@ export default function OrderPage() {
 
             <div className="rounded-xl border border-black/10 bg-white/70 backdrop-blur-sm p-4">
               <div className="text-xs font-semibold uppercase tracking-[0.18em] text-black/50 mb-3">
-                {L(language, 'Zubehör', 'Accessories')}
+                {L(language, 'Accessoires', 'Accessories')}
               </div>
               {selectedAccessories.length === 0 ? (
                 <div className="text-sm text-black/60">{ui.notSpecified}</div>
@@ -5255,11 +5213,11 @@ export default function OrderPage() {
                       <div className="min-w-0">
                         <div className="font-semibold text-black break-words">{productName(language, item?.name, item?.translations)}</div>
                         <div className="mt-1 text-xs text-black/60">
-                          x{Number(item?.quantity) || 0} · €{toPriceNumber(item?.price).toFixed(2)}
+                          x{Number(item?.quantity) || 0} · TND {toPriceNumber(item?.price).toFixed(2)}
                         </div>
                       </div>
                       <div className="shrink-0 font-semibold text-black">
-                        €{(toPriceNumber(item?.price) * (Number(item?.quantity) || 0)).toFixed(2)}
+                        TND {(toPriceNumber(item?.price) * (Number(item?.quantity) || 0)).toFixed(2)}
                       </div>
                     </div>
                   ))}
@@ -5272,25 +5230,25 @@ export default function OrderPage() {
             <div className="space-y-2 text-sm">
               <div className="flex items-center justify-between gap-3">
                 <span className="text-black/70">{L(language, 'Menu + Extras', 'Menu + extras')}</span>
-                <span className="font-semibold text-black">€{totals.subtotal.toFixed(2)}</span>
+                <span className="font-semibold text-black">TND {totals.subtotal.toFixed(2)}</span>
               </div>
               <div className="flex items-center justify-between gap-3">
-                <span className="text-black/70">{L(language, 'Zubehör', 'Accessories')}</span>
-                <span className="font-semibold text-black">€{totals.accessoriesSubtotal.toFixed(2)}</span>
+                <span className="text-black/70">{L(language, 'Accessoires', 'Accessories')}</span>
+                <span className="font-semibold text-black">TND {totals.accessoriesSubtotal.toFixed(2)}</span>
               </div>
               <div className="flex items-center justify-between gap-3">
                 <span className="text-black/70">{L(language, 'Servicegebühr', 'Service fee')}</span>
-                <span className="font-semibold text-black">€{totals.serviceFee.toFixed(2)}</span>
+                <span className="font-semibold text-black">TND {totals.serviceFee.toFixed(2)}</span>
               </div>
               {vatRate != null && vatAmount != null && grandTotal != null && (
                 <div className="flex items-center justify-between gap-3">
                   <span className="text-black/70">{L(language, `MwSt. (${Math.round(vatRate * 100)}%)`, `VAT (${Math.round(vatRate * 100)}%)`)}</span>
-                  <span className="font-semibold text-black">€{vatAmount.toFixed(2)}</span>
+                  <span className="font-semibold text-black">TND {vatAmount.toFixed(2)}</span>
                 </div>
               )}
               <div className="flex items-center justify-between gap-3 pt-2 border-t border-black/10 text-base">
-                <span className="font-semibold text-black">{L(language, 'Gesamt', 'Total')}</span>
-                <span className="font-bold text-black">€{(grandTotal ?? totals.total).toFixed(2)}</span>
+                <span className="font-semibold text-black">{L(language, 'Total', 'Total')}</span>
+                <span className="font-bold text-black">TND {(grandTotal ?? totals.total).toFixed(2)}</span>
               </div>
             </div>
           </div>
@@ -5570,10 +5528,10 @@ export default function OrderPage() {
                   className="order-logo-link shrink-0"
                 >
                   <img
-                    src="/images/logo-header-dark.png"
-                    alt="La Cannelle"
-                    width={1438}
-                    height={439}
+                    src="/images/brand/eclat-logo-white.svg"
+                    alt="Éclat Traiteur"
+                    width={240}
+                    height={60}
                     className="h-9 sm:h-11 w-auto object-contain"
                   />
                 </button>
@@ -5733,7 +5691,7 @@ export default function OrderPage() {
                     {L(language, 'Gestalten Sie Ihr Catering', 'Design your catering')}
                   </h1>
                   <p className="mt-3 text-sm sm:text-base text-white/80 leading-relaxed">
-                    {L(language, 'In vier Schritten zu Ihrem Menü: Anlass, Auswahl, Zubehör und Lieferung. Unverbindlich und jederzeit anpassbar.', 'Four simple steps to your menu: occasion, selection, accessories and delivery. Non-binding and adjustable at any time.')}
+                    {L(language, 'En quatre étapes vers votre menu : événement, sélection, accessoires et livraison. Sans engagement et modifiable à tout moment.', 'Four simple steps to your menu: occasion, selection, accessories and delivery. Non-binding and adjustable at any time.')}
                   </p>
                 </div>
               </section>
@@ -5815,13 +5773,13 @@ export default function OrderPage() {
                   {t.productSelection.orderSummary}
                 </div>
                 <div className="mt-1 truncate text-xs text-white/80">
-                  {[orderData.eventDate || ui.notSpecified, `${dockGuestCount}${dockPricingGuestCount !== dockGuestCount ? ` (${dockPricingGuestCount} min)` : ''} ${L(language, 'Gäste', 'guests')}`, dockLocation].filter(Boolean).join(' · ')}
+                  {[orderData.eventDate || ui.notSpecified, `${dockGuestCount}${dockPricingGuestCount !== dockGuestCount ? ` (${dockPricingGuestCount} min)` : ''} ${L(language, 'convives', 'guests')}`, dockLocation].filter(Boolean).join(' · ')}
                 </div>
               </div>
               {orderData.selectedMenu ? (
                 <div className="shrink-0 text-right">
-                  <div className="text-[10px] uppercase tracking-[0.18em] text-white/55">{L(language, 'Gesamt', 'Total')}</div>
-                  <div className="text-base font-semibold text-[#d6c27d]">€{getOrderTotals().total.toFixed(2)}</div>
+                  <div className="text-[10px] uppercase tracking-[0.18em] text-white/55">{L(language, 'Total', 'Total')}</div>
+                  <div className="text-base font-semibold text-[#d6c27d]">TND {getOrderTotals().total.toFixed(2)}</div>
                 </div>
               ) : null}
               <ChevronUp size={16} className="shrink-0 text-white/60" />
@@ -5853,7 +5811,7 @@ export default function OrderPage() {
       
       <footer className="bg-[#120d0a] text-white/60 pt-12 pb-[calc(3rem+var(--order-dock,0px)+env(safe-area-inset-bottom))] px-4 sm:px-6 lg:px-8 border-t border-white/10">
         <div className="max-w-7xl mx-auto text-center">
-          <p className="text-sm tracking-wide">&copy; {new Date().getFullYear()} La Cannelle Catering. {L(language, 'Alle Rechte vorbehalten.', 'All rights reserved.')}</p>
+          <p className="text-sm tracking-wide">&copy; {new Date().getFullYear()} Éclat Traiteur SARL. {L(language, 'Tous droits réservés.', 'All rights reserved.')}</p>
         </div>
       </footer>
     </div>

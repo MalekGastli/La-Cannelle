@@ -1,4 +1,4 @@
-# La Cannelle on your own server (Docker)
+# Éclat Traiteur on your own server (Docker)
 
 Runs everything on one Linux server (e.g. a STRATO V-Server): website, API, PostgreSQL and automatic HTTPS (Caddy).
 
@@ -19,8 +19,8 @@ Only Caddy is reachable from outside. The database and the API are internal.
 ## Operations
 - Logs: `docker compose logs -f backend` (or `frontend`, `caddy`, `db`)
 - Update after replacing the code: `sh update.sh`
-- Backup: `sh backup.sh` (database dump + photos, keeps 14 days). Cron example (daily 03:15): `15 3 * * * cd /opt/la-cannelle/deploy && sh backup.sh >> /var/log/lacannelle-backup.log 2>&1`
-- Restore database: `docker compose exec -T db pg_restore -U lacannelle -d lacannelle --clean --if-exists < db_YYYY-MM-DD_HHMMSS.dump`
+- Backup: `sh backup.sh` (database dump + photos, keeps 14 days). Cron example (daily 03:15): `15 3 * * * cd /opt/eclat-traiteur/deploy && sh backup.sh >> /var/log/eclat-backup.log 2>&1`
+- Restore database: `docker compose exec -T db pg_restore -U eclat -d eclat --clean --if-exists < db_YYYY-MM-DD_HHMMSS.dump`
 - Restore photos: `docker compose exec -T backend tar xzf - -C /data < uploads_YYYY-MM-DD_HHMMSS.tgz`
 - Reset the owner password (emergency): set `ADMIN_FORCE_PASSWORD=reset:NewPassword` in `.env`, `docker compose up -d`, then set it back to `disabled`.
 

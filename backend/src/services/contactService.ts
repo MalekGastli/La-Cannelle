@@ -9,7 +9,7 @@ type ContactPayload = {
   eventDate?: string;
   guests?: string;
   message: string;
-  language?: 'EN' | 'DE';
+  language?: 'EN' | 'FR';
 };
 
 // empty values (e.g. from docker compose) count as unset
@@ -64,22 +64,22 @@ const buildAdminHtml = (payload: ContactPayload) => `
 `;
 
 const buildAutoReply = (payload: ContactPayload) => {
-  const isDe = payload.language === 'DE';
-  const subject = isDe
-    ? 'Wir haben Ihre Nachricht erhalten'
+  const isFr = payload.language === 'FR';
+  const subject = isFr
+    ? 'Nous avons bien reçu votre message'
     : 'We received your message';
-  const greeting = isDe ? `Hallo ${payload.name},` : `Hi ${payload.name},`;
-  const body = isDe
-    ? 'vielen Dank fuer Ihre Nachricht an La Cannelle. Wir haben Ihre Anfrage erhalten und melden uns so schnell wie moeglich bei Ihnen.'
-    : 'thanks for contacting La Cannelle. We received your message and will reply as soon as possible.';
-  const closing = isDe
-    ? 'Wenn es dringend ist, rufen Sie uns bitte unter +49 2133 978 2992 an.'
-    : 'If this is urgent, please call us at +49 2133 978 2992.';
+  const greeting = isFr ? `Bonjour ${payload.name},` : `Hi ${payload.name},`;
+  const body = isFr
+    ? 'merci pour votre message à Éclat Traiteur. Nous avons bien reçu votre demande et nous vous répondrons dans les plus brefs délais.'
+    : 'thanks for contacting Éclat Traiteur. We received your message and will reply as soon as possible.';
+  const closing = isFr
+    ? 'Si c\'est urgent, veuillez nous appeler au +216 50 228 852.'
+    : 'If this is urgent, please call us at +216 50 228 852.';
 
   return {
     subject,
-    text: `${greeting}\n\n${body}\n\n${closing}\n\nLa Cannelle Catering`,
-    html: `<p>${greeting}</p><p>${body}</p><p>${closing}</p><p>La Cannelle Catering</p>`,
+    text: `${greeting}\n\n${body}\n\n${closing}\n\nÉclat Traiteur`,
+    html: `<p>${greeting}</p><p>${body}</p><p>${closing}</p><p>Éclat Traiteur</p>`,
   };
 };
 
@@ -88,7 +88,7 @@ export const contactService = {
     // Never fall back to a hard-coded person: use CONTACT_RECEIVER, else the owner's admin e-mail
     const receiver = getEnv('CONTACT_RECEIVER') || getEnv('ADMIN_EMAIL');
     if (!receiver) throw new Error('CONTACT_RECEIVER (or ADMIN_EMAIL) must be set to receive contact messages');
-    const from = getEnv('SMTP_FROM', 'La Cannelle <no-reply@la-cannelle.com>');
+    const from = getEnv('SMTP_FROM', 'Éclat Traiteur <no-reply@eclat-traiteur.com>');
     const transporter = getTransporter();
 
     await transporter.sendMail({

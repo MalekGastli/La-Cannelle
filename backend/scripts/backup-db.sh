@@ -34,7 +34,7 @@ OUT_DIR="${1:-./backups}"
 mkdir -p "$OUT_DIR"
 chmod 700 "$OUT_DIR"
 STAMP="$(date -u +%Y%m%dT%H%M%SZ)"
-FILE="$OUT_DIR/lacannelle-$STAMP.dump"
+FILE="$OUT_DIR/eclat-$STAMP.dump"
 
 if [ -e "$FILE" ]; then
   echo "error: $FILE already exists, refusing to overwrite" >&2

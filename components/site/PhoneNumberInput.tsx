@@ -36,7 +36,7 @@ type PhoneNumberInputProps = {
   onBlur?: () => void;
   required?: boolean;
   defaultCountry?: CountryCode;
-  language?: "DE" | "EN";
+  language?: "FR" | "EN";
   onMetaChange?: (meta: PhoneNumberInputMeta) => void;
   inputClassName?: string;
 };
@@ -88,7 +88,7 @@ export function PhoneNumberInput({
 
   const countryDisplayNames = useMemo(() => {
     try {
-      return new Intl.DisplayNames([language === "DE" ? "de" : "en"], { type: "region" });
+      return new Intl.DisplayNames([language === "FR" ? "fr" : "en"], { type: "region" });
     } catch {
       return null;
     }
@@ -128,7 +128,7 @@ export function PhoneNumberInput({
   const validate = (phone: string, country: CountryCode) => {
     const trimmed = phone.trim();
     if (!trimmed) {
-      return required ? (language === "DE" ? "Telefonnummer ist erforderlich." : "Phone number is required.") : "";
+      return required ? (language === "FR" ? "Le numéro de téléphone est requis." : "Phone number is required.") : "";
     }
 
     const parsed = trimmed.startsWith("+")
@@ -136,7 +136,7 @@ export function PhoneNumberInput({
       : parsePhoneNumberFromString(trimmed, country);
 
     if (!parsed || !parsed.isValid()) {
-      return language === "DE" ? "Bitte eine gueltige Telefonnummer eingeben." : "Please enter a valid phone number.";
+      return language === "FR" ? "Veuillez entrer un numéro de téléphone valide." : "Please enter a valid phone number.";
     }
 
     return "";
@@ -227,8 +227,8 @@ export function PhoneNumberInput({
 
   const selectedLabel = selectedMeta
     ? `${selectedMeta.countryName} (+${selectedMeta.callingCode})`
-    : language === "DE"
-      ? "Land wählen"
+    : language === "FR"
+      ? "Choisir le pays"
       : "Select country";
 
   return (
@@ -306,7 +306,7 @@ export function PhoneNumberInput({
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
                 className="w-full rounded-lg border border-gray-300 bg-white px-10 py-2 text-sm text-gray-900 focus:border-amber-500 focus:ring-2 focus:ring-amber-500"
-                placeholder={language === "DE" ? "Suchen..." : "Search..."}
+                placeholder={language === "FR" ? "Rechercher..." : "Search..."}
               />
               <Search size={16} className="absolute left-3 top-2.5 text-gray-400" />
               {search && (
@@ -314,7 +314,7 @@ export function PhoneNumberInput({
                   type="button"
                   onClick={() => setSearch("")}
                   className="absolute right-3 top-2.5 text-gray-400 hover:text-gray-700"
-                  aria-label={language === "DE" ? "Suche loeschen" : "Clear search"}
+                  aria-label={language === "FR" ? "Effacer la recherche" : "Clear search"}
                 >
                   <X size={16} />
                 </button>
@@ -364,7 +364,7 @@ export function PhoneNumberInput({
 
             {filteredCountries.length === 0 && (
               <div className="px-4 py-6 text-sm text-gray-500">
-                {language === "DE" ? "Keine Ergebnisse." : "No results."}
+                {language === "FR" ? "Aucun résultat." : "No results."}
               </div>
             )}
           </div>

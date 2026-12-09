@@ -57,7 +57,7 @@ const emptyForm = (): FormState => ({
 export default function AdminAccessories() {
   const { language, toggleLanguage } = useTranslation('admin');
   const [isVisible, setIsVisible] = useState(false);
-  const locale = language === 'DE' ? 'de-DE' : 'en-US';
+  const locale = language === 'FR' ? 'fr-FR' : 'en-US';
 
   const [isLoading, setIsLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -75,7 +75,7 @@ export default function AdminAccessories() {
   useBodyScrollLock(modalOpen);
 
   const copy = useMemo(() => {
-    const isDE = language === 'DE';
+    const isDE = language === 'FR';
     return {
       nav: {
         dashboard: isDE ? 'Übersicht' : 'Dashboard',
@@ -317,12 +317,12 @@ export default function AdminAccessories() {
     <AdminLayout
       navigation={navigation}
       title={copy.header.title}
-      adminUserLabel={language === 'DE' ? 'Admin Benutzer' : 'Admin User'}
-      adminRoleLabel={language === 'DE' ? 'Administrator' : 'Administrator'}
+      adminUserLabel={language === 'FR' ? 'Utilisateur admin' : 'Admin User'}
+      adminRoleLabel={language === 'FR' ? 'Administrator' : 'Administrator'}
       languageToggle={<AdminLanguageToggle language={language} onToggle={toggleLanguage} />}
       locale={locale}
-      openMenuLabel={language === 'DE' ? 'Menü öffnen' : 'Open menu'}
-      closeMenuLabel={language === 'DE' ? 'Menü schließen' : 'Close menu'}
+      openMenuLabel={language === 'FR' ? 'Ouvrir le menu' : 'Open menu'}
+      closeMenuLabel={language === 'FR' ? 'Fermer le menu' : 'Close menu'}
       headerMeta={
         <div className="flex items-center gap-3">
           <button
@@ -350,8 +350,8 @@ export default function AdminAccessories() {
           isLoading
             ? copy.status.loading
             : deleting
-            ? (language === 'DE' ? 'Lösche...' : 'Deleting...')
-            : language === 'DE'
+            ? (language === 'FR' ? 'Suppression...' : 'Deleting...')
+            : language === 'FR'
             ? 'Speichert...'
             : 'Saving...'
         }
@@ -439,7 +439,7 @@ export default function AdminAccessories() {
                     ) : (
                         filteredAccessories.map((a) => (
                           (() => {
-                            const displayName = language === 'DE'
+                            const displayName = language === 'FR'
                               ? (a.nameDe || a.nameEn)
                               : (a.nameEn || a.nameDe || '');
                             return (
@@ -479,7 +479,7 @@ export default function AdminAccessories() {
                             )}
                           </td>
                           <td className="px-6 py-4 text-gray-700 text-sm">
-                            {new Date(a.updatedAt).toLocaleDateString(language === 'DE' ? 'de-DE' : 'en-US')}
+                            {new Date(a.updatedAt).toLocaleDateString(language === 'FR' ? 'fr-FR' : 'en-US')}
                           </td>
                           <td className="px-6 py-4">
                             <div className="flex items-center justify-end gap-2">

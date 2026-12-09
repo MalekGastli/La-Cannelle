@@ -10,8 +10,8 @@ const display = Playfair_Display({ subsets: ["latin"], variable: "--font-display
 const body = Open_Sans({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "la cannelle",
-  description: "La Cannelle",
+  title: "Éclat Traiteur",
+  description: "Éclat Traiteur — Traiteur premium, Tunis",
   icons: {
     icon: "/favicon.ico?v=2",
     apple: "/apple-icon.png?v=2",
@@ -24,7 +24,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="de" data-theme="light" className={`${display.variable} ${body.variable}`}>
+    <html lang="fr" data-theme="light" className={`${display.variable} ${body.variable}`}>
       <body className="antialiased">
         <ConsentProvider>
           {children}

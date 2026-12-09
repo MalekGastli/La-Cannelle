@@ -96,7 +96,7 @@ export default function SiteFooter({ footer, nav }: SiteFooterProps) {
                 <span>{footer.social.instagram}</span>
               </a>
               <a
-                href="https://www.tiktok.com/@lacannellecatering"
+                href="https://www.tiktok.com/@eclattraiteur"
                 className="inline-flex items-center gap-2 text-white/70 hover:text-white transition-colors"
                 target="_blank"
                 rel="noreferrer"
@@ -110,11 +110,11 @@ export default function SiteFooter({ footer, nav }: SiteFooterProps) {
 
         <div className="mt-14 flex flex-col items-center gap-4 border-t border-white/10 pt-7 text-xs text-white/55">
           <nav aria-label="Legal" className="flex flex-wrap justify-center gap-x-6 gap-y-2">
-            <Link href="/impressum" className="hover:text-white transition-colors">Impressum</Link>
-            <Link href="/datenschutz" className="hover:text-white transition-colors">Datenschutz</Link>
-            <Link href="/agb" className="hover:text-white transition-colors">AGB</Link>
+            <Link href="/impressum" className="hover:text-white transition-colors">Mentions légales</Link>
+            <Link href="/datenschutz" className="hover:text-white transition-colors">Confidentialité</Link>
+            <Link href="/agb" className="hover:text-white transition-colors">CGV</Link>
             <button type="button" onClick={openSettings} className="hover:text-white transition-colors">
-              Cookie-Einstellungen
+              Paramètres cookies
             </button>
           </nav>
           <p>{footer.copyright.replace(/20\d\d/, year)}</p>

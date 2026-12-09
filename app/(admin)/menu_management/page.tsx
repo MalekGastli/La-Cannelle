@@ -26,8 +26,8 @@ type Attention = '' | 'noPhoto' | 'hidden' | 'lowMargin' | 'noTranslation';
 export default function AdminCatalogue() {
   const { language, toggleLanguage } = useTranslation('admin');
   const session = useAdminSession();
-  const isDe = language === 'DE';
-  const locale = isDe ? 'de-DE' : 'en-US';
+  const isFr = language === 'FR';
+  const locale = isFr ? 'fr-FR' : 'en-US';
   const t = (de: string, en: string) => L(language, de, en);
 
   const navigation = useMemo(
@@ -246,7 +246,7 @@ export default function AdminCatalogue() {
         </div>
         <select className={`${adminSelect} !w-auto`} value={category} onChange={(e) => setCategory(e.target.value)} aria-label={t('Kategorie', 'Category')}>
           <option value="all">{t('Alle Kategorien', 'All categories')}</option>
-          {CATEGORIES.map((c) => <option key={c.key} value={c.key}>{isDe ? c.de : c.en}</option>)}
+          {CATEGORIES.map((c) => <option key={c.key} value={c.key}>{isFr ? c.de : c.en}</option>)}
         </select>
         <select className={`${adminSelect} !w-auto`} value={status} onChange={(e) => setStatus(e.target.value as any)} aria-label="Status">
           <option value="all">{t('Alle', 'All')}</option>
@@ -266,7 +266,7 @@ export default function AdminCatalogue() {
               <button type="button" className="rounded-lg bg-white/10 px-3 py-1.5 hover:bg-white/20" onClick={() => setBulkPrice({ percent: '5' })}>{t('Preis ändern', 'Change price')}</button>
               <select className="rounded-lg bg-white/10 px-2 py-1.5 text-white" aria-label={t('Kategorie setzen', 'Set category')} value="" onChange={(e) => e.target.value && bulk({ action: 'setCategory', value: e.target.value }, t('Kategorie geändert.', 'Category changed.'))}>
                 <option className="text-black" value="">{t('Kategorie …', 'Category…')}</option>
-                {CATEGORIES.map((c) => <option className="text-black" key={c.key} value={c.key}>{isDe ? c.de : c.en}</option>)}
+                {CATEGORIES.map((c) => <option className="text-black" key={c.key} value={c.key}>{isFr ? c.de : c.en}</option>)}
               </select>
               <select className="rounded-lg bg-white/10 px-2 py-1.5 text-white" aria-label={t('Zu Menü hinzufügen', 'Add to menu')} value="" onChange={(e) => e.target.value && bulk({ action: 'addToMenu', value: Number(e.target.value) }, t('Zum Menü hinzugefügt.', 'Added to menu.'))}>
                 <option className="text-black" value="">{t('Zu Menü …', 'Add to menu…')}</option>
@@ -304,7 +304,7 @@ export default function AdminCatalogue() {
                 <span className="min-w-0">
                   <span className={`block line-clamp-2 font-semibold sm:truncate ${p.available ? 'text-gray-900' : 'text-gray-500'}`}>{p.name}</span>
                   <span className="block truncate text-xs text-gray-500">
-                    {categoryLabel(String(p.category), isDe)} · {t(`in ${menuCountOf(p)} Menüs`, `in ${menuCountOf(p)} menus`)}
+                    {categoryLabel(String(p.category), isFr)} · {t(`in ${menuCountOf(p)} Menüs`, `in ${menuCountOf(p)} menus`)}
                     {!hasTranslations(p) && <span className="ml-1 text-amber-700">· {t('nicht übersetzt', 'not translated')}</span>}
                   </span>
                 </span>
@@ -364,7 +364,7 @@ export default function AdminCatalogue() {
                 {m.minPeople ? ` · ${t(`ab ${m.minPeople} Gästen`, `min. ${m.minPeople} guests`)}` : ''}
               </p>
               <p className="text-xs text-gray-500">
-                {courses.map((s) => `${s.included}× ${categoryLabel(String(s.label).toUpperCase(), isDe)}`).join(' · ') || t('Keine Gänge festgelegt', 'No courses set')}
+                {courses.map((s) => `${s.included}× ${categoryLabel(String(s.label).toUpperCase(), isFr)}`).join(' · ') || t('Keine Gänge festgelegt', 'No courses set')}
               </p>
               <p className="text-xs text-gray-500">{t(`${dishCount} Gerichte zur Auswahl`, `${dishCount} dishes to choose from`)}</p>
               <div className="mt-auto flex items-center justify-between gap-2 pt-2">

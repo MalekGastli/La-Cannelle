@@ -73,16 +73,16 @@ CHECK constraints (NOT VALID): `products.price/cost >= 0`, `order_items.quantity
 DATABASE_URL_UNPOOLED='postgres://user:pw@ep-xxx.region.aws.neon.tech/db?sslmode=require' \
   ./scripts/backup-db.sh ./backups
 ```
-Custom format, timestamped (`lacannelle-YYYYMMDDThhmmssZ.dump`), refuses to overwrite, verifies the archive,
+Custom format, timestamped (`eclat-YYYYMMDDThhmmssZ.dump`), refuses to overwrite, verifies the archive,
 read-only against the database. Use a `pg_dump` with the same major version as the server. Keep dumps out of git
 and store them encrypted off-site (they contain customer data). Run it before risky migrations and on a schedule (cron/CI).
 
 ### Restore into a scratch database (always rehearse here first)
 ```
-createdb lacannelle_restore
-pg_restore --no-owner --no-privileges --exit-on-error -d lacannelle_restore backups/lacannelle-XXXX.dump
-psql lacannelle_restore -c 'select count(*) from orders'
-DATABASE_URL=postgresql://.../lacannelle_restore npx prisma migrate status   # must say "up to date"
+createdb eclat_restore
+pg_restore --no-owner --no-privileges --exit-on-error -d eclat_restore backups/eclat-XXXX.dump
+psql eclat_restore -c 'select count(*) from orders'
+DATABASE_URL=postgresql://.../eclat_restore npx prisma migrate status   # must say "up to date"
 ```
 Restoring over a live database: restore into a new Neon branch/database, verify, then switch `DATABASE_URL`
 (and `DATABASE_URL_UNPOOLED`) in Vercel and redeploy. Do not `pg_restore --clean` on production.
