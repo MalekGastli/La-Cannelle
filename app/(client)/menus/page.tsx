@@ -82,7 +82,7 @@ export default function MenusPage() {
       price: 24,
       organic: true,
       preparation: '25 min',
-      image: '/images/buffet-fingerfood.jpg',
+      image: '/images/products/trueffelsuppe.jpg',
       popularity: 95,
       dietary: ['Vegetarian', 'Gluten-Free'],
       chefNote: 'Our signature dish featuring imported Italian truffles'
@@ -94,7 +94,7 @@ export default function MenusPage() {
       description: 'New Zealand lamb with rosemary crust, mint jus, and roasted root vegetables',
       price: 38,
       preparation: '35 min',
-      image: '/images/lamb.jpg',
+      image: '/images/products/rinderroulade-spaetzle.jpg',
       popularity: 88,
       dietary: ['Gluten-Free'],
       chefNote: 'Premium New Zealand lamb with fresh garden herbs'
@@ -107,7 +107,7 @@ export default function MenusPage() {
       price: 28,
       organic: true,
       preparation: '20 min',
-      image: '/images/scallops.jpg',
+      image: '/images/products/hummersalat.jpg',
       popularity: 92,
       dietary: ['Gluten-Free'],
       chefNote: 'Fresh Atlantic scallops with citrus emulsion'
@@ -120,7 +120,7 @@ export default function MenusPage() {
       price: 18,
       organic: true,
       preparation: '15 min',
-      image: '/images/salad.jpg',
+      image: '/images/products/avocado-salat.jpg',
       popularity: 85,
       dietary: ['Vegetarian', 'Gluten-Free'],
       chefNote: 'Farm-fresh heirloom tomatoes with Italian burrata'
@@ -132,7 +132,7 @@ export default function MenusPage() {
       description: 'Mini beef wellington with mushroom duxelles and puff pastry',
       price: 22,
       preparation: '30 min',
-      image: '/images/beef-wellington.jpg',
+      image: '/images/products/rinderbaeckchen-salbei-stampf.jpg',
       popularity: 90,
       dietary: [],
       chefNote: 'Elegant bite-sized version of the classic'
@@ -144,7 +144,7 @@ export default function MenusPage() {
       description: 'Warm chocolate cake with liquid center and fresh raspberry sauce',
       price: 16,
       preparation: '18 min',
-      image: '/images/fondant.jpg',
+      image: '/images/products/creme-brulee.jpg',
       popularity: 94,
       dietary: ['Vegetarian'],
       chefNote: 'Decadent chocolate dessert with seasonal berries'
@@ -241,7 +241,7 @@ export default function MenusPage() {
         }
         const coverImage = menu.image
           || items.find((item) => item.image)?.image
-          || '/images/services/event.jpg';
+          || '/images/truffle-arancini.jpg';
         return {
           ...menu,
           name: localizedName,
@@ -286,7 +286,7 @@ export default function MenusPage() {
     }, {} as Record<string, Array<{ id: number; name: string; description?: string; image?: string; category?: string }>>);
 
     return Object.entries(groupedItems).map(([category, items], index) => {
-      const coverImage = items.find((item) => item.image)?.image || '/images/services/event.jpg';
+      const coverImage = items.find((item) => item.image)?.image || '/images/truffle-arancini.jpg';
       const description = items.length
         ? items.slice(0, 3).map((item: any) => (
           item.name
@@ -418,7 +418,7 @@ export default function MenusPage() {
           }
         }}
         aria-label={`${t.menuHighlights.viewDetails}: ${menu.name}`}
-        className="group relative h-full min-h-[420px] overflow-hidden rounded-2xl bg-black text-left shadow-[0_20px_60px_rgba(0,0,0,0.22)] ring-1 ring-black/10 transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_30px_90px_rgba(0,0,0,0.32)] focus:outline-none focus:ring-2 focus:ring-[color:var(--accent)] cursor-pointer"
+        className="group relative h-full min-h-[280px] sm:min-h-[420px] overflow-hidden rounded-xl sm:rounded-2xl bg-black text-left shadow-[0_20px_60px_rgba(0,0,0,0.22)] ring-1 ring-black/10 transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_30px_90px_rgba(0,0,0,0.32)] focus:outline-none focus:ring-2 focus:ring-[color:var(--accent)] cursor-pointer"
       >
         <div className="relative h-[420px] bg-black overflow-hidden">
           <img 
@@ -538,8 +538,8 @@ export default function MenusPage() {
           className={`relative bg-gradient-to-b from-white/85 via-white/80 to-white/75 supports-[backdrop-filter]:bg-white/70 backdrop-blur-xl border border-[#A69256]/25 ring-1 ring-black/5 rounded-xl w-full max-w-5xl max-h-[90vh] overflow-hidden shadow-[0_30px_90px_rgba(0,0,0,0.20),0_10px_30px_rgba(166,146,86,0.12)] transition-all duration-300 transform ${isOpen && !isMenuModalClosing ? 'opacity-100 scale-100 translate-y-0' : 'opacity-0 scale-95 translate-y-4'}`}
         >
           <div
-            className="relative h-80 bg-cover bg-center"
-            style={{ backgroundImage: `url('${selectedMenu?.coverImage || '/images/services/event.jpg'}')` }}
+            className="relative h-48 sm:h-80 bg-cover bg-center"
+            style={{ backgroundImage: `url('${selectedMenu?.coverImage || '/images/truffle-arancini.jpg'}')` }}
           >
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-transparent" />
             <button
@@ -579,7 +579,7 @@ export default function MenusPage() {
                   {items.map((item) => (
                     <div key={item.id} className="flex gap-4 bg-white/60 backdrop-blur-sm border border-black/5 rounded-2xl p-4 hover:border-[#A69256]/25 transition-colors">
                       <img
-                        src={item.image || '/images/services/event.jpg'}
+                        src={item.image || '/images/truffle-arancini.jpg'}
                         alt={item.name}
                         className="w-16 h-16 rounded-xl object-cover flex-shrink-0"
                       />
@@ -624,7 +624,7 @@ export default function MenusPage() {
       />
 
       {/* Hero Section - Premium */}
-      <section className="pt-40 pb-24 px-6 lg:px-8 bg-gradient-to-br from-[#f3ece1] to-[#faf6ef] relative overflow-hidden">
+      <section className="pt-24 pb-12 sm:pt-40 sm:pb-24 px-6 lg:px-8 bg-gradient-to-br from-[#f3ece1] to-[#faf6ef] relative overflow-hidden">
         <div className="absolute inset-0">
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#A69256]/12 via-transparent to-transparent"></div>
         </div>
@@ -632,7 +632,7 @@ export default function MenusPage() {
         <div className="max-w-4xl mx-auto text-center relative z-10">
           <div className={`transition-all duration-1000 ${isVisible ? 'animate-fade-in-up' : 'opacity-0'}`}>
             <p className="eyebrow mb-4">Curated Selections</p>
-            <SplitText as="h1" immediate delay={100} className="block text-5xl sm:text-6xl lg:text-7xl font-light text-gray-900 mb-6 font-display leading-tight" text={t.hero.title} />
+            <SplitText as="h1" immediate delay={100} className="block text-3xl sm:text-6xl lg:text-7xl font-light text-gray-900 mb-4 sm:mb-6 font-display leading-tight" text={t.hero.title} />
           </div>
           <div className={`transition-all duration-1000 delay-200 ${isVisible ? 'animate-fade-in-up' : 'opacity-0'}`}>
             <p className="text-xl text-gray-600 font-light max-w-2xl mx-auto leading-relaxed">
@@ -643,7 +643,7 @@ export default function MenusPage() {
       </section>
 
       {/* Main Content - Premium Grid */}
-      <section className="py-24 px-6 lg:px-8 bg-white lux-reveal" data-lux-delay="40">
+      <section className="py-12 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white lux-reveal" data-lux-delay="40">
         <div className="max-w-7xl mx-auto">
           {fetchError && menuHighlights.length === 0 && (
             <p className="text-center text-red-600 mb-8">{fetchError}</p>

@@ -134,7 +134,7 @@ export default function SiteHeader({
   return (
     <header className="fixed inset-x-0 top-0 z-50">
       <div
-        className={`overflow-hidden border-b border-white/10 bg-[#120d0a] transition-all duration-300 ${
+        className={`site-utility-bar overflow-hidden border-b border-white/10 bg-[#120d0a] transition-all duration-300 ${
           transparentOnTop && !solid ? "h-0 border-transparent opacity-0" : "h-[34px] opacity-100"
         }`}
       >
@@ -182,7 +182,7 @@ export default function SiteHeader({
         }`}
       >
         <Container>
-          <div className="flex h-[84px] items-center justify-between gap-4">
+          <div className="flex h-[60px] items-center justify-between gap-4 md:h-[84px]">
             <Link href="/home" className="flex min-w-0 items-center">
               <Image
                 src="/images/logo-header-dark.png"
@@ -192,7 +192,7 @@ export default function SiteHeader({
                 priority
                 quality={100}
                 sizes="(max-width: 640px) 60vw, 320px"
-                className="h-[clamp(52px,10vw,72px)] w-auto max-w-[min(60vw,320px)] object-contain"
+                className="h-[clamp(38px,8vw,72px)] w-auto max-w-[min(50vw,320px)] object-contain"
               />
             </Link>
 

@@ -39,7 +39,7 @@ export default function SiteFooter({ footer, nav }: SiteFooterProps) {
   const year = String(new Date().getFullYear());
   return (
     <footer className="bg-[#120d0a] text-white border-t border-white/10">
-      <Container className="py-16 sm:py-20">
+      <Container className="py-10 sm:py-20">
         <div className="grid gap-10 md:grid-cols-4">
           <div className="md:col-span-1">
             <p className="font-display text-3xl">{footer.brandTitle}</p>

@@ -1,41 +1,20 @@
 import { useEffect, useMemo, useState } from 'react';
 import { translations, type TranslationModule } from '../translations';
-import { FR, TR } from '../translations/dictionaries';
+// FR/TR dictionaries removed — La Cannelle is DE/EN only
 
 export type BaseLanguage = 'EN' | 'DE';
-export type Language = BaseLanguage | 'FR' | 'TR';
-export const LANGUAGES: Language[] = ['TR', 'EN', 'FR', 'DE'];
+export type Language = BaseLanguage;
+export const LANGUAGES: Language[] = ['DE', 'EN'];
 export const isLanguage = (value: unknown): value is Language =>
-  value === 'EN' || value === 'DE' || value === 'FR' || value === 'TR';
-
-const DICTIONARIES: Record<'FR' | 'TR', Record<string, string>> = { FR, TR };
-
-const localizeDeep = (node: any, dict: Record<string, string>): any => {
-  if (typeof node === 'string') return dict[node] ?? node;
-  if (Array.isArray(node)) return node.map((item) => localizeDeep(item, dict));
-  if (node && typeof node === 'object') {
-    const out: Record<string, any> = {};
-    for (const key of Object.keys(node)) out[key] = localizeDeep(node[key], dict);
-    return out;
-  }
-  return node;
-};
+  value === 'EN' || value === 'DE';
 
 export const DEFAULT_LANGUAGE: Language = 'DE';
 export const LANGUAGE_EVENT = 'lacannelle:language';
 export const STORAGE_KEY = 'lacannelle_language';
 
-const pickCache = new WeakMap<object, Partial<Record<'FR' | 'TR', any>>>();
-
-/** Resolve a `Record<'EN' | 'DE', T>` translation module for any language (FR/TR derive from EN). */
+/** Resolve a `Record<'EN' | 'DE', T>` translation module for the current language. */
 export const pick = <T,>(moduleContent: Record<BaseLanguage, T>, language: Language): T => {
-  if (language === 'DE' || language === 'EN') return moduleContent[language];
-  const cached = pickCache.get(moduleContent) ?? {};
-  if (!cached[language]) {
-    cached[language] = localizeDeep(moduleContent.EN, DICTIONARIES[language]);
-    pickCache.set(moduleContent, cached);
-  }
-  return cached[language] as T;
+  return moduleContent[language];
 };
 
 const createSafeProxy = (target: any, fallbackLabel = ''): any =>
@@ -97,10 +76,6 @@ export const useTranslation = (module: TranslationModule) => {
 
   const t = useMemo(() => {
     const moduleTranslations: any = translations[module] || {};
-    if (language === 'FR' || language === 'TR') {
-      const base = moduleTranslations.EN ?? translations.common.EN;
-      return createSafeProxy(localizeDeep(base, DICTIONARIES[language]));
-    }
     const moduleContent =
       moduleTranslations[language] ||
       moduleTranslations.EN ||

@@ -4,9 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { LANGUAGES, useTranslation, type Language } from "@/lib/hooks/useTranslation";
 
-const NAMES: Record<Language, string> = { TR: "Türkçe", EN: "English", FR: "Français", DE: "Deutsch" };
+const NAMES: Record<Language, string> = { EN: "English", DE: "Deutsch" };
 
-/** Compact 4-language dropdown (TR / EN / FR / DE) used in the site and order headers. */
+/** Compact DE/EN language toggle used in the site and order headers. */
 export function LanguageSwitcher({ className = "" }: { className?: string }) {
   const { language, setLanguage } = useTranslation("common");
   const [open, setOpen] = useState(false);

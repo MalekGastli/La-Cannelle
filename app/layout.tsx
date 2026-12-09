@@ -3,6 +3,7 @@ import { Playfair_Display, Open_Sans } from "next/font/google";
 import "./globals.css";
 import { ClientEnhancements } from "@/components/site/ClientEnhancements";
 import { ConsentProvider } from "@/components/site/ConsentProvider";
+import MobileBottomNavWrapper from "@/components/site/MobileBottomNavWrapper";
 
 export const runtime = "nodejs";
 
@@ -28,6 +29,7 @@ export default function RootLayout({
       <body className="antialiased">
         <ConsentProvider>
           {children}
+          <MobileBottomNavWrapper />
           <ClientEnhancements />
         </ConsentProvider>
       </body>

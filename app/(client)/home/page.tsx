@@ -26,14 +26,14 @@ import { INSTAGRAM_PROFILE_URL } from '@/lib/config/social';
 
 
 // Each service is a folder: its photographs sit inside and fan out when the folder is opened.
-const SNAPSHOT_IMAGES = ['/images/services/corporate.jpg', '/images/truffle-arancini.jpg', '/images/community-feast.jpg'];
+const SNAPSHOT_IMAGES = ['/images/truffle-arancini.jpg', '/images/products/lachsfilet-gratin-rosenkohl.jpg', '/images/buffet-fingerfood.jpg'];
 
 const SERVICE_FOLDERS: { cover: string; files: { image: string; de: string; en: string }[] }[] = [
   {
-    cover: '/images/services/event.jpg',
+    cover: '/images/exclusive-dining.jpg',
     files: [
       { image: '/images/chef-passion.jpg', de: 'Aus der Küche', en: 'From the kitchen' },
-      { image: '/images/mediterranean-buffet.jpg', de: 'Fingerfood-Buffet', en: 'Finger food buffet' },
+      { image: '/images/buffet-fingerfood.jpg', de: 'Fingerfood-Buffet', en: 'Finger food buffet' },
       { image: '/images/community-feast.jpg', de: 'Abendbuffet', en: 'Evening buffet' },
     ],
   },
@@ -41,7 +41,7 @@ const SERVICE_FOLDERS: { cover: string; files: { image: string; de: string; en: 
     cover: '/images/services/office.jpg',
     files: [
       { image: '/images/services/office.jpg', de: 'Kaffeepause im Büro', en: 'Office coffee break' },
-      { image: '/images/salad.jpg', de: 'Frisch geliefert', en: 'Delivered fresh' },
+      { image: '/images/products/avocado-salat.jpg', de: 'Frisch geliefert', en: 'Delivered fresh' },
       { image: '/images/services/corporate.jpg', de: 'Frühstücksbuffet', en: 'Breakfast buffet' },
     ],
   },
@@ -79,6 +79,12 @@ export default function CateringHomepage() {
   const [products, setProducts] = useState<Product[]>([]);
   const [isLoadingData, setIsLoadingData] = useState(false);
   const [fetchError, setFetchError] = useState<string | null>(null);
+  const [servicePopup, setServicePopup] = useState<{
+    title: string;
+    description: string;
+    file: { name: string; image?: string };
+    cover: string;
+  } | null>(null);
 
   const commonNav = pick(commonTranslations, language).nav;
   const commonA11y = pick(commonTranslations, language).accessibility;
@@ -236,16 +242,16 @@ export default function CateringHomepage() {
       />
 
       {/* Hero Section - Premium Design */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden" style={{ minHeight: '100svh' }}>
+      <section className="relative min-h-[80svh] md:min-h-screen flex items-center justify-center overflow-hidden" style={{ minHeight: undefined }}>
         <div
           className="absolute inset-0 bg-cover bg-center lux-hero-image"
-          style={{ backgroundImage: "url('/images/services/event.jpg')" }}
+          style={{ backgroundImage: "url('/images/exclusive-dining.jpg')" }}
         >
           <div className="absolute inset-0 bg-[linear-gradient(100deg,rgba(18,13,10,0.88)_0%,rgba(18,13,10,0.55)_55%,rgba(18,13,10,0.35)_100%)]"></div>
           <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#120d0a]/80 to-transparent"></div>
         </div>
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 sm:pt-36 lg:pt-40 pb-20 sm:pb-28 w-full">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 sm:pt-36 lg:pt-40 pb-12 sm:pb-28 w-full">
           <div className="grid lg:grid-cols-12 items-center gap-12">
             <div className="lg:col-span-8 text-left">
               <p className={`eyebrow eyebrow-light mb-6 ${isVisible ? 'animate-fade-in-down lux-type lux-type-run lux-type-caret' : 'opacity-0'}`}>
@@ -257,7 +263,7 @@ export default function CateringHomepage() {
                   as="h1"
                   immediate
                   delay={150}
-                  className="text-5xl sm:text-6xl lg:text-7xl xl:text-[5rem] max-w-3xl font-normal text-white mb-7 leading-[1.05] tracking-tight font-display"
+                  className="text-3xl sm:text-6xl lg:text-7xl xl:text-[5rem] max-w-3xl font-normal text-white mb-5 sm:mb-7 leading-[1.08] tracking-tight font-display"
                   text={t.hero.title}
                 />
               </div>
@@ -313,7 +319,7 @@ export default function CateringHomepage() {
 
 
       {/* Brand Banner */}
-      <section className="border-b border-black/10 bg-[#faf6ef] py-14 sm:py-16 lux-reveal" data-lux-delay="60">
+      <section className="border-b border-black/10 bg-[#faf6ef] py-8 sm:py-16 lux-reveal" data-lux-delay="60">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <p className="mb-9 text-center text-[13px] font-medium tracking-[0.04em] text-black/55">
             {t.brandBanner.title}
@@ -351,7 +357,7 @@ export default function CateringHomepage() {
       
 
       {/* Services Section */}
-      <section id="service-formats" className="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 section-surface-espresso border-t border-white/10">
+      <section id="service-formats" className="py-12 sm:py-28 px-4 sm:px-6 lg:px-8 section-surface-espresso border-t border-white/10">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
             <p className="eyebrow mb-4">{t.quickMenu.title}</p>
@@ -376,6 +382,14 @@ export default function CateringHomepage() {
                     action="none"
                     files={files}
                     appearDelay={index * 140}
+                    onFileSelect={(file) => {
+                      setServicePopup({
+                        title: service.title,
+                        description: service.description,
+                        file: { name: file.name, image: file.image },
+                        cover: folder.cover,
+                      });
+                    }}
                   />
                   <p className="mt-8 text-center leading-relaxed text-white/70">{service.description}</p>
                 </div>
@@ -386,7 +400,7 @@ export default function CateringHomepage() {
       </section>
 
       {/* Featured Menus Section */}
-      <section id="menu-snapshots" className="relative overflow-hidden bg-[#17120e] px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
+      <section id="menu-snapshots" className="relative overflow-hidden bg-[#17120e] px-4 py-12 sm:px-6 sm:py-28 lg:px-8">
         <div aria-hidden className="pointer-events-none absolute -top-40 right-[-10%] h-[28rem] w-[28rem] rounded-full bg-[#A69256]/15 blur-3xl" />
         <div className="relative mx-auto max-w-7xl">
           <div className="mb-14 grid gap-8 lg:grid-cols-12 lg:items-end">
@@ -422,7 +436,7 @@ export default function CateringHomepage() {
                   <button
                     type="button"
                     onClick={() => handleOrderClick(menu.productIds)}
-                    className="group relative block h-[26rem] w-full overflow-hidden rounded-[22px] border border-white/10 text-left shadow-[0_30px_70px_-30px_rgba(0,0,0,0.8)] transition-all duration-500 hover:-translate-y-1.5 hover:border-[#A69256]/60"
+                    className="group relative block h-[18rem] sm:h-[26rem] w-full overflow-hidden rounded-[18px] sm:rounded-[22px] border border-white/10 text-left shadow-[0_30px_70px_-30px_rgba(0,0,0,0.8)] transition-all duration-500 hover:-translate-y-1.5 hover:border-[#A69256]/60"
                   >
                     <img
                       src={image}
@@ -458,7 +472,7 @@ export default function CateringHomepage() {
       </section>
 
       {/* Lookbook + Reels */}
-      <section id="lookbook" className="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 section-surface-sand border-t border-black/10">
+      <section id="lookbook" className="py-12 sm:py-28 px-4 sm:px-6 lg:px-8 section-surface-sand border-t border-black/10">
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between mb-12">
             <div className="max-w-2xl">
@@ -550,7 +564,7 @@ export default function CateringHomepage() {
       </section>
 
       {/* Concierge CTA */}
-      <section className="relative overflow-hidden py-20 sm:py-28 px-4 sm:px-6 lg:px-8 section-surface-espresso border-t border-white/10">
+      <section className="relative overflow-hidden py-12 sm:py-28 px-4 sm:px-6 lg:px-8 section-surface-espresso border-t border-white/10">
         <Aurora />
         <div className="relative z-10 max-w-7xl mx-auto grid lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-6">
@@ -633,6 +647,73 @@ export default function CateringHomepage() {
           </div>
         </div>
       </section>
+
+      {/* Service Detail Popup */}
+      {servicePopup && (
+        <div
+          className="fixed inset-0 z-[9999] flex items-center justify-center p-4"
+          onClick={() => setServicePopup(null)}
+        >
+          <div className="absolute inset-0 bg-black/70 backdrop-blur-sm animate-[fadeIn_0.3s_ease]" />
+          <div
+            className="relative w-full max-w-md overflow-hidden rounded-3xl bg-[#1a1816] border border-white/10 shadow-[0_40px_120px_rgba(0,0,0,0.8)] animate-[popupIn_0.5s_cubic-bezier(0.34,1.36,0.5,1)]"
+            onClick={(e) => e.stopPropagation()}
+            style={{ transformStyle: 'preserve-3d', perspective: '1200px' }}
+          >
+            <div className="relative h-56 overflow-hidden">
+              <img
+                src={servicePopup.file.image || servicePopup.cover}
+                alt=""
+                className="absolute inset-0 w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#1a1816] via-[#1a1816]/40 to-transparent" />
+              <button
+                type="button"
+                onClick={() => setServicePopup(null)}
+                className="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/50 backdrop-blur border border-white/20 flex items-center justify-center text-white/80 hover:text-white hover:bg-black/70 transition-all"
+                aria-label="Close"
+              >
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/></svg>
+              </button>
+              <div className="absolute bottom-4 left-6 right-6">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#d6c27d]">{servicePopup.title}</p>
+                <p className="mt-1 text-xl font-display text-white font-medium">{servicePopup.file.name}</p>
+              </div>
+            </div>
+
+            <div className="px-6 pb-6 pt-2">
+              <p className="text-white/70 text-sm leading-relaxed mb-6">{servicePopup.description}</p>
+
+              <div className="flex flex-col gap-3">
+                <button
+                  type="button"
+                  onClick={() => { setServicePopup(null); handleOrderClick(); }}
+                  className="btn-accent btn-shimmer w-full justify-center"
+                >
+                  {L(language, 'Jetzt bestellen', 'Order now')}
+                  <ChevronRight size={16} />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => { setServicePopup(null); handlePlanClick(); }}
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-white hover:bg-white/10 hover:border-white/40 transition-all"
+                >
+                  {L(language, 'Angebot anfragen', 'Request a quote')}
+                  <ArrowUpRight size={16} />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      <style>{`
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes popupIn {
+          0% { opacity: 0; transform: scale(0.85) rotateX(8deg) translateY(40px); }
+          100% { opacity: 1; transform: scale(1) rotateX(0deg) translateY(0); }
+        }
+      `}</style>
 
       <SiteFooter footer={pick(commonTranslations, language).footer} nav={commonNav} />
     </div>

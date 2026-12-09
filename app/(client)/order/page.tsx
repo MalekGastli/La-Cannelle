@@ -2410,17 +2410,17 @@ export default function OrderPage() {
     };
 
     return (
-      <div className="space-y-6">
-        <div className="grid gap-4">
-          <div className="order-card p-4 sm:p-8">
-            <div className="flex items-end justify-between mb-6">
+      <div className="space-y-4 md:space-y-6">
+        <div className="grid gap-3 md:gap-4">
+          <div className="order-card p-3 sm:p-4 md:p-8">
+            <div className="flex items-end justify-between mb-4 md:mb-6">
               <div>
                 <p className="order-eyebrow !text-[#7a6a32]">01</p>
                 <h2 className="order-h2">{t.eventType?.title}</h2>
                 <p className="text-sm text-black/55 mt-1">{t.eventType?.subtitle}</p>
               </div>
             </div>
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className="grid grid-cols-2 gap-3 md:gap-4">
               {[
                 { type: 'business', img: '/images/services/corporate.jpg' },
                 { type: 'private', img: '/images/services/weddings.jpg' },
@@ -2452,8 +2452,8 @@ export default function OrderPage() {
           </div>
 
           {orderData.businessType && (
-            <div className="order-card p-4 sm:p-8">
-              <div className="flex items-center justify-between mb-5">
+            <div className="order-card p-3 sm:p-4 md:p-8">
+              <div className="flex items-center justify-between mb-4 md:mb-5">
                 <div>
                   <p className="order-eyebrow !text-[#7a6a32]">02</p>
                   <h3 className="order-h2">
@@ -2593,8 +2593,8 @@ export default function OrderPage() {
             </div>
           )}
         </div>
-        <div className="rounded-3xl border border-gray-200 bg-white p-6 shadow-sm">
-          <div className="grid gap-4 lg:grid-cols-3">
+        <div className="rounded-2xl md:rounded-3xl border border-gray-200 bg-white p-3 sm:p-4 md:p-6 shadow-sm">
+          <div className="grid gap-3 md:gap-4 lg:grid-cols-3">
             <div className="space-y-2">
               <label className="text-sm font-semibold text-gray-900">{t.eventInfo.date} *</label>
               <DatePicker
@@ -5715,11 +5715,11 @@ export default function OrderPage() {
       {/* Main Content */}
       <main className="flex-1">
         <div
-          className={`pt-6 ${
+          className={`pt-4 md:pt-6 ${
             currentStep === 1
-              ? 'pb-[calc(7rem+env(safe-area-inset-bottom))]'
-              : 'pb-[calc(var(--order-dock,0px)+8.5rem+env(safe-area-inset-bottom))] sm:pb-[calc(var(--order-dock,0px)+7.5rem)] lg:pb-16'
-          } px-4 sm:px-6 lg:px-8`}
+              ? 'pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:pb-[calc(7rem+env(safe-area-inset-bottom))]'
+              : 'pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:pb-[calc(var(--order-dock,0px)+8.5rem+env(safe-area-inset-bottom))] lg:pb-16'
+          } px-3 sm:px-6 lg:px-8`}
           style={{ ['--order-top' as any]: `${stepsBarHeight}px` }}
         >
           <div className="max-w-6xl mx-auto">
@@ -5751,20 +5751,20 @@ export default function OrderPage() {
         </div>
       </main>
 
-      {/* Floating Next CTA */}
+      {/* Desktop floating Next CTA */}
       {currentStep < stepsConfig.length && (
         <div
           data-order-next-fab
-          className={`fixed right-4 sm:right-6 z-[60] ${currentStep > 1 ? 'max-lg:hidden' : ''} ${
+          className={`hidden md:block fixed right-4 sm:right-6 z-[60] ${
             currentStep === 1
-              ? 'bottom-[calc(1.5rem+env(safe-area-inset-bottom))] lg:bottom-6'
-              : 'bottom-[calc(var(--order-dock,0px)+1.5rem+0.75rem+env(safe-area-inset-bottom))] lg:bottom-6'
+              ? 'bottom-6'
+              : 'bottom-[calc(var(--order-dock,0px)+1.5rem+0.75rem)] lg:bottom-6'
           }`}
         >
           <button
             onClick={nextStep}
             disabled={isOrderingPaused || (isClosedDate && currentStep >= 1)}
-            className={`inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 sm:px-5 sm:py-3 text-sm font-semibold shadow-lg transition-all ${
+            className={`inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold shadow-lg transition-all ${
               isOrderingPaused || (isClosedDate && currentStep >= 1)
                 ? 'bg-black/10 text-black/30 cursor-not-allowed shadow-none'
                 : 'bg-[#7a6a32] text-white hover:bg-black hover:shadow-[0_16px_34px_rgba(0,0,0,0.22)] active:scale-[0.98]'
@@ -5777,16 +5777,16 @@ export default function OrderPage() {
         </div>
       )}
 
-      {/* Floating Back CTA */}
+      {/* Desktop floating Back CTA */}
       {currentStep > 1 && (
         <div
           data-order-back-fab
-          className="max-lg:hidden fixed left-4 sm:left-6 bottom-[calc(var(--order-dock,0px)+1.5rem+0.75rem+env(safe-area-inset-bottom))] lg:bottom-6 z-[60]"
+          className="hidden lg:block fixed left-6 bottom-[calc(var(--order-dock,0px)+1.5rem+0.75rem)] lg:bottom-6 z-[60]"
         >
           <button
             type="button"
             onClick={prevStepFloating}
-            className="inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 sm:px-5 sm:py-3 text-sm font-semibold shadow-lg transition-all bg-white/90 supports-[backdrop-filter]:bg-white/75 backdrop-blur-xl text-[#0D0D0D] border border-black/10 hover:border-[#A69256]/50 hover:text-black hover:shadow-[0_16px_34px_rgba(0,0,0,0.18)] active:scale-[0.98]"
+            className="inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold shadow-lg transition-all bg-white/90 supports-[backdrop-filter]:bg-white/75 backdrop-blur-xl text-[#0D0D0D] border border-black/10 hover:border-[#A69256]/50 hover:text-black hover:shadow-[0_16px_34px_rgba(0,0,0,0.18)] active:scale-[0.98]"
             aria-label={t.buttons.back}
           >
             <ChevronLeft size={18} />
@@ -5795,11 +5795,11 @@ export default function OrderPage() {
         </div>
       )}
 
-      {/* Floating Order Summary (mobile/tablet) */}
+      {/* Tablet order-summary dock (hidden on mobile – mobile bar handles it) */}
       {currentStep !== 1 && (
         <div
           data-order-summary-dock
-          className="fixed left-4 right-4 bottom-[calc(1.5rem+env(safe-area-inset-bottom))] z-[55] lg:hidden"
+          className="hidden md:block lg:hidden fixed left-4 right-4 bottom-[calc(1.5rem+env(safe-area-inset-bottom))] z-[55]"
           ref={orderSummaryDockRef}
         >
           <button
@@ -5850,8 +5850,33 @@ export default function OrderPage() {
           </div>
         </div>
       )}
+
+      {/* ── Mobile bottom action bar (app-style) ── */}
+      <div className="order-mobile-bar md:hidden">
+        {currentStep > 1 && (
+          <button type="button" onClick={prevStepFloating} className="order-mobile-bar-back" aria-label={t.buttons.back}>
+            <ChevronLeft size={18} />
+          </button>
+        )}
+        {currentStep > 1 && orderData.selectedMenu && (
+          <button type="button" onClick={() => setOrderSummaryModalOpen(true)} className="order-mobile-bar-summary" aria-haspopup="dialog">
+            <span className="order-mobile-bar-summary-label">{L(language, 'Gesamt', 'Total')}</span>
+            <span className="order-mobile-bar-summary-detail">€{getOrderTotals().total.toFixed(2)} · {dockGuestCount} {L(language, 'Gäste', 'guests')}</span>
+          </button>
+        )}
+        <button
+          type="button"
+          onClick={nextStep}
+          disabled={isOrderingPaused || (isClosedDate && currentStep >= 1)}
+          className="order-mobile-bar-next"
+          aria-label={currentStep === stepsConfig.length ? ui.confirmOrder : t.buttons.next}
+        >
+          {currentStep === stepsConfig.length ? ui.confirmOrder : t.buttons.next}
+          <ChevronRight size={16} />
+        </button>
+      </div>
       
-      <footer className="bg-[#120d0a] text-white/60 pt-12 pb-[calc(3rem+var(--order-dock,0px)+env(safe-area-inset-bottom))] px-4 sm:px-6 lg:px-8 border-t border-white/10">
+      <footer className="bg-[#120d0a] text-white/60 pt-12 pb-[calc(5rem+env(safe-area-inset-bottom))] md:pb-[calc(3rem+var(--order-dock,0px)+env(safe-area-inset-bottom))] px-4 sm:px-6 lg:px-8 border-t border-white/10">
         <div className="max-w-7xl mx-auto text-center">
           <p className="text-sm tracking-wide">&copy; {new Date().getFullYear()} La Cannelle Catering. {L(language, 'Alle Rechte vorbehalten.', 'All rights reserved.')}</p>
         </div>
