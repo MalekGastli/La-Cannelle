@@ -4,7 +4,7 @@ import { TERMS } from "@/lib/legal/terms";
 import { LEGAL } from "@/lib/config/legal";
 
 export const metadata: Metadata = {
-  title: "CGV | Éclat Traiteur",
+  title: "CGV | La Cannelle",
   robots: { index: true, follow: true },
 };
 

@@ -58,7 +58,7 @@ export default function AcceptInvite() {
     <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#120d0a] px-4">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(166,146,86,0.22),transparent_60%)]" />
       <div className="relative w-full max-w-md rounded-3xl border border-white/10 bg-[#1b1510]/90 p-8 shadow-[0_30px_90px_rgba(0,0,0,0.55)] backdrop-blur sm:p-10">
-        <Image src="/images/brand/eclat-logo-white.svg" alt="Éclat Traiteur" width={240} height={60} priority className="mx-auto h-auto w-full max-w-[240px] object-contain" />
+        <Image src="/images/brand/eclat-logo-white.svg" alt="La Cannelle" width={240} height={60} priority className="mx-auto h-auto w-full max-w-[240px] object-contain" />
         <span className="mx-auto mt-6 block h-px w-10 bg-[color:var(--accent)]" />
 
         {state === 'loading' && <p className="mt-8 text-center text-white/70">{t('Vérification de l\'invitation…', 'Checking your invitation…')}</p>}

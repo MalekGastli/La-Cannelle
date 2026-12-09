@@ -77,10 +77,10 @@ export const aboutTranslations: AboutTranslations = {
     },
     contact: {
       title: 'Get in touch',
-      address: 'Tunis, Tunisie',
-      phone: '+216 98 653 910',
-      mobile: '+216 98 653 910',
-      email: 'contact@eclat-traiteur.com',
+      address: 'Halle (Saale), Deutschland',
+      phone: '+49 345 1234567',
+      mobile: '+49 345 1234567',
+      email: 'info@la-cannelle.de',
     },
     contactLabels: {
       address: 'Address',
@@ -152,10 +152,10 @@ export const aboutTranslations: AboutTranslations = {
     },
     contact: {
       title: 'Contactez-nous',
-      address: 'Tunis, Tunisie',
-      phone: '+216 98 653 910',
-      mobile: '+216 98 653 910',
-      email: 'contact@eclat-traiteur.com',
+      address: 'Halle (Saale), Deutschland',
+      phone: '+49 345 1234567',
+      mobile: '+49 345 1234567',
+      email: 'info@la-cannelle.de',
     },
     contactLabels: {
       address: 'Adresse',

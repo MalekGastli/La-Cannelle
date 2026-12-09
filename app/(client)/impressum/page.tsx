@@ -5,7 +5,7 @@ import { LEGAL } from "@/lib/config/legal";
 import { IMAGE_CREDITS } from "@/lib/legal/imageCredits";
 
 export const metadata: Metadata = {
-  title: "Mentions légales | Éclat Traiteur",
+  title: "Mentions légales | La Cannelle",
   robots: { index: true, follow: true },
 };
 

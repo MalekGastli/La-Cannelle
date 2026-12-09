@@ -45,10 +45,10 @@ const base = {
   },
   contactInfo: {
     title: 'Contact Information',
-    phone: '+216 98 653 910',
-    mobile: '+216 98 653 910',
-    email: 'contact@eclat-traiteur.com',
-    address: 'Tunis, Tunisie',
+    phone: '+49 345 1234567',
+    mobile: '+49 345 1234567',
+    email: 'info@la-cannelle.de',
+    address: 'Halle (Saale), Deutschland',
     hours: {
       title: 'Business Hours',
       weekdays: 'Monday - Friday: 9:00 AM - 6:00 PM',
@@ -123,10 +123,10 @@ export const contactTranslations: Record<Language, typeof base> = {
     contactInfo: {
       ...base.contactInfo,
       title: 'Coordonnées',
-      phone: '+216 98 653 910',
-      mobile: '+216 98 653 910',
-      email: 'contact@eclat-traiteur.com',
-      address: 'Tunis, Tunisie',
+      phone: '+49 345 1234567',
+      mobile: '+49 345 1234567',
+      email: 'info@la-cannelle.de',
+      address: 'Halle (Saale), Deutschland',
       hours: {
         title: 'Horaires d\'ouverture',
         weekdays: 'Lundi - Vendredi : 9h00 - 18h00',

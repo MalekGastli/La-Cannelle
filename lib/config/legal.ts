@@ -8,15 +8,15 @@
 const env = (value: string | undefined) => (value && value.trim() ? value.trim() : null);
 
 export const LEGAL = {
-  companyName: env(process.env.NEXT_PUBLIC_LEGAL_COMPANY_NAME) ?? 'Éclat Traiteur SARL',
+  companyName: env(process.env.NEXT_PUBLIC_LEGAL_COMPANY_NAME) ?? 'La Cannelle Catering GmbH',
   legalForm: env(process.env.NEXT_PUBLIC_LEGAL_FORM) ?? 'SARL',
   owner: env(process.env.NEXT_PUBLIC_LEGAL_OWNER) ?? 'Malek Gastli',
   street: 'Tunis',
   zip: '',
   city: 'Tunis',
   country: 'Tunisie',
-  email: env(process.env.NEXT_PUBLIC_LEGAL_EMAIL) ?? 'contact@eclat-traiteur.com',
-  phone: env(process.env.NEXT_PUBLIC_LEGAL_PHONE) ?? '+216 98 653 910',
+  email: env(process.env.NEXT_PUBLIC_LEGAL_EMAIL) ?? 'info@la-cannelle.de',
+  phone: env(process.env.NEXT_PUBLIC_LEGAL_PHONE) ?? '+49 345 1234567',
   registerCourt: env(process.env.NEXT_PUBLIC_LEGAL_REGISTER_COURT),
   registerNumber: env(process.env.NEXT_PUBLIC_LEGAL_REGISTER_NUMBER),
   vatId: env(process.env.NEXT_PUBLIC_LEGAL_VAT_ID),

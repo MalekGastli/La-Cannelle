@@ -4828,7 +4828,7 @@ export default function OrderPage() {
             <div className="grid gap-3">
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4 rounded-lg border border-gray-200 p-3">
                 <span className="text-gray-500">{ui.accountName}</span>
-                <span className="font-semibold text-gray-900 break-all sm:text-right">Éclat Traiteur</span>
+                <span className="font-semibold text-gray-900 break-all sm:text-right">La Cannelle</span>
               </div>
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4 rounded-lg border border-gray-200 p-3">
                 <span className="text-gray-500">IBAN</span>
@@ -5529,7 +5529,7 @@ export default function OrderPage() {
                 >
                   <img
                     src="/images/brand/eclat-logo-white.svg"
-                    alt="Éclat Traiteur"
+                    alt="La Cannelle"
                     width={240}
                     height={60}
                     className="h-9 sm:h-11 w-auto object-contain"
@@ -5811,7 +5811,7 @@ export default function OrderPage() {
       
       <footer className="bg-[#120d0a] text-white/60 pt-12 pb-[calc(3rem+var(--order-dock,0px)+env(safe-area-inset-bottom))] px-4 sm:px-6 lg:px-8 border-t border-white/10">
         <div className="max-w-7xl mx-auto text-center">
-          <p className="text-sm tracking-wide">&copy; {new Date().getFullYear()} Éclat Traiteur SARL. {L(language, 'Tous droits réservés.', 'All rights reserved.')}</p>
+          <p className="text-sm tracking-wide">&copy; {new Date().getFullYear()} La Cannelle Catering GmbH. {L(language, 'Tous droits réservés.', 'All rights reserved.')}</p>
         </div>
       </footer>
     </div>

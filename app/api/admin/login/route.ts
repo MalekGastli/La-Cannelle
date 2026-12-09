@@ -15,7 +15,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: 'Email and password required' }, { status: 400 })
   }
 
-  if (email !== 'demo@eclat-traiteur.com' || password !== 'demo2026') {
+  if (email !== 'demo@la-cannelle.de' || password !== 'demo2026') {
     return NextResponse.json({ ok: false, error: 'Invalid credentials' }, { status: 401 })
   }
 

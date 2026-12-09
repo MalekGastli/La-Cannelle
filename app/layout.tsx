@@ -10,8 +10,8 @@ const display = Playfair_Display({ subsets: ["latin"], variable: "--font-display
 const body = Open_Sans({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Éclat Traiteur",
-  description: "Éclat Traiteur — Traiteur premium, Tunis",
+  title: "La Cannelle",
+  description: "La Cannelle — Premium Catering aus Halle",
   icons: {
     icon: "/favicon.ico?v=2",
     apple: "/apple-icon.png?v=2",

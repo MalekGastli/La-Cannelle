@@ -130,7 +130,7 @@ export default function AdminLayout({
             <div className="text-2xl">
               <Image
                 src="/images/brand/eclat-logo-white.svg"
-                alt="Éclat Traiteur"
+                alt="La Cannelle"
                 width={240}
                 height={60}
                 priority

@@ -210,10 +210,10 @@ const en: HomeTranslations = {
     tagline: 'Unforgettable culinary experiences.',
     quickLinksTitle: 'Quick Links',
     contactTitle: 'Contact',
-    contact: { phone: '+216 98 653 910', email: 'contact@eclat-traiteur.com', location: 'Tunis, Tunisia' },
+    contact: { phone: '+49 345 1234567', email: 'info@la-cannelle.de', location: 'Halle (Saale), Deutschland' },
     hoursTitle: 'Hours',
     hours: { weekdays: 'Mon - Fri: 9:00 - 18:00', saturday: 'Sat: 10:00 - 16:00', sunday: 'Sun: Closed' },
-    copyright: '© 2026 Éclat Traiteur SARL. All rights reserved.',
+    copyright: '© 2026 La Cannelle Catering GmbH. All rights reserved.',
   },
   menuHighlights: undefined
 };
@@ -359,10 +359,10 @@ const fr: HomeTranslations = {
     tagline: 'L\'éclat du goût, livré avec soin.',
     quickLinksTitle: 'Liens rapides',
     contactTitle: 'Contact',
-    contact: { phone: '+216 98 653 910', email: 'contact@eclat-traiteur.com', location: 'Tunis, Tunisie' },
+    contact: { phone: '+49 345 1234567', email: 'info@la-cannelle.de', location: 'Halle (Saale), Deutschland' },
     hoursTitle: 'Horaires',
     hours: { weekdays: 'Lun - Ven : 9h00 - 18h00', saturday: 'Sam : 10h00 - 16h00', sunday: 'Dim : Fermé' },
-    copyright: '© 2026 Éclat Traiteur SARL. Tous droits réservés.',
+    copyright: '© 2026 La Cannelle Catering GmbH. Tous droits réservés.',
   },
   menuHighlights: undefined
 };

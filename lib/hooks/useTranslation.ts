@@ -22,8 +22,8 @@ const localizeDeep = (node: any, dict: Record<string, string>): any => {
 };
 
 export const DEFAULT_LANGUAGE: Language = 'FR';
-export const LANGUAGE_EVENT = 'eclattraiteur:language';
-export const STORAGE_KEY = 'eclattraiteur_language';
+export const LANGUAGE_EVENT = 'lacannelle:language';
+export const STORAGE_KEY = 'lacannelle_language';
 
 const pickCache = new WeakMap<object, Partial<Record<'TR', any>>>();
 

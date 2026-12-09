@@ -57,7 +57,7 @@ function LoginInner() {
       <div className="relative w-full max-w-md rounded-3xl border border-white/10 bg-[#1b1510]/90 shadow-[0_30px_90px_rgba(0,0,0,0.55)] backdrop-blur p-8 sm:p-10">
         <Image
           src="/images/brand/eclat-logo-white.svg"
-          alt="Éclat Traiteur"
+          alt="La Cannelle"
           width={240}
           height={60}
           priority
@@ -75,7 +75,7 @@ function LoginInner() {
               name="login"
               id="login"
               type="email"
-              placeholder="nom@eclat-traiteur.com"
+              placeholder="nom@la-cannelle.de"
               autoComplete="username"
               required
               className="w-full px-4 py-3 rounded-xl border border-white/15 bg-white/5 text-white placeholder:text-white/30 focus:outline-none focus:ring-2 focus:ring-[color:var(--accent)]/40 focus:border-[color:var(--accent)]"
@@ -114,7 +114,7 @@ function LoginInner() {
               const res = await fetch('/api/admin/login', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ login: 'demo@eclat-traiteur.com', password: 'demo2026' }),
+                body: JSON.stringify({ login: 'demo@la-cannelle.de', password: 'demo2026' }),
                 credentials: 'include',
               })
               setLoading(false)

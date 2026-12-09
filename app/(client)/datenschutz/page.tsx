@@ -5,7 +5,7 @@ import OpenConsentSettings from "@/components/legal/OpenConsentSettings";
 import { LEGAL } from "@/lib/config/legal";
 
 export const metadata: Metadata = {
-  title: "Politique de confidentialité | Éclat Traiteur",
+  title: "Politique de confidentialité | La Cannelle",
   robots: { index: true, follow: true },
 };
 
@@ -81,10 +81,10 @@ export default function DatenschutzPage() {
       <p>Nous stockons les éléments suivants localement dans votre navigateur :</p>
       <ul>
         <li>
-          <code>eclat_language</code> : votre langue choisie (français/anglais).
+          <code>lc_language</code> : votre langue choisie (français/anglais).
         </li>
         <li>
-          <code>eclat_consent_v1</code> : votre choix concernant les contenus externes (voir section 7).
+          <code>lc_consent_v1</code> : votre choix concernant les contenus externes (voir section 7).
         </li>
         <li>
           Uniquement pour l&apos;espace d&apos;administration : un cookie de session (<code>admin_token</code>).
