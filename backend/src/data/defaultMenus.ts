@@ -21,9 +21,13 @@ export const DEFAULT_MENUS: DefaultMenu[] = [
     image: '/images/truffle-arancini.jpg',
     minPeople: 15,
     isActive: true,
-    steps: [{ label: 'fingerfood', included: 6 }],
+    steps: [
+      { label: 'fingerfood', included: 2 },
+      { label: 'starter', included: 3 },
+      { label: 'dessert', included: 1 }
+    ],
     serviceName: 'Fingerfood Catering',
-    productFilter: { type: 'CATEGORIES_ANY', categories: ['FINGERFOOD'] }
+    productFilter: { type: 'CATEGORIES_ANY', categories: ['FINGERFOOD', 'STARTER', 'DESSERT'] }
   },
   {
     name: 'Fingerfood Classic',
@@ -32,9 +36,13 @@ export const DEFAULT_MENUS: DefaultMenu[] = [
     image: '/images/scallops.jpg',
     minPeople: 15,
     isActive: true,
-    steps: [{ label: 'fingerfood', included: 5 }],
+    steps: [
+      { label: 'fingerfood', included: 2 },
+      { label: 'starter', included: 2 },
+      { label: 'dessert', included: 1 }
+    ],
     serviceName: 'Fingerfood Catering',
-    productFilter: { type: 'CATEGORIES_ANY', categories: ['FINGERFOOD'] }
+    productFilter: { type: 'CATEGORIES_ANY', categories: ['FINGERFOOD', 'STARTER', 'DESSERT'] }
   },
   {
     name: 'Fingerfood Basic',
@@ -43,9 +51,12 @@ export const DEFAULT_MENUS: DefaultMenu[] = [
     image: '/images/products/gemuese-tempura.jpg',
     minPeople: 15,
     isActive: true,
-    steps: [{ label: 'fingerfood', included: 4 }],
+    steps: [
+      { label: 'fingerfood', included: 2 },
+      { label: 'starter', included: 2 }
+    ],
     serviceName: 'Fingerfood Catering',
-    productFilter: { type: 'CATEGORIES_ANY', categories: ['FINGERFOOD'] }
+    productFilter: { type: 'CATEGORIES_ANY', categories: ['FINGERFOOD', 'STARTER'] }
   },
   {
     name: 'Büffet Premium',
